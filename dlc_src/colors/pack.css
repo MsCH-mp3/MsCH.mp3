@@ -233,6 +233,7 @@ html.ccvt::view-transition-old(root),html.ccvt::view-transition-new(root){animat
 :root.cchand-face body :is(.side,.queue) :is(.stabs,.icons95,#npLyr,#npFacts,#npAbout,.npai,.npcard,.qmid,#qUp,.qhist,#qHist,.npin){background:color-mix(in srgb,var(--cc-face) 90%,var(--cc-faceink))!important}
 :root.cchand-face:not(.cchand-field) body :is(.sidelist,.qlist,.cmid,.banner95,.searchbox input,.statusbar,.statusbar span,.ticker,.menubar){--ink:var(--cc-ink0)!important;--ink2:var(--cc-ink20)!important;color:var(--cc-ink0)!important}
 :root.cchand-face:not(.cchand-field) body :is(.sidelist,.qlist,.cmid) :is(b,p,label,small,h2,h3,.lbl){color:inherit!important}
+:root.cc-title:not(.cch-title):is([data-style=aero],[data-style=aeros])[data-theme=dark] body .wtitle,:root.cc-title:not(.cch-title):is([data-style=aero],[data-style=aeros])[data-theme=dark] body .wtitle span{color:var(--ink)!important}   /* (the title bar of the dark Aero keeps its glass: the writing fits the glass, not the colour) */
 :root.cchand-desk,:root.cchand-desk body{background:var(--cc-desk)!important}
 :root.cchand-desk body .app{background:transparent!important}
 }

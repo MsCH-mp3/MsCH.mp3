@@ -152,7 +152,7 @@ function lmEnter(){
     const h = document.createElement('i'); h.className = 'lmh'; h.dataset.h = d; h.dataset.lk = k; h.title = 'Resize ' + LM_NAMES[k]; lmEl(k).appendChild(h);
   }));
   LM_KEYS.forEach(k => {   // a button on each window to change its look (and the player's design)
-    const b = document.createElement('button'); b.className = 'lmstyle'; b.dataset.lk = k; b.textContent = 'Look ▾'; b.title = 'Change the look of ' + LM_NAMES[k]; lmEl(k).appendChild(b);
+    const b = document.createElement('button'); b.className = 'lmstyle'; b.dataset.lk = k; b.innerHTML = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10.8 2.2l3 3L6.6 12.4l-3.9 .9 .9-3.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Shape'; b.title = 'Give ' + LM_NAMES[k] + ' the shape of another style'; lmEl(k).appendChild(b);
   });
   const bar = $('#lmbar'); bar.hidden = false; bar.style.left = '50%'; bar.style.top = '8px'; bar.style.transform = '';
   if(typeof UI !== 'undefined' && !bar.querySelector('[data-dock]')){   // which side the lyrics panel and the Discover previews sit on
@@ -222,7 +222,7 @@ document.addEventListener('pointerdown', e => {
   }
   if(e.target.closest('#lmbar, #menu, #wgCfg, .wgt, input[type=file]')) return;   // widgets are handled by their own code
   const sb = e.target.closest('.lmstyle');
-  if(sb){ e.preventDefault(); e.stopPropagation(); lmStyleMenu(sb.dataset.lk, e.clientX, e.clientY); return; }
+  if(sb){ e.preventDefault(); e.stopPropagation(); return; }   // (its menu opens with the click)
   const h = e.target.closest('.lmh');
   if(h){ e.preventDefault(); e.stopPropagation(); lmStart(e, h.dataset.lk, h.dataset.h); return; }
   const t = e.target.closest('.wtitle'), k = t && lmKeyOf(t);
@@ -235,10 +235,18 @@ document.addEventListener('pointercancel', lmEnd);
 document.addEventListener('click', e => {
   if(!lmOn || e.target.closest('#lmbar, #menu, #wgCfg, .wgt, input[type=file]')) return;   // a file picker must be allowed to open (adding a video)
   e.preventDefault(); e.stopPropagation();
-  if(!e.target.closest('.lmstyle')) closeMenu();   // the Look button opened the menu a moment ago, keep it
+  const sb = e.target.closest('.lmstyle'); if(!sb){ closeMenu(); return; }
+  const b = sb.getBoundingClientRect(); lmStyleMenu(sb.dataset.lk, b.left, b.bottom + 6);
 }, true);
 function lmStyleMenu(key, x, y){
-  const cur = (layout.looks || {})[key] || '';
+  const cur = (layout.looks || {})[key] || '', S = window.MM_SHAPES, sel = {side: '.side', mid: '.cwin', queue: '.queue', player: '.player'}[key];
+  if(S && sel){   // Color Studio is there: the whole window (its frame, title bar, buttons, covers) wears another style
+    const now = S.get(sel), old = WINDOW_LOOKS.filter(([v]) => v === 'borderless' || v === 'transparent');
+    const list = [['', 'As the style'], ...Object.entries(S.names)].map(([v, n]) => ({label: (now === v ? '✓ ' : '    ') + n, fn: () => S.set(sel, v)}));
+    old.forEach(([v, n]) => list.push({label: (cur === v ? '✓ ' : '    ') + n, fn: () => setLook(key, cur === v ? '' : v)}));
+    if(key === 'player'){ list.push({label: '— Player design —'}); PLAYER_SKINS.forEach(([v, n]) => list.push({label: ((layout.skin || 'classic') === v ? '✓ ' : '    ') + n, fn: () => setSkin(v)})); }
+    openMenu(x, y, list); return;
+  }
   const items = WINDOW_LOOKS.map(([v, n]) => ({label: (cur === v ? '✓ ' : '    ') + n, fn: () => setLook(key, v)}));
   if(key === 'player'){
     items.push({label: '— Player design —'});
@@ -434,7 +442,7 @@ function wgRender(){
     let el = wgLayer.querySelector('.wgt[data-id="' + w.id + '"]');
     if(!el){
       el = document.createElement('div'); el.className = 'wgt'; el.dataset.id = w.id;
-      el.innerHTML = '<div class="wtitle wt"><span class="wtn"></span></div><div class="wb"></div><i class="wh" data-h="n"></i><i class="wh" data-h="s"></i><i class="wh" data-h="e"></i><i class="wh" data-h="w"></i><i class="wh" data-h="ne"></i><i class="wh" data-h="nw"></i><i class="wh" data-h="se"></i><i class="wh" data-h="sw"></i><i class="wrd" title="Drag to resize"></i>';
+      el.innerHTML = '<div class="wtitle wt"><span class="wtn"></span></div><div class="wb"></div><i class="wh" data-h="n"></i><i class="wh" data-h="s"></i><i class="wh" data-h="e"></i><i class="wh" data-h="w"></i><i class="wh" data-h="ne"></i><i class="wh" data-h="nw"></i><i class="wh" data-h="se"></i><i class="wh" data-h="sw"></i><i class="wrd" title="Drag to resize"></i><button type="button" class="wgx" title="Remove this widget" aria-label="Remove this widget"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>';
       wgLayer.appendChild(el);
     }
     const dk = wgDock(w);
@@ -661,6 +669,7 @@ function wgCfgRender(){
     `<button class="pill sm danger" data-wg="del">Remove this widget</button>`;
 }
 function wgSetEdit(on){
+  if(on === wgEdit) return;   // (<html> changes its classes many times a second: the settings were written anew each time, so no click or switch in them ever arrived)
   wgEdit = on; document.documentElement.classList.toggle('wgedit', on); wgCfgRender();
   if(on){ const b = $('#lmbar'); if(b && !b.querySelector('[data-wgadd]')){
     const done = b.querySelector('[data-lm="done"]');
@@ -715,6 +724,14 @@ wgCfg.addEventListener('input', e => {
   wgRender(); wgSave(); if(['dock', 'keep'].includes(k)) wgCfgRender();
 });
 wgCfg.addEventListener('click', e => { if(e.target.closest('[data-wg="del"]')) wgRemove(wgSel); });
+/* every widget can be removed where it is: the cross on it, or a right click */
+function wgMenu(id, x, y){
+  const w = wgOf(id); if(!w) return;
+  openMenu(x, y, [{label: 'Settings of this widget', fn: () => { if(!lmOn) lmEnter(); wgSel = id; wgRender(); setTimeout(() => { wgSetEdit(true); wgCfgRender(); }, 30); }}, {label: 'Remove ' + wgName(w), fn: () => wgRemove(id)}]);
+}
+wgLayer.addEventListener('click', e => { const x = e.target.closest('.wgx'); if(x){ e.preventDefault(); e.stopPropagation(); wgRemove(x.closest('.wgt').dataset.id); } }, true);
+wgLayer.addEventListener('pointerdown', e => { if(e.target.closest('.wgx')) e.stopImmediatePropagation(); }, true);
+wgLayer.addEventListener('contextmenu', e => { const g = e.target.closest('.wgt'); if(g){ e.preventDefault(); e.stopPropagation(); wgMenu(g.dataset.id, e.clientX, e.clientY); } });
 wgLayer.addEventListener('pointerdown', e => {
   const live = !wgEdit && document.documentElement.classList.contains('tiled');   // "Windows stick together": widgets are resized by their edges at any time (moving them is layout mode)
   if(!wgEdit && !live) return;

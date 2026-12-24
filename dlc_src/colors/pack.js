@@ -811,3 +811,11 @@ function ccWheel(){
   o.addEventListener('pointerdown', e => { if(!e.target.closest('.ccwring')) close(); });
 }
 document.addEventListener('click', e => { if(e.target.closest && e.target.closest('[data-set="ccwheel"]')) ccWheel(); });
+/* the shape of a whole window (its frame, title bar, buttons and covers) from another style: used by layout mode */
+window.MM_SHAPES = {names: EL_NAMES,
+  get: sel => (elLoad().find(e => e.k === 'win' && e.s === sel) || {}).l || '',
+  set(sel, look){
+    const mine = e => e.s === sel || e.s === sel + '>.wtitle' || e.s === sel + ' .cover', list = elLoad().filter(e => !mine(e));
+    if(look) list.push({k: 'win', sc: 'all', s: sel, l: look}, {k: 'title', sc: 'group', s: sel + '>.wtitle', l: look}, {k: 'btn', sc: 'group', s: sel, l: look}, {k: 'cover', sc: 'group', s: sel + ' .cover', l: look});
+    try { localStorage.setItem(EL_KEY, JSON.stringify(list.slice(-80))); } catch(e){} elPut();
+  }};

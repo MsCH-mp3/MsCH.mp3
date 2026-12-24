@@ -323,3 +323,31 @@ html .player[data-skin=lcd] .nm{background:#0c180c;padding:6px 10px;box-shadow:i
 #ccplay .ccp-skins{display:flex;flex-wrap:wrap;gap:5px}
 
 html .player[data-skin=lcd] .viz{width:100%!important;max-width:none!important;grid-column:1/-1}
+/* 1.14.209: layout mode in the look of the rest of the app: round panels, thin lines, quiet handles */
+.wgx{position:absolute;top:6px;right:6px;z-index:8;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;color:#fff;cursor:pointer;opacity:0;scale:.8;transition:opacity .16s,scale .16s,background .16s;pointer-events:auto}
+.wgt:hover>.wgx,.wgx:focus-visible,html.wgedit .wgt>.wgx{opacity:1;scale:1}
+@layer lmui{
+.wgt{pointer-events:auto!important}   /* (the cross shows and a right click works anywhere on it) */
+.wgx{border-radius:50%!important;background:rgba(12,14,18,.72)!important;box-shadow:0 0 0 1px rgba(255,255,255,.28)!important}.wgx:hover{background:#d8364a!important}
+#lmbar,#wgCfg{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important;border-radius:18px!important;background:color-mix(in srgb,var(--field) 90%,var(--ink))!important;box-shadow:0 18px 50px rgba(0,0,0,.45)!important;clip-path:none!important}
+#lmbar{padding:10px 14px!important;gap:8px 10px!important}
+#lmbar b{font-size:13px!important;cursor:move!important}
+#lmbar .cchint2{display:none!important}
+#lmbar :is(.wgadd,.lmdock){border-left:1px solid color-mix(in srgb,var(--ink) 16%,transparent)!important}
+:is(#lmbar,#wgCfg) :is(button,select){border:0!important;border-radius:999px!important;min-height:28px!important;padding:0 12px!important;background:color-mix(in srgb,var(--ink) 11%,transparent)!important;color:var(--ink)!important;box-shadow:none!important;font-weight:600!important}
+:is(#lmbar,#wgCfg) button:hover{background:color-mix(in srgb,var(--ink) 20%,transparent)!important}
+#lmbar button.primary{background:var(--sel)!important;color:var(--onsel,#fff)!important}
+:is(#lmbar,#wgCfg) select option{background:var(--field)!important;color:var(--ink)!important}
+#wgCfg{padding:16px!important;gap:11px!important}
+#wgCfg .wcn{font-size:14px!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)!important}
+#wgCfg p{font-size:11.5px!important;line-height:1.4!important}
+#wgCfg [data-wg=del]{align-self:stretch!important;justify-content:center!important;background:color-mix(in srgb,#d8364a 24%,transparent)!important}
+#wgCfg [data-wg=del]:hover{background:#d8364a!important;color:#fff!important}
+.lmh:is([data-h=n],[data-h=s],[data-h=e],[data-h=w]){background:transparent!important;opacity:1!important}
+.lmh[data-h=n]{box-shadow:inset 0 2px var(--sel)!important}.lmh[data-h=s]{box-shadow:inset 0 -2px var(--sel)!important}.lmh[data-h=w]{box-shadow:inset 2px 0 var(--sel)!important}.lmh[data-h=e]{box-shadow:inset -2px 0 var(--sel)!important}
+.lmh:is([data-h=n],[data-h=s],[data-h=e],[data-h=w]):hover{background:color-mix(in srgb,var(--sel) 45%,transparent)!important}
+.lmh:is([data-h=ne],[data-h=nw],[data-h=se],[data-h=sw]){width:11px!important;height:11px!important;border-radius:50%!important;background:var(--sel)!important;box-shadow:none!important;margin:0!important}
+.lmstyle{align-items:center!important;gap:5px!important;top:32px!important;right:14px!important;height:26px!important;padding:0 11px!important;border:0!important;border-radius:999px!important;background:var(--sel)!important;color:var(--onsel,#fff)!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important;font-size:11.5px!important;font-weight:700!important}
+html.layoutmode .lmstyle{display:inline-flex!important}
+html.wgedit .wgt{outline:2px solid color-mix(in srgb,var(--sel) 60%,transparent)!important;outline-offset:0!important}html.wgedit .wgt.sel{outline-color:var(--sel)!important}
+}

@@ -68,14 +68,14 @@ Windows may say it does not know the publisher: the file is not code-signed. To 
 
 ### Check it for viruses
 
-VirusTotal scans a file with dozens of antivirus programs. The Setup is bigger than it accepts (650 MB), so these are the programs inside it, version 1.14.208:
+VirusTotal scans a file with dozens of antivirus programs. The Setup is bigger than it accepts (650 MB), so these are the programs inside it, version 1.14.209:
 
 | File | What it is | Report |
 | --- | --- | --- |
-| `MsCH.COM.exe` | the app | [VirusTotal](https://www.virustotal.com/gui/file/b6b2ecbfefef953500e0a2cecfb3572a3b596fb0cc6c387cd3afd86aeefeaa75) |
-| `sep.exe` | the voice engine for lyrics and karaoke | [VirusTotal](https://www.virustotal.com/gui/file/5947c2639bff82227870719997ac110eeb2b8a697c4142d26c84c0cf5d0356f8) |
+| `MsCH.COM.exe` | the app | [VirusTotal](https://www.virustotal.com/gui/file/b9f2dcf83e162d0bcfdce534cefc1da6db8ebb6f0030dbca4274d3e20113c645) |
+| `sep.exe` | the voice engine for lyrics and karaoke | [VirusTotal](https://www.virustotal.com/gui/file/9947294f999b4607ddc2e4880a21eb49763890b893022ed8daa1920412d1169b) |
 
-SHA-256 of `MsCH.COM.Setup.exe`: `ecc9459936b1e7cec04f8711a7430add9a76fa6426b24e771ad49233beb921a3`
+SHA-256 of `MsCH.COM.Setup.exe`: `a3461f4ea934729ad89d79cb1fe1fa11e68199219e99dc96a5a47025cb0fd1b9`
 
 The app is packed with PyInstaller and has no paid signature, so a few antivirus programs may flag it by mistake. The whole code is here: you can read it, or build the app yourself.
 
