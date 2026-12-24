@@ -59,6 +59,19 @@ Take `MsCH.COM.Setup.exe` from [Releases](../../releases) and start it. Windows 
 
 Windows may say it does not know the publisher: the file is not code-signed. To check your download, compare it with the `.sha256` file next to it.
 
+### Check it for viruses
+
+VirusTotal scans a file with dozens of antivirus programs. The Setup is bigger than it accepts (650 MB), so these are the programs inside it, version 1.14.207:
+
+| File | What it is | Report |
+| --- | --- | --- |
+| `MsCH.COM.exe` | the app | [VirusTotal](https://www.virustotal.com/gui/file/37d03251388500f391dc68735b60f06d49ad5950590d205b60babbd919385a30) |
+| `sep.exe` | the voice engine for lyrics and karaoke | [VirusTotal](https://www.virustotal.com/gui/file/8971a873878ca27341af1c9a6e23c349f47c33aafdf705f46684359f979bcad0) |
+
+SHA-256 of `MsCH.COM.Setup.exe`: `44fe6165437c1990ab18e7d19ede1b9fcd4b58c0fbaf099d40fc97bd5a3bdf4c`
+
+The app is packed with PyInstaller and has no paid signature, so a few antivirus programs may flag it by mistake. The whole code is here: you can read it, or build the app yourself.
+
 ## Why it is so big
 
 The Setup is about 1.1 GB on purpose. Most players send your music somewhere to be understood. This one brings what it needs, so it happens on your own PC:
