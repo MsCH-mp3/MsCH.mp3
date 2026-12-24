@@ -201,3 +201,38 @@ html.ccvt::view-transition-old(root),html.ccvt::view-transition-new(root){animat
 #ccw.ccw4 input.ccwhex{width:92px;height:36px;box-sizing:border-box;text-align:center;font:600 14px/1 ui-monospace,Consolas,monospace;letter-spacing:.04em;color:#fff!important;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important;box-shadow:none!important;text-shadow:none!important}
 #ccw.ccw4 .ccwok{position:static;margin:0;width:auto;height:36px;padding:0 20px!important;border:0!important;border-radius:999px!important;font-size:14px;font-weight:700;background:var(--ccp)!important;color:var(--cci)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important;text-shadow:none!important}
 #ccw.ccw4 .ccwring{top:47%!important}#ccw.ccw4.picked .ccwok{scale:1.15}html:is(.mnone,.lite) #ccw.ccw4 *{transition:none!important}
+/* ccpaint */
+@layer ccone,cclook,ccpaint;   /* (the first one is the strongest: the colour of one thing, then a look from another style, then a whole part) */
+:root{--cc-ink0:var(--ink);--cc-ink20:var(--ink2)}
+/* A colour picked by hand is painted in every style. Important rules inside a layer win over all important rules outside of it, however long their selectors are:
+   the newer styles (Aero, Liquid, Metalheart, Solarpunk, Northern Lights, Metro, Cassette) and "buttons without frames" used to shut these out. */
+@layer ccpaint{
+:root.cchand-face body :is(.side,.queue,.player,.cwin,.wgt,.jbox,#menu,#fxTop,.mixbox){background:var(--tx,none),color-mix(in srgb,var(--cc-face) 100%,transparent)!important;--ink:var(--cc-faceink)!important;--ink2:color-mix(in srgb,var(--cc-faceink) 72%,var(--cc-face))!important;color:var(--cc-faceink)!important;text-shadow:none!important}
+:root.cchand-face body .player{background:var(--cc-face)!important}
+:root.cchand-field body :is(.sidelist,.qlist,.cmid,.banner95,.searchbox input,.statusbar span,.ticker){background:var(--tx,none),color-mix(in srgb,var(--cc-field) 100%,transparent)!important;--ink:var(--cc-fieldink)!important;--ink2:color-mix(in srgb,var(--cc-fieldink) 72%,var(--cc-field))!important;color:var(--cc-fieldink)!important;text-shadow:none!important}
+:root.cchand-field body :is(.sidelist,.qlist,.cmid,.banner95,.searchbox input,.statusbar span,.ticker) :is(b,p,span,small,label,.lbl){color:inherit!important}
+:root.cchand-title body .jbox::before{background:var(--tx,none),var(--cc-title)!important;--ink:var(--cc-titleink)!important;--ink2:color-mix(in srgb,var(--cc-titleink) 72%,var(--cc-title))!important;color:var(--cc-titleink)!important;text-shadow:none!important}
+:root.cchand-title body .wtitle{background:var(--tx,none),var(--cc-title)!important;--ink:var(--cc-titleink)!important;--ink2:color-mix(in srgb,var(--cc-titleink) 72%,var(--cc-title))!important;color:var(--cc-titleink)!important;text-shadow:none!important}
+:root.cchand-title body .wtitle :is(span,b){color:inherit!important;background:transparent!important}
+:root.cchand-btn body :is(button.pill:not(.primary),button.stab:not(.active),.jambtn,.arr,.jx,.wbtns b,.pchip:not(.on),.cb:not(.xl):not(.on),.player .ib:not(.on),.icons95 button,#outBar .outchip,#outBar .outph,#outBar .outtr button:not(.opl),#outBar .outq button,#taskbar button){background:var(--tx,none),var(--cc-btn)!important;--ink:var(--cc-btnink)!important;--ink2:color-mix(in srgb,var(--cc-btnink) 72%,var(--cc-btn))!important;color:var(--cc-btnink)!important;text-shadow:none!important}
+:root.cchand-btn body :is(button.pill:not(.primary),button.stab:not(.active),.jambtn,.arr,.jx,.wbtns b,.pchip:not(.on),.cb:not(.xl):not(.on),.player .ib:not(.on),.icons95 button,#outBar .outchip,#outBar .outph,#outBar .outtr button:not(.opl),#outBar .outq button,#taskbar button) :is(svg,span,b){color:inherit!important}
+:root.cchand-btn body .row .ib:not(.on):not(:hover){background:transparent!important;color:inherit!important}
+:root.cchand-task body #taskbar{background:var(--tx,none),var(--cc-task)!important;--ink:var(--cc-taskink)!important;--ink2:color-mix(in srgb,var(--cc-taskink) 72%,var(--cc-task))!important;color:var(--cc-taskink)!important;text-shadow:none!important}
+:root.cchand-title body :is(button.pill.primary,button.stab.active,.pchip.on,.cb.on,.cb.xl,#outBar .outtr button.opl){background:var(--tx,none),var(--cc-title)!important;color:var(--cc-titleink)!important;text-shadow:none!important}
+:root.cchand-title body :is(button.pill.primary,button.stab.active,.pchip.on,.cb.on,.cb.xl,#outBar .outtr button.opl) :is(svg,span,b){color:inherit!important}
+:root.cchand-field body .searchbox input::placeholder{color:color-mix(in srgb,var(--cc-fieldink) 66%,transparent)!important}
+:root.cchand-text body :is(.side,.queue,.player,.cwin,.wgt,.jbox,#menu,.sidelist,.qlist,.cmid,#taskbar){--ink:var(--cc-text)!important;--ink2:color-mix(in srgb,var(--cc-text) 72%,transparent)!important;color:var(--cc-text)!important}
+:root.cchand-text body :is(.side,.queue,.player,.cwin,.wgt,.jbox,#menu,.sidelist,.qlist,.cmid) :is(b,p,label,small,h2,h3,.lbl){color:inherit!important}
+:root:is(.stylebg,[data-style=aero]).cchand-field body .cmid{background:var(--tx,none),color-mix(in srgb,var(--cc-field) 30%,transparent)!important}
+:root:is(.stylebg,[data-style=aero]).cchand-face body .cwin{background:var(--tx,none),color-mix(in srgb,var(--cc-face) 62%,transparent)!important}
+:root.cchand-task body #taskbar :is(.tray,.tray span,#clock){color:var(--cc-taskink)!important;background-color:transparent!important;text-shadow:none!important}
+:root.cchand-btn:is([data-style=aero],[data-style=aeros],[data-style=academia],[data-style=vapor],[data-style=solar],[data-style=liner]) body .side .icons95 button .ico{background:var(--tx,none),var(--cc-btn)!important;color:var(--cc-btnink)!important}
+:root.cchand-btn:is([data-style=aero],[data-style=aeros],[data-style=academia],[data-style=vapor],[data-style=solar],[data-style=liner]) body .side .icons95 button .ico svg{color:var(--cc-btnink)!important}
+:root.cchand-face body :is(.side,.queue,.player,.cwin,.wgt,.jbox,#menu,#fxTop,.mixbox){background-image:none!important}
+:root.cchand-face:not([data-style=persona]) body .player::before{background-color:transparent!important}
+:root.cchand-face body :is(.side,.queue) :is(.stabs,.icons95,#npLyr,#npFacts,#npAbout,.npai,.npcard,.qmid,#qUp,.qhist,#qHist,.npin){background:color-mix(in srgb,var(--cc-face) 90%,var(--cc-faceink))!important}
+:root.cchand-face:not(.cchand-field) body :is(.sidelist,.qlist,.cmid,.banner95,.searchbox input,.statusbar,.statusbar span,.ticker,.menubar){--ink:var(--cc-ink0)!important;--ink2:var(--cc-ink20)!important;color:var(--cc-ink0)!important}
+:root.cchand-face:not(.cchand-field) body :is(.sidelist,.qlist,.cmid) :is(b,p,label,small,h2,h3,.lbl){color:inherit!important}
+:root.cchand-desk,:root.cchand-desk body{background:var(--cc-desk)!important}
+:root.cchand-desk body .app{background:transparent!important}
+}

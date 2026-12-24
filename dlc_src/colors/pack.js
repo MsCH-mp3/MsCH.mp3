@@ -568,6 +568,11 @@ const BT_LOOKS = {
     down: 'inset 2px 3px 6px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.65)', hover: `inset 1.5px 2.5px 3px rgba(255,255,255,.3),inset -1.5px -2.5px 3px rgba(0,0,0,.6),0 0 0 1px var(--sel),0 0 12px ${BT_SEL(60)}`,
     on: `linear-gradient(155deg,color-mix(in srgb,var(--sel),#000 45%),var(--sel) 60%,color-mix(in srgb,var(--sel),#fff 28%))`},
   glass: {n: 'Night glass', r: '999px', bg: `linear-gradient(160deg,${BT_SEL(30)},${BT_SEL(10)})`, sh: `inset 0 0 0 1px ${BT_SEL(55)},inset 0 1px 0 rgba(255,255,255,.18)`, hover: `inset 0 0 0 1px var(--sel),0 0 16px ${BT_SEL(60)}`, on: `linear-gradient(160deg,var(--sel),color-mix(in srgb,var(--sel),#000 25%))`},
+  liquid: {n: 'Liquid', r: '999px', bg: `linear-gradient(170deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 46%,rgba(255,255,255,.16)),color-mix(in srgb,${BT_B} 62%,transparent)`, sh: 'inset 0 1px 1px rgba(255,255,255,.6),inset 0 -2px 5px rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.2),0 4px 12px rgba(0,0,0,.28)', on: `linear-gradient(170deg,color-mix(in srgb,var(--sel),#fff 42%),var(--sel) 58%)`},
+  solar: {n: 'Solarpunk', r: '16px 5px 16px 5px', bg: `linear-gradient(160deg,${BT_LIT(16)},${BT_B} 60%,color-mix(in srgb,${BT_B},var(--sel) 26%))`, sh: `inset 0 0 0 1.5px color-mix(in srgb,var(--sel) 62%,transparent),0 3px 8px rgba(0,0,0,.24)`, on: 'linear-gradient(160deg,color-mix(in srgb,var(--sel),#fff 30%),var(--sel))'},
+  flap: {n: 'Flap Board', r: '3px', bg: 'linear-gradient(#24221f 0 calc(50% - .5px),#000 calc(50% - .5px) calc(50% + .5px),#191715 calc(50% + .5px))', sh: 'inset 0 0 0 1px #000,inset 0 1px 0 1px rgba(255,255,255,.12),0 2px 0 rgba(0,0,0,.55)', ink: '#f4f1e8', on: 'linear-gradient(color-mix(in srgb,var(--sel),#fff 12%) 0 calc(50% - .5px),#000 calc(50% - .5px) calc(50% + .5px),var(--sel) calc(50% + .5px))'},
+  modern: {n: 'Modern', r: '12px', bg: `color-mix(in srgb,${BT_B},var(--ink) 9%)`, sh: 'none', hover: 'none', on: 'var(--sel)', ts: 'none'},
+  pointy: {n: 'Pointy', r: '0', clip: 'polygon(7px 0,100% 3px,calc(100% - 7px) 100%,0 calc(100% - 3px))', bg: '#0b0b0d', sh: 'inset 0 0 0 2px #f6f6fa', ink: '#f6f6fa', on: 'var(--sel)', onsh: 'inset 0 0 0 2px #f6f6fa'},
   flat: {n: 'Flat', r: '8px', bg: BT_B, sh: `inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)`, hover: 'inset 0 0 0 2px var(--sel)', on: 'var(--sel)'},
 };
 /* styles that draw the four big icons as little tiles of their own: a look from another style dresses the tile, its shape stays */
@@ -590,7 +595,7 @@ function btCss(L, base){   // base(selector list) -> the full selector
    a cover or the taskbar and give it the surface of another style: just that one, its group, or all of its kind.
    Only the surface changes (never size or place), and the colors are those of the style that is on, so nothing clashes. ---------- */
 const EL_KEY = 'mm_el';
-const EL_NAMES = {win95:'Windows 95', win7:'Windows 7', glossy:'Frutiger Aero', cyber:'Cyberpunk', sticker:'Frutiger Metro', keys:'Cassette Futurism', bevel:'Metalheart', glass:'Northern Lights', flat:'Minimal'};
+const EL_NAMES = {win95:'Windows 95', win7:'Windows 7', glossy:'Frutiger Aero', cyber:'Cyberpunk', sticker:'Frutiger Metro', keys:'Cassette Futurism', bevel:'Metalheart', glass:'Northern Lights', liquid:'Liquid', solar:'Solarpunk', flap:'Flap Board', modern:'Modern', pointy:'Pointy', flat:'Minimal'};
 const EL_KINDS = {btn:'Button', title:'Title bar', win:'Window', area:'Area', field:'Text field', row:'Song row', cover:'Cover', bar:'Taskbar'};
 const F = 'var(--lk-face)', FI = 'var(--lk-field)', LI = p => `color-mix(in srgb,${F},#fff ${p}%)`, DI = p => `color-mix(in srgb,${F},#000 ${p}%)`, SE = p => `color-mix(in srgb,var(--sel) ${p}%,transparent)`;
 const NIGHT = '--ink:#f2f6ff;--ink2:rgba(242,246,255,.68);color:#f2f6ff';   // a surface that is always dark brings its own writing
@@ -620,13 +625,28 @@ const EL_SURF = {
   glass: {panel: {bg: 'linear-gradient(160deg,color-mix(in srgb,var(--sel) 24%,rgba(6,14,32,.8)),rgba(6,14,32,.82) 60%)', bd: `1px solid ${SE(55)}`, r: '16px', sh: `0 0 24px ${SE(30)},inset 0 1px 0 rgba(255,255,255,.16)`, bf: 'blur(12px)', x: NIGHT},
     title: {bg: `linear-gradient(90deg,${SE(70)},${SE(14)})`, r: '14px 14px 4px 4px', x: 'color:#fff;text-shadow:0 0 10px var(--sel)'},
     field: {bg: 'rgba(6,14,32,.8)', bd: `1px solid ${SE(50)}`, r: '999px', sh: `inset 0 0 14px ${SE(28)}`, x: NIGHT}},
+  liquid: {panel: {bg: `linear-gradient(165deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 40%,rgba(255,255,255,.1)),color-mix(in srgb,${F} 72%,transparent)`, bd: '1px solid rgba(255,255,255,.26)', r: '26px', sh: 'inset 0 1px 1px rgba(255,255,255,.5),inset 0 -10px 24px rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.34)', bf: 'blur(16px) saturate(1.3)'},
+    title: {bg: 'linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.06) 60%),color-mix(in srgb,var(--sel) 72%,transparent)', r: '999px', x: 'color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)'},
+    field: {bg: `linear-gradient(170deg,rgba(255,255,255,.12),transparent 50%),color-mix(in srgb,${FI} 70%,transparent)`, bd: '1px solid rgba(255,255,255,.2)', r: '20px', sh: 'inset 0 1px 1px rgba(255,255,255,.3)'}},
+  solar: {panel: {bg: `radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--sel) 34%,transparent),transparent 60%),${F}`, bd: `2px solid ${SE(60)}`, r: '34px 10px 34px 10px', sh: `0 10px 24px rgba(0,0,0,.26),inset 0 0 0 4px ${SE(14)}`},
+    title: {bg: 'linear-gradient(100deg,var(--sel),color-mix(in srgb,var(--sel),#fff 34%))', r: '20px 6px 20px 6px', x: 'color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)'},
+    field: {bg: FI, bd: `1.5px solid ${SE(48)}`, r: '20px 6px 20px 6px', sh: 'none'}},
+  flap: {panel: {bg: 'repeating-linear-gradient(0deg,transparent 0 47px,rgba(0,0,0,.6) 47px 49px),linear-gradient(#211f1c,#161412)', bd: '2px solid #000', r: '6px', sh: 'inset 0 1px 0 rgba(255,255,255,.12),0 8px 18px rgba(0,0,0,.45)', x: NIGHT},
+    title: {bg: 'linear-gradient(#2a2724 0 calc(50% - .5px),#000 calc(50% - .5px) calc(50% + .5px),#1c1a17 calc(50% + .5px))', r: '3px', x: 'color:#f4f1e8;text-shadow:none;font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.16em'},
+    field: {bg: '#12100e', bd: '1px solid #000', r: '3px', sh: 'inset 0 2px 6px rgba(0,0,0,.6)', x: NIGHT}},
+  modern: {panel: {bg: F, r: '18px', sh: 'none'}, title: {bg: 'transparent', r: '0', x: 'color:var(--lk-ink);text-shadow:none;font-weight:700'}, field: {bg: `color-mix(in srgb,${FI},var(--lk-ink) 6%)`, r: '14px', sh: 'none'}},
+  pointy: {panel: {bg: 'linear-gradient(115deg,color-mix(in srgb,var(--sel) 42%,#0b0b0d) 0 18%,#0b0b0d 18.2%)', bd: '3px solid #f6f6fa', r: '0', clip: 'polygon(0 10px,100% 0,calc(100% - 12px) 100%,10px calc(100% - 8px))', sh: 'none', x: NIGHT},
+    title: {bg: 'var(--sel)', r: '0', clip: 'polygon(0 0,100% 0,calc(100% - 14px) 100%,6px 100%)', x: 'color:#fff;text-shadow:none;font-weight:900;font-style:italic;text-transform:uppercase'},
+    field: {bg: '#0b0b0d', bd: '2px solid #f6f6fa', r: '0', clip: 'polygon(6px 0,100% 3px,calc(100% - 6px) 100%,0 calc(100% - 3px))', x: NIGHT}},
   flat: {panel: {bg: F, bd: '1px solid color-mix(in srgb,var(--lk-ink) 14%,transparent)', r: '8px', sh: 'none'},
     title: {bg: F, r: '8px 8px 0 0', x: 'color:var(--lk-ink);text-shadow:none;border-bottom:2px solid var(--sel)'},
     field: {bg: FI, bd: '1px solid color-mix(in srgb,var(--lk-ink) 16%,transparent)', r: '6px', sh: 'none'}},
 };
 const EL_COVER = {win95: ['0', `0 0 0 1px #0a0a0a,0 0 0 3px ${LI(55)}`], win7: ['3px', '0 0 0 1px rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.35)'], glossy: ['16px', '0 0 0 2px rgba(255,255,255,.85),0 4px 12px rgba(0,30,80,.4)'],
   cyber: ['0', `0 0 14px ${SE(60)}`, 'polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))'], sticker: ['8px', '0 0 0 2px var(--lk-ink),5px 5px 0 2px var(--sel)'], keys: ['6px', '0 0 0 3px rgba(0,0,0,.65),0 5px 0 3px rgba(0,0,0,.25)'],
-  bevel: ['3px', '0 0 0 2px rgba(0,0,0,.7),0 0 0 3px color-mix(in srgb,var(--sel) 60%,#fff),0 6px 12px rgba(0,0,0,.5)'], glass: ['14px', `0 0 0 1px ${SE(70)},0 0 18px ${SE(55)}`], flat: ['8px', 'none']};
+  bevel: ['3px', '0 0 0 2px rgba(0,0,0,.7),0 0 0 3px color-mix(in srgb,var(--sel) 60%,#fff),0 6px 12px rgba(0,0,0,.5)'], glass: ['14px', `0 0 0 1px ${SE(70)},0 0 18px ${SE(55)}`], flat: ['8px', 'none'],
+  liquid: ['22px', '0 0 0 1px rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.35)'], solar: ['22px 6px 22px 6px', `0 0 0 2px ${SE(70)}`], flap: ['3px', '0 0 0 2px #000,0 3px 0 2px rgba(0,0,0,.4)'], modern: ['12px', 'none'],
+  pointy: ['0', 'none', 'polygon(6% 0,100% 4%,94% 100%,0 96%)']};
 const EL_WIN = '.side,.queue,.player,.cwin,.wgt,.jbox', EL_AREA = 'cmid,sidelist,qlist,menubar,statusbar,icons95,banner95,ticker,outrow'.split(',');
 const elLoad = () => { try { const l = JSON.parse(localStorage.getItem(EL_KEY) || '[]'); const old = localStorage.getItem('mm_btns');
   if(old){ localStorage.removeItem('mm_btns'); if(BT_LOOKS[old]){ l.push({k:'btn', sc:'all', s:'', l:old}); localStorage.setItem(EL_KEY, JSON.stringify(l)); } }   // (the old "buttons from another style" choice)
@@ -671,7 +691,7 @@ function elCss(e, i){
     if(icoOrb() && e.s.includes('icons95') && e.sc !== 'all') return icoCss(BT_LOOKS[L], `${S} body ${e.s} ${e.sc === 'group' ? 'button ' : ''}.ico`);
     if(e.sc === 'one') return btCss(BT_LOOKS[L], list => /\.primary/.test(list) ? `${S} body ${e.s}:is(.primary,.active,.on,.xl,.opl)` : `${S} body ${e.s}`);
     const G = e.sc === 'group' ? e.s + ' ' : '';
-    return btCss(BT_LOOKS[L], list => `${S} body ${G}${list}`) + (icoOrb() ? icoCss(BT_LOOKS[L], `${S} body .icons95 button .ico`) : '') + `${S} body ${G}.row .ib:not(.on):not(:hover){background:transparent!important;box-shadow:none!important}`;
+    return btCss(BT_LOOKS[L], list => `${S} body ${G}${list}`) + (icoOrb() && e.sc !== 'group' ? icoCss(BT_LOOKS[L], `${S} body .icons95 button .ico`) : '') + `${S} body ${G}.row .ib:not(.on):not(:hover){background:transparent!important;box-shadow:none!important}`;
   }
   const sel = `${S} body ${e.s}`, imp = d => d.filter(Boolean).join('!important;') + '!important';
   if(e.k === 'cover'){ const [r, sh, clip] = EL_COVER[L]; return `${sel}:not([data-skin=vinyl] .cover){${imp(['border:0', `border-radius:${r}`, `box-shadow:${sh}`, `clip-path:${clip || 'none'}`, 'outline:0'])}}`; }
@@ -682,13 +702,13 @@ function elCss(e, i){
   if(kind !== 'title' && !night) d.push('--ink:var(--lk-ink)', '--ink2:color-mix(in srgb,var(--lk-ink) 66%,transparent)', 'color:var(--lk-ink)');   // the surface comes with writing that can be read on it
   if(kind === 'panel') d.push('--face:var(--lk-face)');
   if(u.x) d.push(...u.x.split(';'));
-  return `${sel}{${imp(d)}}` + (kind === 'title' ? `${sel} :is(span,b){color:inherit!important;background:transparent!important}` : `${sel} :is(b,span,p,label,small,h2,h3){color:inherit}`) + (e.k === 'row' ? `${sel}:hover{filter:brightness(1.1)}` : '');
+  return `${sel}{${imp(d)}}` + (kind === 'panel' ? `${sel}::before{background-color:transparent!important}` : '') + (kind === 'title' ? `${sel} :is(span,b){color:inherit!important;background:transparent!important}` : `${sel} :is(b,span,p,label,small,h2,h3){color:inherit!important}`) + (e.k === 'row' ? `${sel}:hover{filter:brightness(1.1)}` : '');
 }
 function elPut(){
   const list = elLoad(), rank = {all: 0, group: 1, one: 2};
   let el = document.getElementById('elStyle'); if(!el){ el = document.createElement('style'); el.id = 'elStyle'; document.head.appendChild(el); }
-  el.textContent = ':root:root{--lk-face:var(--cc-face,var(--face));--lk-ink:var(--cc-text,var(--ink));--lk-field:var(--cc-field,var(--field))}'
-    + list.sort((a, b) => rank[a.sc] - rank[b.sc]).map(elCss).join('\n');
+  el.textContent = '@layer ccone,cclook,ccpaint;:root:root{--lk-face:var(--cc-face,var(--face));--lk-ink:var(--cc-text,var(--ink));--lk-field:var(--cc-field,var(--field))}'
+    + '@layer cclook{' + list.sort((a, b) => rank[a.sc] - rank[b.sc]).map(elCss).join('\n') + '}';   // (a layer: no style can shut it out)
 }
 let elNow = null, elScope = 'one';
 function elPanel(t){   // the part of the color wheel that dresses what was clicked
@@ -729,7 +749,7 @@ const elcGet = () => (elcLoad().find(e => e.s === elNow.s) || {}).c || '';
 function elcPut(){
   let el = document.getElementById('elcStyle'); if(!el){ el = document.createElement('style'); el.id = 'elcStyle'; document.head.appendChild(el); }
   const S = 'html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l)';
-  el.textContent = elcLoad().map(e => `${S} body ${e.s}{background-color:color-mix(in srgb,${e.c} 92%,transparent)!important;background-blend-mode:multiply!important}`).join('\n');
+  el.textContent = '@layer ccone,cclook,ccpaint;@layer ccone{' + elcLoad().map(e => `${S} body ${e.s}{background-color:color-mix(in srgb,${e.c} 92%,transparent)!important;background-blend-mode:multiply!important}`).join('\n') + '}';
 }
 function elcSet(hex){
   const list = elcLoad().filter(e => e.s !== elNow.s); list.push({s: elNow.s, c: hex});

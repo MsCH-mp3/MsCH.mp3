@@ -8,7 +8,7 @@
 
 <a href="docs/trailer.mp4"><img src="docs/trailer.webp" width="800" alt="The app: search, artist pages, styles, 3D lyrics, Effects Studio, mixing"></a>
 
-[Video with sound](docs/trailer.mp4) · [Download](../../releases) · [What is inside](#what-is-inside) · [Why it is so big](#why-it-is-so-big)
+[Video with music](docs/trailer.mp4) · [Download](../../releases) · [What is inside](#what-is-inside) · [Why it is so big](#why-it-is-so-big)
 
 </div>
 
@@ -16,8 +16,11 @@
 
 ### Make it yours
 
-Seventeen styles, from Windows 95 to a glass room in space. Every one takes your colour, light or dark.
-Move and resize the windows, change the covers, the lyrics, even the icon of the app.
+- **17 styles**, from Windows 95 to a glass room in space, light or dark.
+- **Your colour** in all of them.
+- **Any part on its own:** in Color mode click a button, a window, a title bar or a cover, and give it the shape of another style or its own colour.
+- **Layout:** move and resize the windows, add widgets and your own photos.
+- **The rest too:** the look of the lyrics, the full screen, even the icon of the app.
 
 | | | |
 | :---: | :---: | :---: |
@@ -25,6 +28,10 @@ Move and resize the windows, change the covers, the lyrics, even the icon of the
 | Glass Space | Pointy | Solarpunk |
 | ![Flap Board](docs/style-flap-board.jpg) | ![Cassette Futurism](docs/style-cassette.jpg) | ![Windows 95](docs/style-windows-95.jpg) |
 | Flap Board | Cassette Futurism | Windows 95 |
+
+Here only the player wears another style:
+
+![The player in another shape](docs/player-shapes.jpg)
 
 ### Sing along, word by word
 
@@ -61,14 +68,14 @@ Windows may say it does not know the publisher: the file is not code-signed. To 
 
 ### Check it for viruses
 
-VirusTotal scans a file with dozens of antivirus programs. The Setup is bigger than it accepts (650 MB), so these are the programs inside it, version 1.14.207:
+VirusTotal scans a file with dozens of antivirus programs. The Setup is bigger than it accepts (650 MB), so these are the programs inside it, version 1.14.208:
 
 | File | What it is | Report |
 | --- | --- | --- |
-| `MsCH.COM.exe` | the app | [VirusTotal](https://www.virustotal.com/gui/file/37d03251388500f391dc68735b60f06d49ad5950590d205b60babbd919385a30) |
-| `sep.exe` | the voice engine for lyrics and karaoke | [VirusTotal](https://www.virustotal.com/gui/file/8971a873878ca27341af1c9a6e23c349f47c33aafdf705f46684359f979bcad0) |
+| `MsCH.COM.exe` | the app | [VirusTotal](https://www.virustotal.com/gui/file/b6b2ecbfefef953500e0a2cecfb3572a3b596fb0cc6c387cd3afd86aeefeaa75) |
+| `sep.exe` | the voice engine for lyrics and karaoke | [VirusTotal](https://www.virustotal.com/gui/file/5947c2639bff82227870719997ac110eeb2b8a697c4142d26c84c0cf5d0356f8) |
 
-SHA-256 of `MsCH.COM.Setup.exe`: `44fe6165437c1990ab18e7d19ede1b9fcd4b58c0fbaf099d40fc97bd5a3bdf4c`
+SHA-256 of `MsCH.COM.Setup.exe`: `ecc9459936b1e7cec04f8711a7430add9a76fa6426b24e771ad49233beb921a3`
 
 The app is packed with PyInstaller and has no paid signature, so a few antivirus programs may flag it by mistake. The whole code is here: you can read it, or build the app yourself.
 

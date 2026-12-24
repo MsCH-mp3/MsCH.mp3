@@ -429,7 +429,7 @@ One-shot sounds from [Freesound](https://freesound.org), all under [CC0 1.0](htt
 
 ## Pictures of the app
 
-The screenshots and the trailer in `docs/` show album covers, photos and song names that belong to their artists and labels. They are only there to show the app. The lyrics in the video are from "Sharing Is Caring" by Dan Bull, who [gave it to the public domain with CC0](https://creativecommons.org/2012/05/02/musician-dan-bull-reaches-9-on-uk-indie-charts-using-cc0/). He has no connection to this app. The sound effects were made for the video. If something of yours should not be there, write and it goes.
+The screenshots and the trailer in `docs/` show album covers, photos and song names that belong to their artists and labels. They are only there to show the app. The lyrics in the video are from "Sharing Is Caring" by Dan Bull, who [gave it to the public domain with CC0](https://creativecommons.org/2012/05/02/musician-dan-bull-reaches-9-on-uk-indie-charts-using-cc0/). He has no connection to this app. The music of the video was made for it. If something of yours should not be there, write and it goes.
 
 
 ## The voice of the tutorial
