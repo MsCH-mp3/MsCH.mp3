@@ -1,4 +1,4 @@
-# MsCH.COM - mood mixes. One song per line: Artist - Title
+# MsCH.mp3 - mood mixes. One song per line: Artist - Title
 # Each "# ---- name ----" line starts a mix. Edit freely; changes apply the next time the app starts.
 
 # ---- Happy mix ----

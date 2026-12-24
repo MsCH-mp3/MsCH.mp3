@@ -11,7 +11,7 @@ Not stored in this repository; installed by `pip`, downloaded when needed, or ad
 | [NumPy](https://numpy.org) | BSD-3-Clause | sound analysis |
 | [pywebview](https://github.com/r0x0r/pywebview) | BSD-3-Clause | the app window |
 | [pythonnet](https://github.com/pythonnet/pythonnet) | MIT | used by pywebview on Windows |
-| [PyInstaller](https://pyinstaller.org) | GPL-2.0 with an exception for built programs | building the .exe |
+| [Python](https://www.python.org) | PSF License | runs the player; its files are unchanged and signed |
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) (optional) | MIT | voice separation |
 | UVR-MDX-NET-Voc_FT model, [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) (optional) | credit the UVR authors | voice separation |
 | [wav2vec2-base-960h](https://huggingface.co/facebook/wav2vec2-base-960h) (Meta), tuned further on singing, `w2v_align.onnx` (optional) | Apache-2.0 | when a word is sung |

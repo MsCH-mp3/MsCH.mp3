@@ -8,7 +8,7 @@
 
 <a href="docs/trailer.mp4"><img src="docs/trailer.webp" width="800" alt="The app: search, artist pages, styles, 3D lyrics, Effects Studio, mixing"></a>
 
-[Video with music](docs/trailer.mp4) · [Download](../../releases) · [What is inside](#what-is-inside) · [Why it is so big](#why-it-is-so-big)
+[Video with music](docs/trailer.mp4) · [Download](../../releases) · [What is inside](#what-is-inside) · [Why 1 GB](#why-the-voice-engine-is-so-big)
 
 </div>
 
@@ -62,19 +62,25 @@ Your PC listens to the singer and lights up every word as it is sung. Lines, col
 
 ## Download
 
-Take `MsCH.COM.Setup.exe` from [Releases](../../releases) and start it. Windows 10 or 11.
+Take `MsCH.mp3-Setup.exe` from [Releases](../../releases) and start it. Windows 10 or 11, no administrator rights needed.
 
-Windows may say it does not know the publisher: the file is not code-signed. To check your download, compare it with the `.sha256` file next to it.
+Setup is small. For exact lyrics, karaoke and mashups the player offers the **voice engine** when you first open it: about 1 GB, downloaded in the background and checked. No internet on that PC? Put `AI-Voice-engine.mmdlc` from the same page next to Setup.
 
 ### Is it safe?
 
-The whole code is here: you can read it, or build the app yourself. The app is packed with PyInstaller and has no paid signature, so Windows or a few antivirus programs may warn about it.
+**[VirusTotal report of `MsCH.mp3-Setup.exe` 1.14.210](https://www.virustotal.com/gui/file/430982b97d0b03e69f458260ea229872a5f3d3d84e712938f853393450a98e5b)**: no detections on the day of release. It is the same file you download. You can check that yourself: its SHA-256 is
 
-SHA-256 of `MsCH.COM.Setup.exe`: `a3461f4ea934729ad89d79cb1fe1fa11e68199219e99dc96a5a47025cb0fd1b9`
+```
+430982b97d0b03e69f458260ea229872a5f3d3d84e712938f853393450a98e5b
+```
 
-## Why it is so big
+The whole code is here: you can read it, or build the app yourself. Setup puts readable files on your PC: the official Python, signed by the Python Software Foundation, and the code of the player next to it. There is no paid signature, so Windows may say it does not know the publisher.
 
-The Setup is about 1.1 GB on purpose. Most players send your music somewhere to be understood. This one brings what it needs, so it happens on your own PC:
+The checksums of all the files are in `SHA256.txt` on the release page.
+
+## Why the voice engine is so big
+
+The voice engine is about 1 GB on purpose. Most players send your music somewhere to be understood. This one brings what it needs, so it happens on your own PC:
 
 | Part | Size | What it does |
 | --- | ---: | --- |
@@ -83,7 +89,6 @@ The Setup is about 1.1 GB on purpose. Most players send your music somewhere to 
 | Whisper | 241 MB | hears which line is sung where |
 | Speech model tuned on singing | 91 MB | sharper word timing in English |
 | Voice separation | 64 MB | karaoke, mashups, lyrics |
-| The app, its styles and effects | the rest | everything you see |
 
 (Sizes before packing.) A graphics card makes it quick; without one it still works, only slower.
 
@@ -110,18 +115,13 @@ Add-ons: **Settings > App > Add-ons** (`make_dlc.py` puts them in `release\add-o
 ## Build the installer
 
 ```powershell
-.venv\Scripts\pip install pyinstaller
-```
-```powershell
 pwsh -File build_all.ps1
 ```
 
-The result is in `release\`.
+The result is in `release\`. `MsCH.mp3-Setup.exe` is made with [NSIS 3](https://nsis.sourceforge.io) (`starter\setup.nsi`); set `MAKENSIS` to its `makensis.exe` if it is not installed.
 
-**Voice separation** (Karaoke, Mashup) is optional and is not in this repository. To build it, make a second
-environment `.venv312` with Python 3.12 (`onnxruntime-directml`, `numpy`, `pyinstaller`) and put the model
-`UVR-MDX-NET-Voc_FT.onnx` (from the Ultimate Vocal Remover project) into `models\`. Without them the build skips it.
-The word timing needs its speech models there too (`w2v_align.onnx`, `mms_align.onnx` and their `_vocab.json`): they are too big for the repository, so `models.zip` is under **Releases** (unpack it into `models\`).
+**The voice engine** (exact lyrics, karaoke, mashups) is optional. To build it, make a second environment `.venv312` with Python 3.12
+(`onnxruntime-directml`, `numpy`, `faster-whisper`, `uroman`) and unpack `models.zip` from **Releases** into `models\`. Without them the build skips it.
 
 ## Your data stays on your PC
 
@@ -159,7 +159,7 @@ Copyright (C) 2026 Renderr
 The code is free software under the [GNU General Public License v3.0](LICENSE): you may use, change and share it,
 and what you share must stay open under the same license. It comes with no warranty.
 
-The names **MsCH.mp3** and **MsCH.COM**, the logo and the mascot artwork (`assets/logo.png`, `assets/title.png`,
+The name **MsCH.mp3**, the logo and the mascot artwork (`assets/logo.png`, `assets/title.png`,
 `assets/mascot_*.webp`, `logo.ico`) belong to Renderr and are not covered by the GPL.
 If you publish a changed version, give it your own name and pictures.
 

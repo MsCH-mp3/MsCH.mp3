@@ -2,7 +2,7 @@
 MsCH.mp3 as a desktop app: the Flask server runs in a background thread and
 the player opens in a native window (pywebview) instead of a browser tab.
 
-Run:  python desktop.py      (or build "MsCH.COM.exe" with build.bat)
+Run:  python desktop.py      (or build "MsCH.exe" with build.bat)
 """
 import ctypes
 import ctypes.wintypes
@@ -26,11 +26,52 @@ import app as mm
 URL = f"http://127.0.0.1:{mm.PORT}"
 TITLE = "MsCH.mp3"
 ICON = mm.RES_DIR / "logo.ico"
+OWN_PY = str(sys.executable).replace("%", "%%").replace("'", "''") if getattr(sys, "frozen", False) else "-"   # (the Python inside our own folder: never another one)
 OWN_ICON = mm.APP_DIR / "appicon.ico"   # the icon in the look chosen in Settings (made by the page)
 
 
 def icon_now():
     return OWN_ICON if OWN_ICON.is_file() else ICON
+
+
+def taskbar_identity(tries=80):
+    """Windows would call the window "Python" when it is pinned to the taskbar: tell it the name, the icon and how to open the player again."""
+    if os.name != "nt" or not getattr(sys, "msch_open", ""):
+        return
+
+    class Guid(ctypes.Structure):
+        _fields_ = [("a", ctypes.c_uint32), ("b", ctypes.c_uint16), ("c", ctypes.c_uint16), ("d", ctypes.c_ubyte * 8)]
+
+    class Key(ctypes.Structure):
+        _fields_ = [("id", Guid), ("pid", ctypes.c_uint32)]
+
+    class Value(ctypes.Structure):   # a PROPVARIANT that holds a text
+        _fields_ = [("vt", ctypes.c_uint16), ("r", ctypes.c_uint16 * 3), ("text", ctypes.c_wchar_p), ("more", ctypes.c_void_p)]
+    h = None
+    for _ in range(tries):
+        h = find_hwnd(TITLE)
+        if h:
+            break
+        time.sleep(.25)
+    if not h:
+        return
+    try:
+        ctypes.windll.ole32.CoInitializeEx(None, 0)
+        iid = Guid(0x886D8EEB, 0x8CF2, 0x4446, (ctypes.c_ubyte * 8)(0x8D, 0x02, 0xCD, 0xBA, 0x1D, 0xBD, 0xCF, 0x99))
+        store = ctypes.c_void_p()
+        get = ctypes.windll.shell32.SHGetPropertyStoreForWindow
+        get.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]
+        if get(h, ctypes.byref(iid), ctypes.byref(store)) or not store:
+            return
+        table = ctypes.cast(ctypes.cast(store, ctypes.POINTER(ctypes.c_void_p))[0], ctypes.POINTER(ctypes.c_void_p))
+        put = ctypes.WINFUNCTYPE(ctypes.c_long, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p)(table[6])
+        fmt = Guid(0x9F4C2855, 0x9F79, 0x4B39, (ctypes.c_ubyte * 8)(0xA8, 0xD0, 0xE1, 0xD4, 0x2D, 0xE1, 0xD5, 0xF3))
+        for pid, text in ((2, sys.msch_open), (4, TITLE), (3, f"{icon_now()},0"), (5, "Renderr.MsCH.mp3")):   # RelaunchCommand, name, icon, ID (last)
+            put(store, ctypes.byref(Key(fmt, pid)), ctypes.byref(Value(31, (ctypes.c_uint16 * 3)(), text, None)))
+        ctypes.WINFUNCTYPE(ctypes.c_long, ctypes.c_void_p)(table[7])(store)   # Commit
+        ctypes.WINFUNCTYPE(ctypes.c_ulong, ctypes.c_void_p)(table[2])(store)   # Release
+    except Exception as e:  # noqa: BLE001
+        print("taskbar:", e)
 
 
 def update_ytdlp():
@@ -81,7 +122,7 @@ def another_start():
         return False
     k = ctypes.WinDLL("kernel32", use_last_error=True)
     k.CreateMutexW.restype = ctypes.c_void_p
-    handle = k.CreateMutexW(None, False, f"MsCH.COM-start-{mm.PORT}")
+    handle = k.CreateMutexW(None, False, f"MsCH.mp3-start-{mm.PORT}")
     globals()["_mutex"] = handle   # (kept until this program ends)
     return ctypes.get_last_error() == 183   # it exists already
 
@@ -132,7 +173,7 @@ def tray_start(api):
 def stop_old_copy():
     """An earlier MsCH.mp3 keeps the port but has no window: stop it (only a process named MsCH.mp3) so this launch can start normally."""
     ps = ("$c=Get-NetTCPConnection -LocalPort %d -State Listen -EA 0|Select-Object -First 1;"
-          "if($c){$p=Get-Process -Id $c.OwningProcess -EA 0;if($p -and $p.ProcessName -eq 'MsCH.COM'){Stop-Process -Id $p.Id -Force;'ok'}else{'other'}}else{'none'}") % mm.PORT
+          "if($c){$p=Get-Process -Id $c.OwningProcess -EA 0;if($p -and ($p.ProcessName -in 'MsCH','MsCH.'+'COM' -or $p.Path -eq '%s')){Stop-Process -Id $p.Id -Force;'ok'}else{'other'}}else{'none'}") % (mm.PORT, OWN_PY)
     try:
         out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=20,
                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.strip()
@@ -586,7 +627,7 @@ class Api:
         """The shortcuts of this app on the desktop get the chosen icon (only those that open this very program)."""
         if not getattr(sys, "frozen", False):
             return False
-        exe, ico = sys.executable.replace("'", "''"), str(icon_now() if OWN_ICON.is_file() else sys.executable).replace("'", "''")
+        exe, ico = sys.executable.replace("'", "''"), str(icon_now()).replace("'", "''")
         ps = ("$w = New-Object -ComObject WScript.Shell; $n = 0; foreach($d in [Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('StartMenu')) { "
               "Get-ChildItem -LiteralPath $d -Filter *.lnk -Recurse -ErrorAction SilentlyContinue | % { $s = $w.CreateShortcut($_.FullName); "
               f"if($s.TargetPath -eq '{exe}') {{ $s.IconLocation = '{ico},0'; $s.Save(); $n++ }} }} }}; $n")
@@ -658,7 +699,7 @@ class Api:
     def restart_app(self):
         """Close MsCH.mp3 and open it again (after an add-on was added or removed). A helper starts the new copy once this one is gone."""
         if getattr(sys, "frozen", False):
-            launch = f'start "" "{sys.executable}"'
+            launch = 'start "" ' + getattr(sys, "msch_open", f'"{sys.executable}"')
         else:
             launch = f'start "" "{sys.executable}" "{Path(__file__).resolve()}"'
         env = {k: v for k, v in os.environ.items() if not k.startswith("_PYI") and k != "_MEIPASS2"}
@@ -1024,12 +1065,13 @@ def main():
             return
         # no window, but something holds the port (an old copy still running in the background): offer to restart it, never open a browser
         if os.name != "nt" or ctypes.windll.user32.MessageBoxW(None, "MsCH.mp3 is still running in the background without a window.\n\nRestart it now?", TITLE, 0x24) != 6 or not stop_old_copy():
-            show_error("MsCH.COM could not open: an old copy is still running. Close it in Task Manager (MsCH.COM) and open the app again.")
+            show_error("MsCH.mp3 could not open: an old copy is still running. Close it in Task Manager (MsCH) and open the app again.")
             return
     update_ytdlp()
     clear_web_cache()
     threading.Thread(target=trim_caches, daemon=True).start()   # (counting the caches no longer holds up the window)
     threading.Thread(target=clean_stale_unpacks, daemon=True).start()
+    mm.first_addons()
     threading.Thread(
         target=lambda: mm.app.run(host="0.0.0.0", port=mm.PORT, debug=False, threaded=True, use_reloader=False),
         daemon=True,
@@ -1037,6 +1079,7 @@ def main():
     if not wait_for_server():
         show_error(f"MsCH.mp3 could not start its server on port {mm.PORT}.\nSee mishamp3.log next to the app.")
         os._exit(1)
+    threading.Timer(25, mm.voice_wanted).start()
     threading.Thread(target=mm.priority_loop, daemon=True).start()   # Settings > Performance
     api = Api()
     threading.Thread(target=hotkey_loop, args=(api,), daemon=True).start()
@@ -1092,6 +1135,7 @@ def main():
     os.environ.setdefault("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", "--renderer-process-limit=2 --disable-background-networking --disable-component-update --disable-sync --disable-features=Translate,MediaRouter,OptimizationHints,AutofillServerCommunication")
     # keep the page's saved settings between launches (pywebview forgets them by default)
     webview.settings["ALLOW_DOWNLOADS"] = True   # (pictures and lists the page saves: Windows asks where)
+    threading.Thread(target=taskbar_identity, daemon=True).start()
     webview.start(icon=str(icon_now()) if icon_now().exists() else None, private_mode=False,
                   storage_path=str(mm.APP_DIR / "webview_data"))
     mm.tunnel_stop()  # window closed: stop any Jam tunnel, then the server with it

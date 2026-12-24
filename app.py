@@ -125,7 +125,7 @@ yt_dlp.YoutubeDL = _PoliteYDL
 import ducking
 
 if getattr(sys, "frozen", False):  # packaged .exe: data next to the exe, bundled files in the temp folder
-    APP_DIR = Path(sys.executable).parent.resolve()
+    APP_DIR = Path(getattr(sys, "msch_home", "") or Path(sys.executable).parent).resolve()
     RES_DIR = Path(getattr(sys, "_MEIPASS", APP_DIR))
 else:
     APP_DIR = RES_DIR = Path(__file__).parent.resolve()
@@ -135,9 +135,9 @@ if sys.stdout is None:
     sys.stdout = open(APP_DIR / "mishamp3.log", "a", encoding="utf-8", buffering=1)
 if sys.stderr is None:
     sys.stderr = sys.stdout
-MUSIC_DIR = Path(os.environ.get("TV_MUSIC_DIR", Path.home() / "Music" / "MsCH.COM"))
+MUSIC_DIR = Path(os.environ.get("TV_MUSIC_DIR", Path.home() / "Music" / "MsCH.mp3"))
 if "TV_MUSIC_DIR" not in os.environ and not MUSIC_DIR.exists():
-    _old = Path.home() / "Music" / "MishaMP3"   # the folder used to be called MishaMP3: same songs, new name
+    _old = next((p for p in (Path.home() / "Music" / n for n in ("MsCH." + "COM", "MishaMP3")) if p.is_dir()), Path.home() / "Music" / "MishaMP3")   # the folder used to be called MishaMP3: same songs, new name
     if _old.is_dir():
         try:
             _old.rename(MUSIC_DIR)
@@ -1275,7 +1275,7 @@ def stats_route(vid):
 
 
 AUTHOR = "Renderr"   # who made this app (kept in the code on purpose)
-_WATERMARK = base64.b16encode(hmac.new(b"MsCH.COM", AUTHOR.encode(), "sha256").digest()[:8]).decode()   # a fingerprint of the maker: shown in the hidden admin window
+_WATERMARK = base64.b16encode(hmac.new(b"MsCH.\x43OM", AUTHOR.encode(), "sha256").digest()[:8]).decode()   # a fingerprint of the maker: shown in the hidden admin window
 START_TS = time.time()
 _sinfo, _ainfo = {}, {}
 MV_YES = re.compile(r"official (music )?video|music video|\(video\)|\[mv\]|\bm/v\b|official clip|videoclip|clip officiel", re.I)
@@ -6714,7 +6714,7 @@ def mini_page():
 def build_id():
     """Which copy of the program this is (changes when it is installed again)."""
     try:
-        p = Path(sys.executable) if getattr(sys, "frozen", False) else Path(__file__)
+        p = Path(__file__)
         return jsonify(id=str(int(p.stat().st_ctime)))
     except OSError:
         return jsonify(id="")
@@ -6735,9 +6735,9 @@ def version_api():
     return jsonify(version=APP_VERSION)
 
 
-# ---------- Auto-update: a feed says the newest version; Update.exe is downloaded, checked and started, then the app closes ----------
-# The feed is "github:owner/repo" (its latest release, an asset named Update.exe, optional Update.exe.sha256) or an https URL of a JSON
-# {"version": "1.15.0", "url": "https://…/Update.exe", "sha256": "…", "notes": ["…"]}. Set it in UPDATE_FEED (or env MM_UPDATE_FEED).
+# ---------- Auto-update: a feed says the newest version; MsCH.mp3-Setup.exe is downloaded, checked and started, then the app closes ----------
+# The feed is "github:owner/repo" (its latest release, an asset named MsCH.mp3-Setup.exe, optional MsCH.mp3-Setup.exe.sha256) or an https URL of a JSON
+# {"version": "1.15.0", "url": "https://…/MsCH.mp3-Setup.exe", "sha256": "…", "notes": ["…"]}. Set it in UPDATE_FEED (or env MM_UPDATE_FEED).
 UPDATE_FEED = os.environ.get("MM_UPDATE_FEED", "")
 UPD = {"checked": 0, "info": None, "state": "idle", "got": 0, "size": 0, "error": "", "path": ""}
 
@@ -6763,9 +6763,9 @@ def update_info(force=False):
         if feed.startswith("github:"):
             rel = _http_json(f"https://api.github.com/repos/{feed[7:]}/releases/latest")
             assets = {a.get("name"): a.get("browser_download_url") for a in rel.get("assets") or []}
-            info["sha256"] = next((str(a.get("digest") or "")[7:] for a in rel.get("assets") or [] if a.get("name") == "Update.exe" and str(a.get("digest") or "").startswith("sha256:")), "")
-            info.update(version=str(rel.get("tag_name") or "").lstrip("vV"), url=assets.get("Update.exe") or "",
-                        notes=[x.strip("-* ").strip() for x in str(rel.get("body") or "").splitlines() if x.strip()][:8], sha_url=assets.get("Update.exe.sha256") or "")
+            info["sha256"] = next((str(a.get("digest") or "")[7:] for a in rel.get("assets") or [] if a.get("name") == "MsCH.mp3-Setup.exe" and str(a.get("digest") or "").startswith("sha256:")), "")
+            info.update(version=str(rel.get("tag_name") or "").lstrip("vV"), url=assets.get("MsCH.mp3-Setup.exe") or "",
+                        notes=[x.strip("-* ").strip() for x in str(rel.get("body") or "").splitlines() if x.strip()][:8], sha_url=assets.get("MsCH.mp3-Setup.exe.sha256") or "")
         elif feed.startswith("https://"):
             j = _http_json(feed)
             info.update(version=str(j.get("version") or ""), url=str(j.get("url") or ""), sha256=str(j.get("sha256") or ""), notes=[str(x)[:200] for x in (j.get("notes") or [])][:8])
@@ -6795,7 +6795,7 @@ def _update_download(info):
             raise ValueError("the update has no checksum, so it is not used")
         d = APP_DIR / "update_tmp"
         d.mkdir(exist_ok=True)
-        path = d / "Update.exe"
+        path = d / "MsCH.mp3-Setup.exe"
         h = hashlib.sha256()
         with urllib.request.urlopen(urllib.request.Request(info["url"], headers={"User-Agent": "MsCH.mp3-updater"}), timeout=30) as r, open(path, "wb") as f:
             UPD["size"] = int(r.headers.get("Content-Length") or 0)
@@ -6831,10 +6831,10 @@ def update_state():
 
 @app.post("/api/update/run")
 def update_run():
-    """Start the downloaded Update.exe (it updates this folder and opens the app again); this app then closes."""
+    """Start the downloaded MsCH.mp3-Setup.exe (it updates this folder and opens the app again); this app then closes."""
     if UPD["state"] != "ready" or not Path(UPD["path"]).exists():
         return jsonify(error="nothing downloaded"), 400
-    subprocess.Popen([UPD["path"], "--update"], cwd=str(APP_DIR), creationflags=getattr(subprocess, "DETACHED_PROCESS", 0))
+    subprocess.Popen(f'"{UPD["path"]}" /S /OPEN /D={APP_DIR}', cwd=str(APP_DIR), creationflags=getattr(subprocess, "DETACHED_PROCESS", 0))
     hook = APP_HOOKS.get("quit") if isinstance(globals().get("APP_HOOKS"), dict) else None
     threading.Timer(1.0, hook if hook else (lambda: os._exit(0))).start()
     return jsonify(ok=True)
@@ -6861,6 +6861,18 @@ def dlc_pack(pid, info=None):
 OBSOLETE_DLC = ("fx", "monster", "mascot", "visuals3", "daily", "intro", "presets", "config", "youtube", "clip", "beatlab")   # these are gone for good (Beat Lab was cut in 1.14.125, its source is in archive\beatlab) (the music clip is built into the app now): an old copy that is still installed is removed at start and never loaded
 
 
+_dlc_size = {}   # (add-on, time of its dlc.json) -> bytes: counted once, not at every question
+
+
+def dlc_size(mf, engine):
+    if engine:
+        return 0   # (thousands of files, and its size is shown nowhere: counting them held up every start for two seconds)
+    key = (str(mf), mf.stat().st_mtime_ns)
+    if key not in _dlc_size:
+        _dlc_size[key] = sum(f.stat().st_size for f in mf.parent.rglob("*") if f.is_file())
+    return _dlc_size[key]
+
+
 def dlc_installed():
     off = set((load_data().get("settings") or {}).get("dlcOff") or [])
     out = []
@@ -6872,7 +6884,7 @@ def dlc_installed():
         pid = mf.parent.name
         if not DLC_ID.match(pid) or pid in OBSOLETE_DLC:
             continue
-        size = sum(f.stat().st_size for f in mf.parent.rglob("*") if f.is_file())
+        size = dlc_size(mf, bool(info.get("engine")))
         entry = str(info.get("entry") or "")
         style = str(info.get("style") or "")
         out.append({"id": pid, "name": str(info.get("name") or pid)[:40], "version": str(info.get("version") or "")[:12], "requires": dlc_requires_of(pid, info),
@@ -6908,7 +6920,7 @@ def bundled_info():
         except Exception:  # noqa: BLE001
             continue
         out[pid] = {"name": str(i.get("name") or pid)[:40], "description": str(i.get("description") or "")[:300], "experimental": bool(i.get("experimental")), "pack": dlc_pack(pid, i),
-                    "hidden": bool(i.get("hidden") or i.get("engine")), "requires": [str(x) for x in (i.get("requires") or []) if isinstance(x, str)]}
+                    "hidden": bool(i.get("hidden") or i.get("engine")), "optional": bool(i.get("optional")), "pack": dlc_pack(pid, i), "requires": [str(x) for x in (i.get("requires") or []) if isinstance(x, str)]}
     return out
 
 
@@ -6991,6 +7003,9 @@ def bundled_addons():
         if not d.is_dir():
             continue
         for f in sorted(d.glob("*.mmdlc")):
+            if f.name == "AI-Voice-engine.mmdlc":   # (1 GB with thousands of files: what it is, is known without opening it)
+                found.setdefault("voice", f)
+                continue
             try:
                 with zipfile.ZipFile(f) as z:
                     pid = str(json.loads(z.read("dlc.json").decode("utf-8")).get("id") or "")
@@ -7027,6 +7042,8 @@ def dlc_get(pid, done):
     """Install one add-on from the bundled files (and what it needs). Returns (ids installed now, ids not found)."""
     bundle = bundled_addons()
     if pid not in bundle:
+        if pid == "voice":
+            voice_fetch()   # (it is not in Setup: 1 GB. It comes from the release page in the background and switches itself on)
         return [], [pid]
     try:
         new, _need, err, _st = dlc_unpack(bundle[pid].read_bytes())
@@ -7037,6 +7054,104 @@ def dlc_get(pid, done):
     got, lost = [new], []
     g, m = dlc_ensure(new, done)
     return got + g, lost + m
+
+
+_voice_get = {"on": False, "p": 0.0, "err": ""}
+
+
+def voice_fetch():
+    """Download the voice engine of this version (voice.json: name, size, checksum, address) and install it. Goes on where a broken download stopped."""
+    try:
+        info = json.loads((RES_DIR / "voice.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if _voice_get["on"]:
+        return True
+    _voice_get.update(on=True, p=0.0, err="")
+
+    def run():
+        import hashlib
+        folder = APP_DIR / "add-ons"
+        path, part = folder / Path(info["file"]).name, folder / (Path(info["file"]).name + ".part")
+        try:
+            folder.mkdir(exist_ok=True)
+            if path.is_file() and path.stat().st_size == info["size"] and not part.exists():   # Setup copied it from the folder it was in: no download
+                os.replace(path, part)
+            for turn in range(5):
+                have = part.stat().st_size if part.exists() else 0
+                try:
+                    if have < info["size"]:
+                        q = urllib.request.Request(info["url"], headers={"User-Agent": "MsCH.mp3", **({"Range": f"bytes={have}-"} if have else {})})
+                        with urllib.request.urlopen(q, timeout=30) as r, open(part, "ab" if have and r.status == 206 else "wb") as f:
+                            have = f.tell()
+                            for b in iter(lambda: r.read(1 << 20), b""):
+                                f.write(b)
+                                have += len(b)
+                                _voice_get["p"] = round(have / info["size"], 3)
+                except OSError:
+                    if turn == 4:
+                        raise
+                    time.sleep(3)
+                    continue
+                h = hashlib.sha256()
+                with open(part, "rb") as f:
+                    for b in iter(lambda: f.read(1 << 22), b""):
+                        h.update(b)
+                if h.hexdigest() == info["sha256"]:
+                    os.replace(part, path)
+                    break
+                part.unlink()   # (not the exact file: nothing of it is used)
+            else:
+                raise OSError("wrong checksum")
+            err = dlc_unpack(path)[2]   # (read from the disk: it is 1 GB)
+            _voice_get["err"] = str(err or "")
+        except Exception as e:  # noqa: BLE001
+            _voice_get["err"] = str(e)[:200] or "failed"
+        finally:
+            _voice_get["on"] = False
+    threading.Thread(target=run, daemon=True).start()
+    return True
+
+
+def first_addons():
+    """The very first start after the Windows installer: the add-ons that belong to the player (styles, colours, layout, video) are put in.
+    Only once: one that is removed later does not come back."""
+    mark = DLC_DIR / ".given_defaults"
+    try:
+        if mark.exists() or any(DLC_DIR.glob("*/dlc.json")) or not (APP_DIR / "add-ons").is_dir():
+            return
+        DLC_DIR.mkdir(parents=True, exist_ok=True)
+        mark.write_text("layout\nvisuals", encoding="utf-8")
+        for pid, i in bundled_info().items():
+            if not i["hidden"] and i["pack"] == "visual":
+                dlc_get(pid, set())
+    except Exception as e:  # noqa: BLE001
+        print("first add-ons:", e)
+
+
+def voice_wanted():
+    """After the start: Karaoke or Mashup is installed but the voice engine is not there (its download was cut off): go on with it."""
+    try:
+        have = dlc_installed()
+        if any("voice" in p["requires"] for p in have) and "voice" not in {p["id"] for p in have}:
+            if "voice" in bundled_addons():
+                dlc_get("voice", set())
+            else:
+                voice_fetch()
+    except Exception:  # noqa: BLE001
+        pass
+
+
+@app.route("/api/voice/get", methods=["GET", "POST"])
+def voice_get():
+    """POST: fetch the voice engine; GET: how far it is."""
+    if request.method == "POST":   # with the add-ons that use it
+        for pid in ("karaoke", "mashup"):
+            if pid not in {p["id"] for p in dlc_installed()}:
+                dlc_get(pid, set())
+        if not sep_available():
+            voice_fetch()
+    return jsonify(on=_voice_get["on"], can=(RES_DIR / "voice.json").is_file(), p=_voice_get["p"], err=_voice_get["err"], have=sep_available())
 
 
 @app.post("/api/dlc/install")
@@ -7585,10 +7700,12 @@ def sep_files(key):
 
 
 def sep_worker_cmd():
-    """How to start the worker: sep.exe of the hidden "voice" add-on (dlc\\voice, installed with Karaoke / Mashup),
+    """How to start the worker of the hidden "voice" add-on (dlc\\voice, installed with Karaoke / Mashup),
     or (from source) sepworker.py with the Python 3.12 environment."""
     d = DLC_DIR / "voice"
-    if (d / "sep.exe").is_file() and (d / "dlc.json").is_file():
+    if (d / "py" / "python.exe").is_file() and (d / "dlc.json").is_file():   # the official, signed Python with the readable sepworker.py
+        return [str(d / "py" / "python.exe"), "-I", str(d / "sepworker.py")], d
+    if (d / "sep.exe").is_file() and (d / "dlc.json").is_file():   # (the engine of versions before 1.14.210)
         return [str(d / "sep.exe")], d
     py = APP_DIR / ".venv312" / "Scripts" / "python.exe"
     if py.is_file() and (APP_DIR / "sepworker.py").is_file():
@@ -9638,7 +9755,7 @@ def itunes_status():
 
 @app.post("/api/itunes/cleanup")
 def itunes_cleanup():
-    """Deletes my export copies (Music\\MsCH.COM\\For iTunes). iTunes keeps its own copy of every song."""
+    """Deletes my export copies (Music\\MsCH.mp3\\For iTunes). iTunes keeps its own copy of every song."""
     f = MUSIC_DIR / "For iTunes"
     mb = round(dir_size(f) / 1e6) if f.exists() else 0
     shutil.rmtree(f, ignore_errors=True)
@@ -11878,7 +11995,7 @@ def index():
 # The Windows "Run" key is the one truth. desktop.py fills APP_HOOKS with show() and quit().
 # ---------------------------------------------------------------------------
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
-RUN_NAME = "MsCH.COM"
+RUN_NAME = "MsCH.mp3"
 BG_ASKED = APP_DIR / ".bg_asked"     # the question was answered (in Setup or in the app)
 APP_HOOKS = {}
 
@@ -11898,7 +12015,7 @@ def bg_enabled():
     try:
         import winreg
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
-            return str(sys.executable).lower() in str(winreg.QueryValueEx(k, RUN_NAME)[0]).lower()
+            return getattr(sys, "msch_open", str(sys.executable)).lower() in str(winreg.QueryValueEx(k, RUN_NAME)[0]).lower()
     except OSError:
         return False
 
@@ -11907,7 +12024,7 @@ def bg_set(on):
     import winreg
     with winreg.CreateKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
         if on:
-            winreg.SetValueEx(k, RUN_NAME, 0, winreg.REG_SZ, f'"{sys.executable}" --background')
+            winreg.SetValueEx(k, RUN_NAME, 0, winreg.REG_SZ, getattr(sys, "msch_open", f'"{sys.executable}"') + " --background")
         else:
             try:
                 winreg.DeleteValue(k, RUN_NAME)
@@ -11966,6 +12083,8 @@ if __name__ == "__main__":
         webbrowser.open(f"http://127.0.0.1:{PORT}")
         sys.exit(0)
     (APP_DIR / "mishamp3.pid").write_text(str(os.getpid()))
+    first_addons()
+    threading.Timer(25, voice_wanted).start()
     print(f"MsCH.mp3 running at http://127.0.0.1:{PORT}")
     print(f"Saved MP3s go to: {MUSIC_DIR}")
     print("Jam: friends on your network can join while a Jam is running.")

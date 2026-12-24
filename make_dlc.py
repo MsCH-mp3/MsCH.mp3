@@ -36,15 +36,15 @@ def main():
     voice()
 
 
-VOICE = ROOT / "build_sep" / "out" / "sep"   # made by build_all.ps1 (sep.exe + models), before this runs
+VOICE = ROOT / "build_voice"   # made by pack_voice.py (the official Python + the code of the engine + the models), before this runs
 
 
 def voice():
     """The AI voice separation engine as a hidden add-on (dlc\\voice): installed only together with an add-on that needs it (Karaoke, Mashup)."""
-    if not (VOICE / "sep.exe").is_file():
+    if not (VOICE / "sepworker.py").is_file():
         print("voice engine: not built (build_sep\\out\\sep missing), skipped")
         return
-    info = {"id": "voice", "name": "AI voice separation", "version": "2.5", "hidden": True, "engine": True,
+    info = {"id": "voice", "name": "AI voice separation", "version": "2.6", "hidden": True, "engine": True,
             "description": "The engine that splits a song into voice and instrumental on this PC (UVR MDX-Net, on the graphics card when there is one), and the speech model that times the words of the lyrics. Installed with Karaoke and Mashup."}
     out = OUT / "AI-Voice-engine.mmdlc"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:

@@ -2543,6 +2543,7 @@ html.rcol:not(.nocol) .queue{overflow:hidden;min-width:0;opacity:0;pointer-event
 .pvsep{display:flex;align-items:center;gap:10px;margin:16px 2px 8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .pvsep:before,.pvsep:after{content:"";flex:1;height:1px;background:currentColor;opacity:.3}
 .pvsep small{font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;opacity:.6}
+#voiceAsk{position:fixed;right:18px;bottom:52px;z-index:70;width:min(340px,92vw);padding:16px;border-radius:18px!important;background:color-mix(in srgb,var(--field) 92%,var(--ink));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:0 18px 50px rgba(0,0,0,.45);font-size:13px}#voiceAsk b{font-size:14px}#voiceAsk p{margin:8px 0 12px;line-height:1.45}#voiceAsk div{display:flex;justify-content:flex-end;gap:8px}
 /* 1.14.207: the lyrics window looks like the full screen: the same weight of the lines, the same looks, the same springs */
 #lyWin#lyWin .lyview{overflow-x:hidden}html:not(.lyglass) #lyWin#lyWin#lyWin .lyview .ly{opacity:.65;transition:opacity .35s,color .35s;transform:none}
 html:not(.lyglass) #lyWin#lyWin#lyWin .lyview .ly.past{opacity:.38}html:not(.lyglass) #lyWin#lyWin#lyWin .lyview .ly.gap:not(.on){opacity:.45}html:not(.lyglass) #lyWin#lyWin#lyWin .lyview .ly.on{opacity:1}
@@ -3137,10 +3138,29 @@ async function dlcPackRemove(pk, b){
 const xBadge = p => p.experimental ? ' <small class="xbadge" title="It works, but it is still being improved">EXPERIMENTAL</small>' : '';
 async function dlcDone(j, what){   // an add-on was added or removed: the app restarts by itself so it is really in
   await loadDlc();
-  const also = (j.also || []).map(dlcName), lost = (j.missing || []).map(dlcName);
-  toast(what + (also.length ? ' (with ' + also.join(', ') + ', which it needs)' : '') + (lost.length ? '. Could not find the file for: ' + lost.join(', ') : '') + '. Restarting…');
+  const also = (j.also || []).map(dlcName), lost = (j.missing || []).filter(x => x !== 'voice').map(dlcName), voice = (j.missing || []).includes('voice');
+  toast(what + (also.length ? ' (with ' + also.join(', ') + ', which it needs)' : '') + (lost.length ? '. Could not find the file for: ' + lost.join(', ') : '') + (voice ? '. The voice engine (1 GB) is downloaded in the background' : '') + '. Restarting…');
   setTimeout(restartApp, lost.length ? 4200 : 2200);
 }
+/* a new user, once: exact lyrics, karaoke and mashups need the voice engine (1 GB), which is not in the installer */
+async function voiceOffer(){
+  const r = await fetch('/api/voice/get').then(x => x.json()).catch(() => null); if(!r || r.have || r.on || !r.can || document.getElementById('voiceAsk')) return;
+  const b = document.createElement('div'); b.id = 'voiceAsk'; b.setAttribute('role', 'dialog');
+  b.innerHTML = '<b>Exact lyrics, karaoke and mashups?</b><p>They need the voice engine: a 1 GB download in the background. Everything works on your PC, nothing is sent anywhere. You can also add it later: Settings &gt; App &gt; Add-ons &gt; Karaoke.</p><div><button class="pill sm" data-vo="no">Not now</button><button class="pill sm primary" data-vo="yes">Download</button></div>';
+  document.body.append(b);
+  b.onclick = async e => { const k = e.target.closest('[data-vo]'); if(!k) return; b.remove(); if(k.dataset.vo === 'yes'){ await fetch('/api/voice/get', {method: 'POST'}); toast('The voice engine is on its way. You can listen meanwhile'); } };
+}
+/* the voice engine is downloaded in the background (it is not in Setup): how far it is, now and then */
+(function voiceWatch(){
+  let was = false, said = 0;
+  const look = async () => {
+    const r = await fetch('/api/voice/get').then(x => x.json()).catch(() => null);
+    if(r && r.on){ if(!was || Date.now() - said > 90000){ toast('Voice engine: ' + Math.round(r.p * 100) + ' % downloaded'); said = Date.now(); } was = true; }
+    else if(was){ was = false; toast(r && r.have ? 'The voice engine is ready: karaoke, mashups and exact lyrics work now' : 'The voice engine could not be downloaded. It goes on at the next start'); return; }
+    setTimeout(look, was ? 15000 : 120000);
+  };
+  if(location.pathname !== '/mini') setTimeout(look, 32000);
+})();
 async function lookReset(){   // Settings > Appearance > Restore: only the look, nothing else
   if(!confirm('Restore the Appearance to its defaults?\n\nStyle, brightness, your colors, the screen and button size, hover effects and cover shapes go back to normal. Your songs, playlists and other settings stay.')) return;
   ['mm_style', 'mm_theme', 'mm_bright', 'mm_zoom', 'mm_colors', 'mm_cc_modes', 'mm_cc_recent', 'mm_bubbles', 'mm_stylebg', 'mm_stylefx', 'mm_stylefx2', 'mm_fx_forge', 'mm_fx_metro', 'mm_metrobg', 'mm_fx_deck', 'mm_fx_aurora', 'mm_fx_vapor', 'mm_bevel', 'mm_bite', 'mm_simple', 'mm_btns', 'mm_el', 'mm_ccmarks', 'mm_waslight', 'mm_ccwin', 'mm_3d', 'mm_startfx', 'mm_zoomadj', 'mm_zoomfit2', 'mm_ws_lino', 'mm_ws_contact', 'mm_ws_flap', 'mm_ws_style'].forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
@@ -10342,7 +10362,7 @@ function tutEnd(){
   if(s.set) settingsClose();
   tutHush(s);
   s.el.classList.add('out'); setTimeout(() => s.el.remove(), 350);
-  if(UI.tut !== 'done'){ UI.tut = 'done'; saveUI(); }
+  if(UI.tut !== 'done'){ UI.tut = 'done'; saveUI(); setTimeout(voiceOffer, 1500); }
 }
 function tutFirst(){ if(UI.tut === 'new' && !bgHidden) setTimeout(tutStart, 900); }   // the very first start
 
@@ -10391,8 +10411,9 @@ function appShown(){ if(!bgHidden) return; bgHidden = false; lastAct = Date.now(
 
 /* ---------- what's new: shown once after an update (a brand new user gets the tutorial instead) ---------- */
 // For a release with something worth telling: give NEWS a new id and rewrite the list.
-const NEWS = {id: '1.14.209', groups: [
+const NEWS = {id: '1.14.210', groups: [
 ['New in this version', [
+['Quicker start', 'The app is packed in a new way: it opens about two seconds sooner and its files can be read by anyone.'],
 ['Widgets', 'Their settings work again. Remove one with its cross or a right click.'],
 ['Layout mode', 'A new look, and a Shape button that gives a window the shape of another style.'],
 ['Color Studio', 'Every part takes your colour in every style now, and the writing on it stays readable.'],
