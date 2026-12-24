@@ -1,0 +1,14 @@
+{
+  "pack": "visual",
+  "id": "newstyles",
+  "name": "New UI Styles",
+  "version": "3.2",
+  "optional": true,
+  "description": "More styles: Old TV (old CRT sets floating over your colour), Sky Desk, Northern Lights, Minimal, Solarpunk and Pointy Style. Choose below which of them show in Settings > Look.",
+  "entry": "pack.js",
+  "requires": [
+    "styles",
+    "orbit"
+  ],
+  "style": "pack.css"
+}

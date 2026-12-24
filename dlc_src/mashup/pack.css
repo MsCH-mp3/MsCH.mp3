@@ -1,0 +1,54 @@
+/* Mashup window, in the colours of the app */
+#mashWin{--o:var(--sel2,#ffa62b);--t:var(--ink,#e6eaee);--d:color-mix(in srgb,var(--ink,#e6eaee) 60%,transparent);--l:color-mix(in srgb,var(--dk,#111) 70%,#000);--w:color-mix(in srgb,var(--face,#2b3036) 80%,#000);--s:color-mix(in srgb,var(--dk,#111) 50%,#000);
+  position:fixed;left:50%;top:50%;width:min(560px,96vw);max-height:92vh;overflow:auto;transform:translate(-50%,-48%) scale(.97);opacity:0;z-index:99975;color:var(--t);font:12px "Segoe UI",Arial,sans-serif;
+  background:linear-gradient(var(--hi,#444),var(--face,#2b3036));border:1px solid var(--l);border-radius:8px!important;box-shadow:0 18px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);transition:opacity .2s ease,transform .25s cubic-bezier(.22,.9,.25,1);user-select:none}
+#mashWin.open{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#mashWin *{box-sizing:border-box;text-shadow:none!important}
+#mashWin .mmh{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;cursor:move;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px);border-bottom:1px solid var(--l)}
+#mashWin .mmlogo{letter-spacing:.3em;font-weight:800;color:var(--o)}
+#mashWin .mmh button{width:26px;height:24px;border:1px solid var(--l);background:var(--w);color:var(--t);font-size:17px;line-height:1;cursor:pointer}
+#mashWin .mmh button:hover{background:#c0392b;color:#fff}
+#mashWin .mmbody{padding:12px 16px 14px;display:flex;flex-direction:column;gap:9px}
+#mashWin .mmsongs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#mashWin .mmsong{display:flex;gap:10px;align-items:center;padding:8px 10px;background:var(--s);color:#eef4f0;border:1px solid var(--l);min-width:0}
+#mashWin .mmsong i{font-style:normal;font-weight:800;font-size:18px;color:var(--o)}
+#mashWin .mmsong div{min-width:0}
+#mashWin .mmsong b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mashWin .mmsong span{display:block;font:11px Consolas,monospace;color:var(--o)}
+#mashWin .mmsel,#mashWin .mmsl{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center}
+#mashWin .mmsel{grid-template-columns:86px minmax(0,1fr)}
+#mashWin .mmsel span,#mashWin .mmsl span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--d)}
+#mashWin select{height:28px;background:var(--s);color:#eef4f0;border:1px solid var(--l);padding:0 8px;min-width:0}
+#mashWin .mmsl input{width:100%;accent-color:var(--o)}
+#mashWin .mmsl b{font:11px Consolas,monospace;min-width:62px;text-align:right}
+#mashWin .mmsl.off{opacity:.45}
+#mashWin .mmck{display:flex;gap:8px;align-items:center;font-size:11.5px}
+#mashWin .mmfit{margin:0;padding:6px 10px;background:color-mix(in srgb,var(--o) 18%,transparent);border-left:3px solid var(--o);font-size:11.5px}
+#mashWin .mmbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#mashWin .mmbtns span{flex:1}
+#mashWin .mmbtns button{height:28px;padding:0 12px;border:1px solid var(--l);background:linear-gradient(var(--hi,#4b535c),var(--w));color:var(--t);font-weight:700;font-size:11px;cursor:pointer}
+#mashWin .mmbtns button:hover{color:var(--o)}
+#mashWin .mmbtns .mmgo{background:var(--o);color:#0e1418;padding:0 18px}
+#mashWin .mmst{margin:0;min-height:16px;font-weight:600}
+#mashWin .mmprog{height:10px;border:1px solid var(--d);background:rgba(0,0,0,.25);overflow:hidden;position:relative}
+#mashWin .mmprog[hidden]{display:none}
+#mashWin .mmprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--o),#7cf27c,var(--o));background-size:200% 100%;animation:mmflow 1.2s linear infinite;transition:width .35s}
+@keyframes mmflow{to{background-position:-200% 0}}
+html.calm #mashWin .mmprog i{animation:none}
+#mashWin .mmtip{margin:0;color:var(--d);font-size:11px;line-height:1.45}
+@media (max-width:560px){#mashWin .mmsongs{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#mashWin{transition:none}}
+#mashWin.emb{position:static;width:auto;max-height:420px;transform:none;opacity:1;background:none;border:0;box-shadow:none;transition:none;overflow:auto}
+#mashWin.emb .mmbody{padding:0 4px 0 0}
+#mashWin .mmmore summary{cursor:pointer;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--o)}
+#mashWin .mmmore>div{display:flex;flex-direction:column;gap:9px;padding-top:9px}
+
+.mmsync{margin:0;font-size:11.5px;opacity:.75;min-height:14px}
+/* inside Effects Studio: two columns, the soft shapes of the panel */
+#fxTop #mashWin.emb{--w:color-mix(in srgb,currentColor 7%,transparent);--s:color-mix(in srgb,currentColor 7%,transparent);--l:transparent;--t:inherit;--d:inherit;color:inherit}
+#fxTop #mashWin .mmbody{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;align-items:center}
+#fxTop #mashWin :is(.mmsongs,.mmfit,.mmbtns,.mmprog,.mmst,.mmsync,.mmtip,.mmmore){grid-column:1/-1}
+#fxTop #mashWin .mmsong{color:inherit;border:0;border-radius:14px!important}#fxTop #mashWin .mmfit{border-left:0;border-radius:12px!important}
+#fxTop #mashWin .mmbtns button{border:0;border-radius:999px!important;height:34px;background:color-mix(in srgb,currentColor 9%,transparent)}#fxTop #mashWin .mmbtns .mmgo{background:var(--o);color:#0b1216}
+#fxTop #mashWin select{color:inherit;border:0;border-radius:10px!important;height:34px}#fxTop #mashWin select option{background:var(--face);color:var(--ink)}
+#fxTop #mashWin .mmprog{border:0;border-radius:6px!important}#fxTop #mashWin :is(.mmsel,.mmsl) span{letter-spacing:0;text-transform:none;font-size:12.5px}

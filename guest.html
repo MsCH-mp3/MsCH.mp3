@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#008080">
+<title>MsCH.mp3 · Jam</title>
+<link rel="icon" id="fav" href="/assets/logo.png">
+<script>try{var z=parseFloat(localStorage.getItem("mm_zoom"));if(z>0){z=Math.max(.8,Math.min(1.35,z));document.documentElement.style.zoom=z;document.documentElement.style.setProperty("--zoom",z)};if(localStorage.getItem("mm_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<style>
+  /* the friends' page has the same windows as the player: friends window, home window, Now Playing, Queue, taskbar */
+  :root{--face:#c0c0c0;--hi:#fff;--hi2:#dfdfdf;--sh:#808080;--dk:#404040;--field:#fff;--ink:#000;--ink2:#404040;--sel:#000080;--sel2:#1084d0;--desk:#008080;--ok:#006000;--danger:#800000;
+        --raised:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--hi2);
+        --sunken:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--hi2),inset 2px 2px var(--dk)}
+  html[data-theme=dark]{--face:#2b2b2b;--hi:#5a5a5a;--hi2:#3a3a3a;--sh:#151515;--dk:#000;--field:#111;--ink:#e6e6e6;--ink2:#a8a8a8;--sel:#0a5c36;--sel2:#1f9d62;--desk:#000;--ok:#3ddc97;--danger:#ff6b6b;color-scheme:dark}
+  *{box-sizing:border-box;margin:0;padding:0;border-radius:0!important;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html,body{min-height:100%}
+  body{background:var(--desk);color:var(--ink);font:14px/1.35 "MS Sans Serif","Microsoft Sans Serif",Tahoma,"Segoe UI",Arial,sans-serif;padding:env(safe-area-inset-top) 0 30px}
+  button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+  svg{display:block}
+  .logo{object-fit:contain}
+
+  .app{display:grid;grid-template-columns:250px minmax(0,1fr) 270px;grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:6px;height:calc(100vh / var(--zoom,1) - 30px)}
+  .win{background:var(--face);box-shadow:var(--raised);display:flex;flex-direction:column;min-width:0;min-height:0}
+  .side{grid-column:1;grid-row:1/3}
+  .cwin{grid-column:2;grid-row:1}
+  .player{grid-column:2;grid-row:2}
+  .queue{grid-column:3;grid-row:1/3}
+  @media (max-width:900px){
+    body{padding-bottom:36px}
+    .app{display:flex;flex-direction:column;height:auto}
+    .player{order:1}.cwin{order:2;min-height:280px}.queue{order:3;min-height:200px}.side{order:4}
+  }
+  .wtitle{display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,var(--sel),var(--sel2));color:#fff;font-weight:700;font-size:13px;padding:2px 3px 2px 5px;margin:3px;min-height:20px;flex:none}
+  .wtitle .logo{width:16px;height:16px}
+  .wtitle small{font-weight:400;opacity:.85;margin-left:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+  .wbtns{margin-left:auto;display:flex;gap:2px}
+  .wbtns b{width:16px;height:14px;background:var(--face);color:var(--ink);box-shadow:var(--raised);font:700 10px/13px Arial,sans-serif;text-align:center;cursor:default}
+  .scroll{overflow:auto;min-height:0;flex:1;padding:0 6px 6px}
+  .lbl{font-weight:700;font-size:13px;margin:8px 0 4px}
+
+  .banner95{margin:6px 6px 0;background:var(--field);box-shadow:var(--sunken);padding:4px 6px;flex:none}
+  .banner95 img{display:block;width:100%;height:auto;max-height:70px;object-fit:contain}
+  .icons95{display:flex;gap:2px;margin:6px 6px 0;padding:4px 2px;background:var(--field);box-shadow:var(--sunken);flex:none}
+  .icons95 button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 1px;font-size:12px;color:var(--ink)}
+  .icons95 button:hover{background:var(--sel);color:#fff}
+  .icons95 .ico{font-size:24px;line-height:1.1;font-family:"Segoe UI Symbol","Segoe UI",Arial,sans-serif}
+  .ticker{margin:4px 6px 0;background:#000;color:#0f0;font:12px "Courier New",monospace;overflow:hidden;white-space:nowrap;box-shadow:var(--sunken);padding:2px 0;flex:none}
+  .ticker span{display:inline-block;padding-left:100%;animation:tick 22s linear infinite}
+  @keyframes tick{to{transform:translateX(-100%)}}
+
+  .banner{background:var(--field);box-shadow:var(--sunken);padding:8px 10px;margin:6px;text-align:center;flex:none}
+  .banner button{margin-top:6px}
+
+  .pill,.cb,.add{background:var(--face);color:var(--ink);box-shadow:var(--raised)}
+  .pill:active,.cb:active,.add:active,.pill.primary,.pill.on{box-shadow:var(--sunken)}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 12px;min-height:26px;font-weight:700}
+  .pill.sm{min-height:22px;padding:2px 9px;font-weight:400}
+  .pill:disabled,.cb:disabled{color:var(--sh);text-shadow:1px 1px var(--hi);cursor:default}
+  .pill.primary,.pill.on{background:repeating-conic-gradient(var(--face) 0 25%,var(--hi2) 0 50%) 0 0/2px 2px}
+  .add{width:28px;height:28px;display:grid;place-items:center}
+  .add svg{width:16px;height:16px}
+  .add.done{color:var(--ok);box-shadow:var(--sunken)}
+
+  .sbox{display:flex;gap:6px}
+  .sbox input[type=text],.dlg input[type=text]{flex:1;min-width:0;background:var(--field);color:var(--ink);border:none;box-shadow:var(--sunken);padding:5px 8px;font:inherit;font-size:16px;outline:none}
+  .opt{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12.5px}
+  .item{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dotted var(--sh)}
+  .item:last-child{border-bottom:none}
+  .item img,.item .ph{width:36px;height:36px;object-fit:cover;background:var(--face);box-shadow:var(--raised);display:grid;place-items:center;color:var(--ink2)}
+  .item b{display:block;font-weight:700;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .item span{display:block;color:var(--ink2);font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .item .m{min-width:0}
+  .list{background:var(--field);box-shadow:var(--sunken);padding:2px 6px;margin-top:6px}
+  .empty{color:var(--ink2);padding:8px 0;text-align:center}
+
+  .cwin .menubar{display:flex;margin:0 3px 3px;gap:1px;flex:none}
+  .menubar button{padding:2px 9px;font-size:13px;color:var(--ink)}
+  .menubar button:hover,.menubar button.open{box-shadow:inset -1px -1px var(--sh),inset 1px 1px var(--hi)}
+  .cmid{flex:1;min-height:0;margin:0 3px;background:var(--field);box-shadow:var(--sunken);display:flex;flex-direction:column;overflow:hidden}
+  .stage{flex:none;background:#000;display:grid;place-items:center;height:min(42vh,360px);position:relative;overflow:hidden}
+  .stage.noimg{height:auto;background:var(--field)}
+  .stage video{width:100%;height:100%;object-fit:contain;background:#000}
+  .stage #bigCover{width:100%;height:100%;display:grid;place-items:center;color:#888;font-size:60px}
+  .stage #bigCover img{width:100%;height:100%;object-fit:contain}
+  .stage .vmsg{position:absolute;left:0;right:0;bottom:0;padding:3px 8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px}
+  .cmid{position:relative}
+  .cmid.lyopen .stage{margin-right:50%}
+  .cmid.lyopen .welcome{display:none}
+  /* the lyrics: the same coloured panel as in the player, on the right half of the Home window */
+  .lywin{position:absolute;top:0;bottom:0;right:0;width:50%;z-index:3;display:flex;flex-direction:column;min-width:0;box-shadow:-4px 0 14px rgba(0,0,0,.25)}
+  .lywin[hidden]{display:none}
+  @media (max-width:700px){.lywin{width:100%}.cmid.lyopen .stage{margin-right:0}}
+  .lyview{flex:1;min-height:0;overflow-y:auto;padding:12px 18px 60px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));background:linear-gradient(135deg in oklch,var(--g1),var(--g2));background-size:150% 150%;animation:lyg 14s ease-in-out infinite;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+  @keyframes lyg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .lyhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .lyhead div{min-width:0;flex:1}
+  .lyhead b,.lyhead span.s{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lyhead span.s{opacity:.7;font-size:12px}
+  .lybadge{padding:3px 10px;border-radius:999px!important;background:rgba(255,255,255,.2);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .lynote{margin:10px 0 18px;padding:8px 12px;background:rgba(0,0,0,.25);font-size:12.5px;line-height:1.4}
+  .ly{font-size:clamp(17px,1.9vw,28px);font-weight:800;line-height:1.25;margin:14px 0;opacity:.38;cursor:pointer;transition:opacity .3s,transform .3s;transform-origin:left center;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+  .ly.past{opacity:.55}
+  .ly.on{opacity:1;transform:scale(1.035)}
+  .ly:hover{opacity:.7}
+  .lysk{height:26px;margin:18px 0;background:rgba(255,255,255,.14);animation:lysk 1.2s ease-in-out infinite}
+  .lysk:nth-child(2n){width:72%}.lysk:nth-child(3n){width:55%}
+  @keyframes lysk{50%{opacity:.4}}
+  .lyx{margin-left:auto;flex:none;border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:999px!important;width:28px;height:28px;font-size:16px;cursor:pointer}
+  .lyx:hover{background:rgba(255,255,255,.32)}
+  /* questions: a friend asks to pause / skip / jump and the others say yes or no */
+  #reqs{margin:0 3px 3px;display:flex;flex-direction:column;gap:3px;flex:none}
+  #reqs .rq{display:flex;align-items:center;gap:6px;background:var(--field);box-shadow:var(--sunken);padding:4px 8px;font-size:13px}
+  #reqs .rq span{flex:1;min-width:0}
+  .welcome{flex:1;display:grid;place-items:center;color:var(--ink2);padding:14px;text-align:center}
+  .statusbar{display:flex;gap:2px;margin:3px;font-size:12px;flex:none}
+  .statusbar span{flex:1;padding:1px 8px;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+  .statusbar #sync.ok{color:var(--ok)}
+
+  .player{padding:0 8px 8px}
+  .player .wtitle{margin:3px -5px 6px}
+  .pl-top{display:flex;gap:10px;align-items:center}
+  .cover{width:60px;height:60px;flex:none;background:var(--face);box-shadow:var(--raised);display:grid;place-items:center;color:var(--ink2);font-size:24px;overflow:hidden;padding:2px}
+  .cover img{width:100%;height:100%;object-fit:cover}
+  .viz{display:flex;align-items:flex-end;gap:2px;width:64px;height:48px;flex:none;background:#000;box-shadow:var(--sunken);padding:3px}
+  .viz i{flex:1;height:12%;background:#0f0}
+  body.pl .viz i{animation:eq .7s ease-in-out infinite alternate}
+  .viz i:nth-child(2){animation-delay:-.2s}.viz i:nth-child(3){animation-delay:-.5s}.viz i:nth-child(4){animation-delay:-.1s}.viz i:nth-child(5){animation-delay:-.4s}.viz i:nth-child(6){animation-delay:-.3s}
+  @keyframes eq{from{height:12%}to{height:95%}}
+  .pl-info{min-width:0;flex:1}
+  .nm b{display:block;font-size:15px;line-height:1.25;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .nm span{color:var(--ink2);font-size:12.5px;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+  .ctl{display:flex;justify-content:center;gap:6px;margin-top:8px}
+  .cb{width:46px;height:30px;display:grid;place-items:center}
+  .cb svg{width:18px;height:18px}
+  .cb.big{width:64px}
+  .pl-seek{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--ink2)}
+  .pl-seek #seek{flex:1}
+  .pl-seek #vol{width:90px;flex:none}
+  .pl-seek .pill{width:28px;min-height:24px;padding:0}
+  .pl-seek .pill svg{width:16px;height:16px;margin:auto}
+  .seekhint{text-align:center;color:var(--ink2);font-size:11.5px;min-height:15px}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:20px;background:none;outline:none;display:block}
+  input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--face);box-shadow:var(--sunken)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:20px;margin-top:-7px;background:var(--face);box-shadow:var(--raised)}
+  input[type=range]::-moz-range-track{height:6px;background:var(--face);box-shadow:var(--sunken)}
+  input[type=range]::-moz-range-thumb{width:11px;height:20px;background:var(--face);box-shadow:var(--raised);border:none}
+  input[type=range]:disabled::-webkit-slider-thumb{background:var(--sh);box-shadow:none;width:4px}
+  input[type=range]:disabled::-moz-range-thumb{background:var(--sh);box-shadow:none;width:4px}
+  @media (max-width:520px){.pl-seek #vol{width:64px}.viz{display:none}}
+
+  .queue .qsec{margin:0 6px}
+  .queue .say{margin:6px;flex:none}
+
+  #taskbar{position:fixed;left:0;right:0;bottom:0;height:30px;background:var(--face);border-top:2px solid var(--hi);display:flex;align-items:center;gap:4px;padding:2px 3px;z-index:20}
+  #taskbar button{display:flex;align-items:center;gap:5px;height:24px;padding:0 8px;font-size:13px;color:var(--ink);background:var(--face);box-shadow:var(--raised);max-width:240px;white-space:nowrap}
+  #taskbar button img{width:16px;height:16px;object-fit:contain}
+  #taskbar .task{min-width:90px;overflow:hidden}
+  #taskbar .task span{overflow:hidden;text-overflow:ellipsis}
+  #taskbar .task.on{box-shadow:var(--sunken);background:repeating-conic-gradient(var(--face) 0 25%,var(--hi) 0 50%) 0 0/2px 2px;font-weight:700}
+  #taskbar .tsep{width:2px;height:22px;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi);flex:none}
+  #taskbar .tray{margin-left:auto;display:flex;align-items:center;gap:8px;height:24px;padding:0 10px;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi);font-size:12px}
+  @media (max-width:520px){#taskNow{display:none!important}}
+
+  #menu{position:fixed;z-index:50;background:var(--face);border:1px solid #000;box-shadow:inset -1px -1px var(--sh),inset 1px 1px var(--hi),2px 2px 0 rgba(0,0,0,.4);padding:2px;min-width:170px}
+  #menu button{display:block;width:100%;text-align:left;padding:4px 22px 4px 10px;font-size:13px;color:var(--ink)}
+  #menu button:hover{background:var(--sel);color:#fff}
+  #menu button.danger{color:var(--danger)}
+  #menu button.danger:hover{color:#fff}
+  #menu hr{border:none;border-top:1px solid var(--sh);border-bottom:1px solid var(--hi);margin:3px 2px}
+
+  .overlay{position:fixed;inset:0;z-index:40;background:var(--desk);display:grid;place-items:center;padding:12px}
+  .overlay.dim{background:rgba(0,0,0,.35)}
+  .jb,.dlg{width:min(360px,100%);background:var(--face);border:1px solid #000;box-shadow:inset -1px -1px var(--sh),inset 1px 1px var(--hi),3px 3px 0 rgba(0,0,0,.4);padding:3px}
+  .dlg{width:min(560px,100%);max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+  .dlg .body{display:flex;min-height:0;flex:1;gap:6px;padding:6px}
+  .dlg .tabs{flex:none;width:130px;display:flex;flex-direction:column;gap:2px;background:var(--field);box-shadow:var(--sunken);padding:3px}
+  .dlg .tabs button{text-align:left;padding:4px 8px;font-size:13px}
+  .dlg .tabs button.on{background:var(--sel);color:#fff}
+  .dlg .pane{flex:1;min-width:0;overflow:auto;padding:2px 4px}
+  .dlg h3{font-size:14px;margin-bottom:6px}
+  .dlg p{color:var(--ink2);font-size:12.5px;margin:4px 0}
+  .dlg .row{display:flex;align-items:center;gap:8px;margin:7px 0}
+  .dlg .row select{background:var(--field);color:var(--ink);border:none;box-shadow:var(--sunken);padding:3px 6px;font:inherit}
+  .dlg .foot{display:flex;justify-content:flex-end;padding:0 6px 6px}
+  @media (max-width:520px){.dlg .body{flex-direction:column}.dlg .tabs{width:auto;flex-direction:row;flex-wrap:wrap}}
+  .jb .in{padding:0 14px 14px;text-align:center}
+  .jb .wtitle{margin:3px 3px 12px}
+  .jb .logo{width:56px;height:56px;margin:0 auto 8px}
+  .jb h1{font-size:19px;margin-bottom:4px}
+  .jb p{margin-bottom:12px}
+  .jb input{width:100%;background:var(--field);color:var(--ink);border:none;box-shadow:var(--sunken);padding:9px 10px;font:inherit;font-size:16px;outline:none;text-align:center;margin-bottom:10px}
+  .jb .pill{width:100%;padding:9px;font-size:15px}
+
+  #nextPop{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));z-index:30;width:min(340px,92vw);display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;
+           background:var(--face);border:1px solid #000;box-shadow:var(--raised);padding:8px;transform:translate(-50%,-160%);opacity:0;pointer-events:none;transition:.3s}
+  #nextPop.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  #nextPop img,#nextPop .ph{width:44px;height:44px;object-fit:cover;background:var(--field);box-shadow:var(--sunken);display:grid;place-items:center}
+  #nextPop small{display:block;color:var(--sel);font-size:11px;font-weight:700}
+  #nextPop b{display:block;font-size:13.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #nextPop span{display:block;color:var(--ink2);font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #nextPop button{width:24px;height:24px;font-size:13px;box-shadow:var(--raised);background:var(--face)}
+  #toast{position:fixed;left:50%;bottom:42px;transform:translateX(-50%);background:var(--face);color:var(--ink);border:1px solid #000;box-shadow:var(--raised);padding:6px 16px;opacity:0;pointer-events:none;transition:.25s;max-width:88vw;z-index:60;text-align:center}
+  #toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- LEFT: logo, buttons, add a song -->
+  <aside class="win side">
+    <div class="wtitle"><img class="logo" src="/assets/logo.png" alt=""><span>MsCH.mp3</span><span class="wbtns"><b>_</b><b>&#9633;</b><b>&times;</b></span></div>
+    <div class="banner95"><img src="/assets/title.png" alt="MsCH.mp3"></div>
+    <div class="icons95">
+      <button id="iSet"><span class="ico">&#9881;</span><span>Settings</span></button>
+      <button id="iLy"><span class="ico">&#9835;</span><span>Lyrics</span></button>
+      <button id="iVid" hidden><span class="ico">&#9654;</span><span>Video</span></button>
+      <button id="iTheme"><span class="ico">&#9680;</span><span id="iThemeTxt">Black</span></button>
+    </div>
+    <div class="ticker" id="ticker"><span>&#9835; Welcome to the Jam &#9733; everyone hears the same song at the same moment &#9733; add a song, say hi to the host &#9733; open Settings to change what you hear and see &#9835;</span></div>
+    <div class="scroll">
+      <section id="addCard">
+        <div class="lbl">Add a song</div>
+        <div class="sbox"><input type="text" id="q" placeholder="Search songs, artists…" autocomplete="off" enterkeyhint="search"><button class="pill" id="sgo">Search</button></div>
+        <label class="opt"><input type="checkbox" id="asNext"> Play it next (instead of at the end)</label>
+        <div id="results"></div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- CENTER: home (video or cover, lyrics) -->
+  <div class="win cwin">
+    <div class="wtitle"><img class="logo" src="/assets/logo.png" alt=""><span>Home</span><small id="who">Connecting…</small><span class="wbtns"><b>_</b><b>&#9633;</b><b>&times;</b></span></div>
+    <div class="menubar"><button data-m="file"><u>F</u>ile</button><button data-m="view"><u>V</u>iew</button><button data-m="help"><u>H</u>elp</button></div>
+    <div class="banner" id="tapBanner" hidden>
+      Tap to start the sound on your device
+      <div><button class="pill" id="tapBtn">▶ Tap to listen</button></div>
+    </div>
+    <div class="banner" id="endBanner" hidden></div>
+    <div id="reqs" hidden></div>
+    <div class="cmid" id="cmid">
+      <div class="stage" id="stage">
+        <div id="bigCover">♪</div>
+        <video id="vid" muted playsinline preload="auto" hidden></video>
+        <div class="vmsg" id="vMsg" hidden></div>
+      </div>
+      <section id="lyBox" class="lywin" hidden></section>
+      <div class="welcome" id="welcome">Turn on Lyrics or Video from the buttons on the left, or open Settings.</div>
+    </div>
+    <div class="statusbar"><span id="sync"></span><span id="likeN"></span><span id="bpmN"></span><span id="stVer">Jam</span></div>
+  </div>
+
+  <!-- BOTTOM CENTER: now playing -->
+  <section class="win player">
+    <div class="wtitle"><span>Now Playing</span><span class="wbtns"><b>_</b><b>&#9633;</b><b>&times;</b></span></div>
+    <div class="pl-top">
+      <div id="cover" class="cover">♪</div>
+      <div class="viz" id="viz"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pl-info">
+        <div class="nm"><b id="title">Waiting for the host to play something…</b><span id="chan"></span><span id="stats"></span></div>
+        <div class="acts">
+          <button class="pill sm" id="likeBtn">Like</button>
+          <button class="pill sm" id="voteBtn" hidden></button>
+          <button class="pill sm" id="lyBtn" title="The words of the song that is playing">Lyrics</button>
+          <button class="pill sm" id="vidBtn" title="The music video (the host switched it on)" hidden>Video</button>
+          <button class="pill sm" id="singBtn" title="Take the singer out of the song (the host's computer makes it)">Singer out</button>
+        </div>
+      </div>
+    </div>
+    <div class="ctl" id="ctl">
+      <button class="cb" data-c="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM9.5 12L19 5v14z"/></svg></button>
+      <button class="cb big" data-c="toggle" aria-label="Play or pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="cb" data-c="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM14.5 12L5 5v14z"/></svg></button>
+    </div>
+    <div class="pl-seek">
+      <span id="tcur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled aria-label="Position in the song"><span id="tdur"></span>
+      <button class="pill" id="mute" aria-label="Mute"></button><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume (only for you)">
+    </div>
+    <div class="seekhint" id="seekHint"></div>
+    <span id="volN" hidden>100%</span>
+  </section>
+
+  <!-- RIGHT: queue -->
+  <aside class="win queue">
+    <div class="wtitle"><span>Queue</span><span class="wbtns"><b>_</b><b>&#9633;</b><b>&times;</b></span></div>
+    <div class="scroll">
+      <div class="lbl">Up next</div>
+      <div class="list" id="upnext"><div class="empty">Nothing queued yet</div></div>
+      <section id="shareCard" hidden></section>
+      <div style="margin:10px 0 4px"><button class="pill sm" id="shareMine" title="Show your most played songs of this week to everyone in the Jam">Share my week</button></div>
+    </div>
+    <div class="sbox say" id="sayRow"><input type="text" id="sayIn" placeholder="Say something to the host…" maxlength="80" autocomplete="off" enterkeyhint="send"><button class="pill" id="sayBtn">Send</button></div>
+  </aside>
+</div>
+
+<div id="taskbar">
+  <button class="start" id="startBtn"><img src="/assets/logo.png" alt=""><b>Start</b></button>
+  <span class="tsep"></span>
+  <button class="task on"><img src="/assets/logo.png" alt=""> <span>MsCH.mp3 Jam</span></button>
+  <button class="task" id="taskNow" title="Now playing">&#9835; <span id="taskNowTxt">Nothing playing</span></button>
+  <span class="tray"><span id="clock"></span></span>
+</div>
+
+<div class="overlay" id="join">
+  <div class="jb">
+    <div class="wtitle"><img class="logo" src="/assets/logo.png" alt=""><span>MsCH.mp3 Jam</span></div>
+    <div class="in">
+      <img class="logo" src="/assets/logo.png" alt="">
+      <h1>Join the Jam</h1>
+      <p>Listen together, in sync. Add songs and hear them with everyone.</p>
+      <input type="text" id="nameIn" placeholder="Your name" maxlength="24" autocomplete="off">
+      <button class="pill" id="joinBtn">Join</button>
+    </div>
+  </div>
+</div>
+<div class="overlay dim" id="setDlg" hidden>
+  <div class="dlg" role="dialog" aria-label="Settings">
+    <div class="wtitle"><img class="logo" src="/assets/logo.png" alt=""><span>Settings</span><span class="wbtns"><b id="setX" style="cursor:pointer">&times;</b></span></div>
+    <div class="body"><div class="tabs" id="setTabs"></div><div class="pane" id="setPane"></div></div>
+    <div class="foot"><button class="pill" id="setOk">OK</button></div>
+  </div>
+</div>
+<div id="menu" hidden></div>
+<div id="nextPop"></div>
+<div id="toast"></div>
+<audio id="audio" preload="auto" playsinline></audio>
+<audio id="audio2" preload="auto" playsinline></audio>
+
+<script>
+const $ = s => document.querySelector(s);
+const SDEF = {vfeel: true, vbpm: true, stats: true, reqPop: true, autoLy: true, autoSing: false, vid: true, vidH: 480, popup: true, ticker: true, viz: true};
+let S = {...SDEF};
+try { S = {...SDEF, ...JSON.parse(localStorage.getItem('mj_set') || '{}')}; } catch(e){}
+const saveS = () => { try { localStorage.setItem('mj_set', JSON.stringify(S)); } catch(e){} };
+const audio = $('#audio');
+const SILENT = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+const code = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '').toUpperCase();
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => { if(!isFinite(s) || s <= 0) return '0:00'; s = Math.floor(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+const ICON = {
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+  vol:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>',
+  mute:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'
+};
+let toastT; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800); }
+
+let gid, name = '';
+try { gid = localStorage.getItem('mj_id'); name = localStorage.getItem('mj_name') || ''; } catch(e){}
+if(!gid){ gid = Math.random().toString(36).slice(2, 12); try { localStorage.setItem('mj_id', gid); } catch(e){} }
+$('#nameIn').value = name;
+
+let last = null, recvAt = 0, rtt = 0, trackId = null, unlocked = false, lastSeek = 0, stale = false, dead = false, polling = false, lastTrack = null;
+
+/* ---------- joining ---------- */
+$('#joinBtn').onclick = join;
+$('#nameIn').addEventListener('keydown', e => { if(e.key === 'Enter') join(); });
+function join(){
+  name = $('#nameIn').value.trim().slice(0, 24) || 'Guest';
+  try { localStorage.setItem('mj_name', name); } catch(e){}
+  unlocked = true;
+  audio.src = SILENT; audio.play().catch(() => {});   // unlocks sound on phones (needs a tap)
+  $('#join').hidden = true;
+  if(lastTrack) loadTrack(lastTrack);
+  poll(); stream();
+  if(S.autoSing && !singOn) $('#singBtn').click();
+}
+$('#tapBtn').onclick = () => { $('#tapBanner').hidden = true; unlocked = true; audio.play().then(apply).catch(() => {}); };
+
+/* ---------- following the host ---------- */
+async function poll(){
+  if(dead || polling || !unlocked) return;
+  polling = true;
+  const t0 = performance.now();
+  try {
+    const res = await fetch(`/api/jam/g/state?c=${encodeURIComponent(code)}&id=${gid}&name=${encodeURIComponent(name)}`, {cache:'no-store'});
+    const r = await res.json();
+    const t1 = performance.now();
+    rtt = (t1 - t0) / 1000; recvAt = t1;
+    if(r.error === 'kicked') over('The host removed you from the Jam.');
+    else if(res.status === 404 || r.error) over('This Jam doesn’t exist or has ended.');
+    else handle(r);
+  } catch(e){ $('#who').textContent = 'Connection lost… retrying'; }
+  polling = false;
+}
+setInterval(poll, 3000);   // a slow check (it also measures the delay and covers a lost connection)
+let es = null;
+function stream(){   // the host's changes are pushed to this page the moment they happen
+  if(dead || es || !unlocked || !window.EventSource) return;
+  es = new EventSource(`/api/jam/g/stream?c=${encodeURIComponent(code)}&id=${gid}&name=${encodeURIComponent(name)}`);
+  es.onmessage = e => { try { recvAt = performance.now(); handle(JSON.parse(e.data)); } catch(err){} };
+  es.addEventListener('over', () => { es.close(); es = null; over('This Jam doesn’t exist or has ended.'); });
+  es.onerror = () => { if(es){ es.close(); es = null; } setTimeout(stream, 2000); };
+}
+setInterval(stream, 2500);
+
+function over(msg){
+  dead = true; audio.pause();
+  $('#endBanner').textContent = msg; $('#endBanner').hidden = false; $('#who').textContent = 'Disconnected';
+}
+function handle(r){
+  if(performance.now() < seekUntil && r.state && r.state.track && r.state.track.id === trackId){   // right after my jump: keep my position until the host has moved too
+    const got = r.state.pos + (r.state.playing ? r.server_now - r.state.ts : 0), want = seekTo + (r.state.playing ? (performance.now() - seekAt) / 1000 : 0);
+    if(Math.abs(got - want) > 2){ r.state = {...r.state, pos: want, ts: r.server_now}; } else seekUntil = 0;
+  }
+  last = r;
+  const s = r.state;
+  const hn = (r.host || '').trim(), who = hn ? `${hn}'s Jam` : 'Connected';
+  $('#who').textContent = r.guests.length ? `${hn ? hn + "'s Jam · " : ''}Listening with ${r.guests.length} friend${r.guests.length > 1 ? 's' : ''}` : who;
+  document.querySelectorAll('#ctl .cb').forEach(b => { b.disabled = !r.control; b.title = r.control ? (r.rules && r.rules.ask ? 'The others have to agree first' : '') : 'The host decides'; });
+  applyRules(r);
+  $('#addCard').hidden = r.allow_add === false;
+  seekRule(r);
+  showReqs(r); showVote(r); showLike(r); showShare(r); tabsRefresh(); vidUpdate();
+  if(!s || !s.track){
+    lastTrack = null; trackId = null; setNow(null); audio.pause(); renderUp([]); return;
+  }
+  stale = (r.server_now - s.ts) > 5;
+  if(s.track.id !== trackId){
+    trackId = s.track.id; lastTrack = s.track; lastSeek = 0;
+    setNow(s.track);
+    const tid = trackId; hideNextPop(); setTimeout(() => showNextPop(tid), 1500);
+    loadTrack(s.track);
+    statsLoad(s.track); bpmLoad(s.track);
+  }
+  renderUp(s.upcoming || []);
+  const pp = document.querySelector('[data-c="toggle"]');
+  if(pp) pp.innerHTML = (s.playing && !stale) ? ICON.pause.replace('<svg', '<svg style="width:30px;height:30px"') : ICON.play.replace('<svg', '<svg style="width:30px;height:30px"');
+  apply();
+}
+/* ---------- questions: when a friend (or you) wants to pause / skip / jump, the others say yes or no ---------- */
+const REQ_TXT = q => q.kind === 'toggle' ? 'pause or play' : q.kind === 'next' ? 'skip this song' : q.kind === 'prev' ? 'go back' : 'jump to ' + fmt(q.pos);
+let reqSeen = {}, reqSig = '';
+function showReqs(r){
+  const me = gid.slice(0, 8), list = r.reqs || [], rows = [];
+  list.forEach(q => { if(q.by === me && q.status !== 'wait' && !reqSeen[q.id]){ reqSeen[q.id] = 1; toast((q.status === 'yes' ? 'Allowed: ' : 'Not allowed: ') + REQ_TXT(q)); } });
+  list.filter(q => q.status === 'wait').forEach(q => {
+    if(q.by === me) rows.push(`<div class="rq"><span>Waiting for a yes to ${esc(REQ_TXT(q))}… (${q.yes}/${q.need})</span></div>`);
+    else if(S.reqPop && q.who !== 'host' && !q.voted.includes(me)) rows.push(`<div class="rq"><span><b>${esc(q.name)}</b> wants to ${esc(REQ_TXT(q))}</span><button class="pill sm" data-rq="${q.id}" data-yes="0">Deny</button><button class="pill sm primary" data-rq="${q.id}" data-yes="1">Allow</button></div>`);
+  });
+  const sig = rows.join(''); if(sig === reqSig) return; reqSig = sig;
+  $('#reqs').hidden = !rows.length; $('#reqs').innerHTML = sig;
+}
+$('#reqs').addEventListener('click', async e => {
+  const b = e.target.closest('[data-rq]'); if(!b) return; b.disabled = true;
+  try { await fetch('/api/jam/g/req-vote', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({c: code, id: gid, req: b.dataset.rq, yes: b.dataset.yes === '1'})}); } catch(err){}
+  reqSig = ''; poll();
+});
+/* ---------- vote to skip: when half of the friends agree, the host skips the song ---------- */
+let votedFor = null;
+function showVote(r){
+  const b = $('#voteBtn'), t = r.state && r.state.track;
+  if(!b) return;
+  if(t && t.id !== votedFor && b.dataset.t !== t.id){ b.dataset.t = t.id; b.disabled = false; }
+  b.hidden = !(r.vote && !r.control && t);
+  if(b.hidden) return;
+  const mine = votedFor === (t && t.id);
+  b.textContent = mine ? `You voted to skip · ${r.votes || 0}/${r.need || 1}` : `Vote to skip · ${r.votes || 0}/${r.need || 1}`;
+  b.disabled = mine;
+}
+$('#voteBtn').onclick = async () => {
+  const t = last && last.state && last.state.track; if(!t) return;
+  try {
+    const r = await fetch('/api/jam/g/vote', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({c: code, id: gid})}).then(x => x.json());
+    if(r.error){ toast(r.error); return; }
+    votedFor = t.id; toast(r.skipped ? 'Enough votes: skipping' : 'Vote counted');
+    if(last) showVote({...last, votes: r.votes, need: r.need});
+  } catch(e){ toast('Could not vote'); }
+};
+/* ---------- like, say something, the host's shared week ---------- */
+let likedFor = null;
+const post = (url, body) => fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({c: code, id: gid, name, ...body})}).then(x => x.json());
+function showLike(r){
+  const t = r.state && r.state.track, b = $('#likeBtn');
+  b.hidden = !t; $('#likeN').textContent = t && r.likes ? r.likes + (r.likes > 1 ? ' friends like this song' : ' friend likes this song') : '';
+  if(!t) return;
+  const mine = likedFor === t.id; b.disabled = mine; b.textContent = mine ? 'You like this song' : 'Like this song';
+}
+$('#likeBtn').onclick = async () => {
+  const t = last && last.state && last.state.track; if(!t) return;
+  try { const r = await post('/api/jam/g/react', {kind: 'like'}); if(r.error){ toast(r.error); return; } likedFor = t.id; if(last){ last.likes = r.likes; showLike(last); } toast('The host sees that you like it'); }
+  catch(e){ toast('Could not send'); }
+};
+async function say(){
+  const v = $('#sayIn').value.trim(); if(!v) return;
+  try { const r = await post('/api/jam/g/react', {kind: 'say', text: v}); if(r.error){ toast(r.error); return; } $('#sayIn').value = ''; toast('Sent to the host'); }
+  catch(e){ toast('Could not send'); }
+}
+$('#sayBtn').onclick = say; $('#sayIn').addEventListener('keydown', e => { if(e.key === 'Enter'){ say(); e.target.blur(); } });
+let shareSig = '', shareList = [];
+function showShare(r){
+  const me = gid.slice(0, 8), secs = [];
+  if(r.share && r.share.items && r.share.items.length) secs.push({who: r.host || 'The host', s: r.share});
+  (r.shares || []).forEach(x => { if(x.by !== me && x.items && x.items.length) secs.push({who: x.name, s: x}); });
+  const mine = (r.shares || []).some(x => x.by === me), mb = $('#shareMine');
+  mb.hidden = RULES.share === false; mb.textContent = mine ? 'Stop sharing my week' : 'Share my week'; mb.dataset.on = mine ? '1' : '';
+  $('#shareCard').hidden = !secs.length;
+  const sig = JSON.stringify(secs) + (r.allow_add === false); if(sig === shareSig) return; shareSig = sig; shareList = secs;
+  $('#shareCard').innerHTML = secs.map((x, si) => `<div class="lbl">${esc(x.who)}: ${esc(x.s.title || 'My week in music')}</div>
+    <div style="font-size:12.5px;color:var(--ink2)">${x.s.count || 0} songs · ${x.s.hours || 0} hours listened this week</div>
+    <div class="list">${x.s.items.map((t, i) => `<div class="item"><img src="${esc(t.thumb)}" alt="" loading="lazy"><div class="m"><b>${esc(t.title)}</b><span>${esc(t.channel || '')}${t.n ? ' · ' + t.n + ' plays' : ''}</span></div>${r.allow_add === false ? '<span></span>' : `<button class="add" data-sh="${si}:${i}" aria-label="Add">${ICON.plus}</button>`}</div>`).join('')}</div>`).join('');
+}
+$('#shareCard').addEventListener('click', async e => {
+  const b = e.target.closest('[data-sh]'); if(!b || b.classList.contains('done')) return;
+  const [si, i] = b.dataset.sh.split(':').map(Number), t = shareList[si] && shareList[si].s.items[i]; if(!t) return;
+  b.classList.add('done'); b.innerHTML = ICON.check;
+  try { const r = await post('/api/jam/g/add', {track: t, next: $('#asNext').checked}); if(r.error) throw 0; toast('Added “' + t.title + '”'); }
+  catch(err){ b.classList.remove('done'); b.innerHTML = ICON.plus; toast('Could not add that song'); }
+});
+/* my week: the songs I really listened to in Jams on this device (kept here, shared only when I press the button) */
+const wkLoad = () => { try { return JSON.parse(localStorage.getItem('mj_week') || '[]').filter(e => Date.now() - e.at < 7 * 864e5); } catch(e){ return []; } };
+let wkFor = '', wkSecs = 0, wkDone = '';
+setInterval(() => {
+  if(!trackId || !lastTrack || audio.paused || !unlocked) return;
+  if(wkFor !== trackId){ wkFor = trackId; wkSecs = 0; }
+  if(wkDone === trackId) return;
+  wkSecs += 5; if(wkSecs < 30) return;
+  wkDone = trackId;
+  const t = lastTrack, ev = wkLoad(); ev.push({at: Date.now(), tr: {id: t.id, title: t.title, channel: t.channel, duration: t.duration, thumb: t.thumb}});
+  try { localStorage.setItem('mj_week', JSON.stringify(ev.slice(-400))); } catch(e){}
+}, 5000);
+$('#shareMine').onclick = async () => {
+  if($('#shareMine').dataset.on === '1'){ await post('/api/jam/g/share', {share: null}); toast('Stopped sharing your week'); poll(); return; }
+  let ev = wkLoad();
+  if(!ev.length && lastTrack){ const t = lastTrack; ev = [{at: Date.now(), tr: {id: t.id, title: t.title, channel: t.channel, duration: t.duration, thumb: t.thumb}}]; }   // nothing counted yet: share what plays now
+  if(!ev.length){ toast('Play a song in this Jam first, then share your week'); return; }
+  const by = {}; ev.forEach(e => { const o = by[e.tr.id] || (by[e.tr.id] = {t: e.tr, n: 0}); o.n++; });
+  const items = Object.values(by).sort((a, b) => b.n - a.n).slice(0, 8).map(o => ({...o.t, n: o.n}));
+  const hours = ev.reduce((a, e) => a + (e.tr.duration || 180), 0) / 3600;
+  try { const r = await post('/api/jam/g/share', {share: {items, hours, count: ev.length}}); toast(r.error || 'Everyone can see your week now'); poll(); } catch(err){ toast('Could not share'); }
+};
+function loadTrack(t){
+  if(!unlocked) return;
+  audio.src = `/api/proxy/${encodeURIComponent(t.id)}?c=${encodeURIComponent(code)}`;
+  audio.load();
+  audio.play().catch(() => { $('#tapBanner').hidden = false; });
+}
+function expectedNow(){
+  if(!last || !last.state) return 0;
+  const s = last.state;
+  let e = s.pos;
+  if(s.playing && !stale) e += (last.server_now - s.ts) + rtt / 2 + (performance.now() - recvAt) / 1000;
+  return e;
+}
+function apply(){
+  if(!unlocked || !last || !last.state || !last.state.track) return;
+  const s = last.state, exp = expectedNow();
+  if(!s.playing || stale){
+    if(!audio.paused) audio.pause();
+    $('#sync').className = 'sync'; $('#sync').textContent = stale ? 'Waiting for the host…' : 'Paused by the host';
+    return;
+  }
+  if(audio.readyState === 0) { $('#sync').textContent = 'Loading…'; return; }
+  const drift = audio.currentTime - exp;
+  if(audio.paused){
+    audio.currentTime = exp; lastSeek = performance.now();
+    audio.play().then(() => { $('#tapBanner').hidden = true; }).catch(() => { $('#tapBanner').hidden = false; });
+  } else if(Math.abs(drift) > 0.35 && performance.now() - lastSeek > 1500){
+    audio.currentTime = exp; lastSeek = performance.now();
+  }
+  const ok = Math.abs(audio.currentTime - exp) < 1.2 && !audio.paused;
+  $('#sync').className = 'sync' + (ok ? ' ok' : '');
+  $('#sync').textContent = ok ? 'In sync with the host' : 'Syncing…';
+}
+audio.addEventListener('loadedmetadata', apply);   // (the lyrics and the singer-out parts are further down)
+audio.addEventListener('canplay', apply);
+audio.addEventListener('waiting', () => { if(last && last.state && last.state.playing) $('#sync').textContent = 'Buffering…'; });
+audio.addEventListener('playing', () => { $('#tapBanner').hidden = true; });
+audio.addEventListener('error', () => { if(trackId) $('#sync').textContent = 'Could not load this song'; });
+
+function tabsRefresh(){ $('#welcome').hidden = !!(lyOn || vidShown()); }
+
+/* ---------- the timeline: when the host allows it, a friend can jump to any second and the whole Jam follows ---------- */
+let seekOk = false, dragging = false, seekTo = 0, seekAt = 0, seekUntil = 0;
+function seekRule(r){
+  seekOk = !!r.seek;
+  $('#seek').disabled = !seekOk;
+  $('#seekHint').textContent = (r.state && r.state.track) ? (seekOk ? (r.rules && r.rules.ask && r.rules.ask_seek !== false ? 'Drag the bar to ask for a jump (the others have to agree)' : 'Drag the bar to jump to any second (everyone follows)') : 'The host decides where the song is') : '';
+}
+const seekDur = () => (last && last.state && last.state.track && last.state.track.duration) || audio.duration || 0;
+$('#seek').addEventListener('pointerdown', () => { dragging = true; });
+$('#seek').addEventListener('input', () => { dragging = true; $('#tcur').textContent = fmt($('#seek').value / 1000 * seekDur()); });
+$('#seek').addEventListener('change', () => {
+  dragging = false;
+  const d = seekDur(); if(!seekOk || !d) return;
+  jumpTo($('#seek').value / 1000 * d);
+});
+async function jumpTo(p0){   // the bar and a click on a lyrics line both end here
+  if(!seekOk){ toast('The host decides where the song is'); return; }
+  const d = seekDur(), p = Math.max(0, Math.min((d || p0 + 1) - 0.5, p0));
+  try {
+    const r = await fetch('/api/jam/g/seek', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({c: code, id: gid, pos: p})}).then(x => x.json());
+    if(r.error){ toast(r.error); return; }
+    if(r.asked){ toast('Asked to jump to ' + fmt(p) + '… waiting for a yes'); return; }
+    seekTo = p; seekAt = performance.now(); seekUntil = seekAt + 3500;
+    if(last && last.state){ last.state = {...last.state, pos: p, ts: last.server_now}; recvAt = performance.now(); rtt = 0; }
+    try { audio.currentTime = p; } catch(e){}
+    toast('Jumped to ' + fmt(p));
+  } catch(e){ toast('Could not jump'); }
+}
+document.addEventListener('pointerup', () => { if(dragging) setTimeout(() => { dragging = false; }, 50); });
+/* ---------- pop-up: which song is next ---------- */
+let popT;
+function hideNextPop(){ clearTimeout(popT); $('#nextPop').classList.remove('show'); }
+function showNextPop(id){
+  if(!S.popup) return;
+  if(id !== trackId || !last || !last.state) return;
+  const n = (last.state.upcoming || [])[0]; if(!n) return;
+  const p = $('#nextPop');
+  p.innerHTML = `${n.thumb ? `<img src="${esc(n.thumb)}" alt="">` : '<div class="ph">♪</div>'}<div style="min-width:0"><small>Up next</small><b>${esc(n.title)}</b><span>${esc(n.channel || '')}</span></div><button aria-label="Close" data-popx>✕</button>`;
+  p.classList.add('show');
+  clearTimeout(popT); popT = setTimeout(hideNextPop, 7000);
+}
+$('#nextPop').addEventListener('click', e => { if(e.target.closest('[data-popx]')) hideNextPop(); });
+
+/* ---------- screen ---------- */
+const fmtN = n => n >= 1e9 ? (n / 1e9).toFixed(1).replace(/\.0$/, '') + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : String(n);
+let statTxt = '';
+async function statsLoad(t){
+  statTxt = ''; paintStatsTxt();
+  if(!t || String(t.id).startsWith('local:')) return;
+  try {
+    const r = await fetch(`/api/jam/g/stats/${encodeURIComponent(t.id)}?c=${encodeURIComponent(code)}`).then(x => x.json());
+    if(trackId !== t.id || r.error) return;
+    const bits = []; if(r.views != null) bits.push(fmtN(r.views) + ' views'); if(r.likes != null) bits.push(fmtN(r.likes) + ' likes');
+    statTxt = bits.join(' · '); paintStatsTxt();
+  } catch(e){}
+}
+function paintStatsTxt(){ $('#stats').textContent = (S.stats && RULES.stats !== false) ? statTxt : ''; }
+function setNow(t){
+  $('#title').textContent = t ? t.title : 'Waiting for the host to play something…';
+  $('#chan').textContent = t ? (t.channel || '') : '';
+  $('#taskNowTxt').textContent = t ? t.title : 'Nothing playing';
+  $('#bigCover').innerHTML = t && t.thumb ? `<img src="${esc(t.thumb)}" alt="">` : '♪';
+  $('#cover').innerHTML = t && t.thumb ? `<img src="${esc(t.thumb)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px">` : '♪';
+  $('#tdur').textContent = t && t.duration ? fmt(t.duration) : '';
+  if(!t){ $('#seek').value = 0; $('#tcur').textContent = '0:00'; $('#sync').textContent = ''; }
+}
+setInterval(() => {
+  if(!last || !last.state || !last.state.track) return;
+  const e = expectedNow(), d = last.state.track.duration || audio.duration || 0;
+  $('#tcur').textContent = fmt(e);
+  if(!last.state.track.duration && audio.duration) $('#tdur').textContent = fmt(audio.duration);
+  if(!dragging) $('#seek').value = d ? Math.min(1000, e / d * 1000) : 0;
+}, 250);
+function renderUp(list){
+  $('#upnext').innerHTML = list.length ? list.map(t => `<div class="item">
+      ${t.thumb ? `<img src="${esc(t.thumb)}" alt="" loading="lazy">` : '<div class="ph">♪</div>'}
+      <div class="m"><b>${esc(t.title)}</b><span>${esc(t.channel || '')}</span></div><span></span></div>`).join('')
+    : '<div class="empty">Nothing queued yet. Add a song above!</div>';
+}
+
+/* ---------- volume ---------- */
+$('#mute').innerHTML = ICON.vol;
+let userMuted = false;
+function applyVol(){   // the song (or the song without its singer) comes out at the volume you chose; 0 is silent
+  const v = $('#vol').value / 100, sing = singOn && karUrl && karFor === trackId && !a2.error;
+  audio.volume = v; a2.volume = v;
+  audio.muted = userMuted || !!sing; a2.muted = userMuted;
+  $('#mute').innerHTML = (userMuted || v === 0) ? ICON.mute : ICON.vol;
+  $('#volN').textContent = (userMuted || v === 0) ? 'off' : Math.round(v * 100) + '%';
+}
+$('#mute').onclick = () => { userMuted = !userMuted; applyVol(); };
+$('#vol').oninput = () => { if(userMuted && $('#vol').value > 0) userMuted = false; applyVol(); };
+
+/* ---------- lyrics: the same panel as in the player (coloured, big lines, click a line to jump), in time with the song ---------- */
+let lyOn = false, lyFor = '', lyData = null, lyIdx = -1, lyClosed = false, lyUserAt = 0, lyAutoFor = '';
+const lyMem = {}, lyBusy = {}, lyColors = {};
+const lyGrad = id => lyColors[id] || (lyColors[id] = (() => { const h = Math.random() * 360, h2 = (h + 45 + Math.random() * 75) % 360; return [`hsl(${h | 0} 80% 40%)`, `hsl(${h2 | 0} 85% 24%)`]; })());
+function lyFetch(id, t){
+  if(lyMem[id]) return Promise.resolve(lyMem[id]);
+  if(lyBusy[id]) return lyBusy[id];
+  const who = (t.channel || '').replace(/\s*-\s*Topic$/i, '').replace(/VEVO$/i, '');
+  return lyBusy[id] = fetch(`/api/jam/g/lyrics/${encodeURIComponent(id)}?c=${encodeURIComponent(code)}&title=${encodeURIComponent(t.title || '')}&artist=${encodeURIComponent(who)}&dur=${Math.round(t.duration || 0)}`).then(x => x.json()).catch(() => ({kind: 'none', lines: []})).then(d => { d = d && d.lines ? d : {kind: 'none', lines: []}; lyMem[id] = d; delete lyBusy[id]; return d; });
+}
+function lyHtml(t, d){
+  const g = lyGrad(t.id);
+  const note = !d ? '' : d.kind === 'synced' ? ('Experimental: words and timing from ' + (d.src ? 'the ' + esc(d.src) + ' lyrics library' : 'an online lyrics database') + '.' + (d.shift ? ' The timing did not fit this video, so it was moved by ' + (d.shift > 0 ? '+' : '') + d.shift + ' seconds automatically.' : ' Usually right, but it can be a different version of the song.'))
+    : d.kind === 'plain' ? 'Experimental: the real words from an online lyrics database, but this song has no timing, so the highlighted line is only a guess. Click a line to jump there.'
+    : d.kind === 'auto' ? 'Experimental: these words are made automatically from the video\'s captions. They can be wrong, most of all for fast, sung or heavily accented songs.'
+    : d.kind === 'manual' ? 'Experimental: from the subtitles of the video. Usually right, but the timing can be a little off.'
+    : 'No lyrics found for this song. Instrumental songs, and songs whose words are hard to recognise, often have none.';
+  const body = !d ? '<div class="lysk"></div>'.repeat(7) : d.lines.map((l, i) => `<div class="ly" data-i="${i}" data-t="${l.t}">${esc(l.x)}</div>`).join('');
+  return `<div class="lyview" style="--g1:${g[0]};--g2:${g[1]}"><div class="lyhead"><div><b>${esc(t.title || '')}</b><span class="s">${esc(t.channel || '')}</span></div><span class="lybadge">Experimental</span><button class="lyx" data-lyclose title="Close the lyrics">&times;</button></div>${note ? `<p class="lynote">${note}</p>` : ''}<div id="lyLines">${body}</div></div>`;
+}
+function lyShow(on){ lyOn = on; $('#lyBox').hidden = !on; $('#cmid').classList.toggle('lyopen', on); $('#lyBtn').classList.toggle('primary', on); tabsRefresh(); }
+async function lyOpen(auto){
+  if(!trackId || !lastTrack){ toast('Wait for a song to start'); return; }
+  if(auto !== true) lyClosed = false;
+  const id = trackId, t = lastTrack;
+  lyFor = id; lyIdx = -1; lyData = lyMem[id] || null;
+  lyShow(true); $('#lyBox').innerHTML = lyHtml(t, lyData);
+  if(!lyData){ const d = await lyFetch(id, t); if(!lyOn || lyFor !== id) return; lyData = d; $('#lyBox').innerHTML = lyHtml(t, lyData); }
+  lySync(true);
+}
+$('#lyBtn').onclick = () => { if(lyOn){ lyClosed = true; lyShow(false); } else lyOpen(); };
+$('#lyBox').addEventListener('wheel', () => { lyUserAt = Date.now(); }, {passive: true});
+$('#lyBox').addEventListener('click', e => {
+  if(e.target.closest('[data-lyclose]')){ lyClosed = true; lyShow(false); return; }
+  const l = e.target.closest('.ly'); if(l){ lyUserAt = 0; jumpTo(+l.dataset.t); }
+});
+function lySync(force){
+  const ls = lyData && lyData.lines; if(!lyOn || !ls || !ls.length || !last || !last.state) return;
+  const now = expectedNow() + .3; let i = -1; for(let k = 0; k < ls.length; k++){ if(ls[k].t <= now) i = k; else break; }
+  if(i === lyIdx && !force) return; lyIdx = i;
+  const box = $('#lyLines'); if(!box) return;
+  box.querySelectorAll('.ly').forEach((el, k) => { el.classList.toggle('on', k === i); el.classList.toggle('past', k < i); });
+  const el = box.querySelector('.ly.on'); if(el && Date.now() - lyUserAt > 4000) el.scrollIntoView({block: 'center', behavior: force ? 'auto' : 'smooth'});
+}
+setInterval(() => {
+  if(RULES.lyrics === false || !trackId || !lastTrack) return;
+  if(lyOn && lyFor !== trackId) lyOpen(true);   // a new song: the panel stays open with the new words
+  else if(!lyOn && S.autoLy && !lyClosed && unlocked && lyAutoFor !== trackId){   // like in the player: the words open by themselves when the song has some
+    const id = trackId; lyAutoFor = id;
+    lyFetch(id, lastTrack).then(d => { if(trackId === id && d.lines.length && !lyOn && !lyClosed && S.autoLy) lyOpen(true); });
+  }
+  lySync();
+}, 400);
+
+/* ---------- the song without its singer (the host's computer takes the voice out; every friend can use it) ---------- */
+const a2 = $('#audio2');
+let singOn = false, karFor = '', karUrl = '', karBusy = false;
+const singLabel = () => { $('#singBtn').textContent = karBusy ? 'Taking the singer out…' : singOn && karUrl && karFor === trackId ? 'Singer is out (click to bring back)' : 'Take the singer out'; };
+$('#singBtn').onclick = () => { singOn = !singOn; $('#singBtn').classList.toggle('primary', singOn); if(singOn) karPrep(); else { a2.pause(); applyVol(); } singLabel(); };
+async function karPrep(){
+  if(!singOn || !trackId || !lastTrack || karBusy || (karFor === trackId && karUrl)) return;
+  const id = trackId, t = lastTrack; karBusy = true; karFor = id; karUrl = ''; singLabel();
+  try {
+    const who = (t.channel || '').replace(/\s*-\s*Topic$/i, '').replace(/VEVO$/i, '');
+    const r = await fetch('/api/jam/g/kar', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({c: code, id, title: t.title || '', artist: who})}).then(x => x.json());
+    if(r.error){ toast(r.error); singOn = false; $('#singBtn').classList.remove('primary'); return; }
+    for(let i = 0; i < 240; i++){
+      await new Promise(res => setTimeout(res, 1000));
+      if(!singOn || trackId !== id) return;
+      const j = await fetch(`/api/jam/g/kar/job/${r.id}?c=${encodeURIComponent(code)}`).then(x => x.json());
+      if(j.status === 'error'){ toast('Could not take the singer out of this song'); singOn = false; $('#singBtn').classList.remove('primary'); return; }
+      if(j.status === 'done'){ karUrl = `/api/jam/g/kar/file/${r.id}?c=${encodeURIComponent(code)}`; a2.src = karUrl; a2.load(); toast('The singer is out of the song'); return; }
+    }
+  } catch(e){} finally { karBusy = false; if(trackId !== id) karFor = ''; singLabel(); applyVol(); }
+}
+setInterval(() => {
+  if(!singOn) return;
+  if(karFor !== trackId){ karUrl = ''; a2.pause(); karPrep(); applyVol(); return; }   // a new song: make it again (a song someone already did is ready at once)
+  if(!karUrl || a2.error) return;
+  if(Math.abs(a2.currentTime - audio.currentTime) > .3){ try { a2.currentTime = audio.currentTime; } catch(e){} }
+  a2.playbackRate = audio.playbackRate || 1;
+  if(audio.paused !== a2.paused){ if(audio.paused) a2.pause(); else a2.play().catch(() => {}); }
+  applyVol();
+}, 300);
+
+/* ---------- search + add ---------- */
+let found = [];
+async function search(){
+  const q = $('#q').value.trim(); if(!q) return;
+  $('#results').innerHTML = '<div class="empty">Searching…</div>';
+  try {
+    const r = await fetch(`/api/jam/g/search?c=${encodeURIComponent(code)}&q=${encodeURIComponent(q)}`).then(x => x.json());
+    if(r.error || !Array.isArray(r)){ $('#results').innerHTML = '<div class="empty">Search failed. Try again.</div>'; return; }
+    found = r;
+    $('#results').innerHTML = r.length ? r.map((t, i) => `<div class="item">
+        <img src="${esc(t.thumb)}" alt="" loading="lazy">
+        <div class="m"><b>${esc(t.title)}</b><span>${esc(t.channel || '')}${t.duration ? ' · ' + fmt(t.duration) : ''}</span></div>
+        <button class="add" data-i="${i}" aria-label="Add">${ICON.plus}</button></div>`).join('') : '<div class="empty">No songs found.</div>';
+  } catch(e){ $('#results').innerHTML = '<div class="empty">Search failed. Try again.</div>'; }
+}
+$('#sgo').onclick = search;
+$('#q').addEventListener('keydown', e => { if(e.key === 'Enter'){ search(); e.target.blur(); } });
+$('#results').addEventListener('click', async e => {
+  const b = e.target.closest('.add'); if(!b || b.classList.contains('done')) return;
+  const t = found[+b.dataset.i]; if(!t) return;
+  b.classList.add('done'); b.innerHTML = ICON.check;
+  try {
+    const r = await fetch('/api/jam/g/add', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({c: code, name, track: t, next: $('#asNext').checked})}).then(x => x.json());
+    if(r.error) throw 0;
+    toast('Added “' + t.title + '”');
+  } catch(err){ b.classList.remove('done'); b.innerHTML = ICON.plus; toast('Could not add that song'); }
+});
+document.querySelector('.ctl').addEventListener('click', async e => {
+  const b = e.target.closest('[data-c]'); if(!b) return;
+  try {
+    const r = await fetch('/api/jam/g/cmd', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({c: code, id: gid, cmd: b.dataset.c})}).then(x => x.json());
+    if(r.error) toast(r.error); else if(r.asked) toast('Asked: waiting for a yes…');
+  } catch(err){}
+});
+
+/* ---------- the host's rules decide which buttons a friend has ---------- */
+let RULES = {};
+function applyRules(r){
+  RULES = r.rules || {};
+  paintStatsTxt();
+  const R = k => RULES[k] !== false;
+  $('#lyBtn').hidden = !R('lyrics'); $('#iLy').hidden = !R('lyrics');
+  $('#singBtn').hidden = !R('sing');
+  $('#sayRow').hidden = !R('chat');
+  if(!R('like')) $('#likeBtn').hidden = true;
+  const v = !!RULES.video; $('#vidBtn').hidden = !v; $('#iVid').hidden = !v;
+  if(!R('lyrics') && lyOn) lyShow(false);
+  if(!R('sing') && singOn){ singOn = false; a2.pause(); applyVol(); singLabel(); }
+}
+
+/* ---------- the music video (only when the host allows it): the picture, in time with the sound ---------- */
+const vid = $('#vid');
+let vidFor = '';
+const vidShown = () => !!(RULES.video && S.vid && trackId);
+function vidUpdate(){
+  const want = vidShown() && unlocked;
+  $('#vidBtn').classList.toggle('on', !!(RULES.video && S.vid)); $('#iVid').style.opacity = (RULES.video && S.vid) ? 1 : .6;
+  vid.hidden = !want; $('#stage').classList.toggle('noimg', false);
+  if(want && vidFor !== trackId){
+    vidFor = trackId; $('#vMsg').hidden = false; $('#vMsg').textContent = 'Loading the video…';
+    vid.src = `/api/jam/g/video/${encodeURIComponent(trackId)}?c=${encodeURIComponent(code)}&h=${S.vidH}`; vid.load();
+  } else if(!want && vidFor){
+    vidFor = ''; vid.pause(); vid.removeAttribute('src'); vid.load(); $('#vMsg').hidden = true;
+  }
+  $('#bigCover').hidden = want && vid.readyState > 1;
+  tabsRefresh();
+}
+vid.addEventListener('loadeddata', () => { $('#vMsg').hidden = true; $('#bigCover').hidden = true; vidSyncNow(true); });
+vid.addEventListener('error', () => { if(vidFor){ $('#vMsg').hidden = false; $('#vMsg').textContent = 'Could not load the video'; $('#bigCover').hidden = false; } });
+/* tempo: the picture runs faster for a fast song and slower for a slow one (120 BPM = normal speed) */
+let bpmVal = 0, bpmFeel = 0, bpmFor = '';
+const bpmRate = () => S.vbpm && bpmVal ? Math.max(.6, Math.min(2.2, ((S.vfeel && bpmFeel) || bpmVal) / 120)) : 1;
+async function bpmLoad(t){
+  bpmVal = 0; bpmFeel = 0; bpmFor = t ? t.id : ''; $('#bpmN').textContent = '';
+  if(!t || !RULES.video || String(t.id).startsWith('local:')) return;
+  try {
+    const r = await fetch(`/api/jam/g/bpm/${encodeURIComponent(t.id)}?c=${encodeURIComponent(code)}`).then(x => x.json());
+    if(bpmFor !== t.id || !r.bpm) return;
+    bpmVal = r.bpm; bpmFeel = r.feel || 0; $('#bpmN').textContent = Math.round(r.bpm) + ' BPM' + (bpmFeel > r.bpm * 1.03 ? ' (feels like ' + Math.round(bpmFeel) + ')' : ''); vidSyncNow(true);
+  } catch(e){}
+}
+function vidSyncNow(force){
+  if(!vidFor || vid.readyState < 2 || !last || !last.state) return;
+  const e = expectedNow(), playing = last.state.playing && !stale, rate = bpmRate();
+  try { vid.playbackRate = rate; vid.loop = rate !== 1; } catch(err){}
+  if(force || Math.abs(vid.currentTime - e) > (rate !== 1 ? 1e9 : .7)){ try { vid.currentTime = rate !== 1 ? e % (vid.duration || 1e9) : e; } catch(err){} }
+  if(playing && vid.paused) vid.play().catch(() => {});
+  if(!playing && !vid.paused) vid.pause();
+}
+setInterval(() => vidSyncNow(false), 500);
+function toggleVid(){ S.vid = !S.vid; saveS(); vidFor = S.vid ? '' : vidFor; vidUpdate(); }
+$('#vidBtn').onclick = toggleVid; $('#iVid').onclick = toggleVid;
+$('#iLy').onclick = () => $('#lyBtn').click();
+
+/* ---------- classic window things: theme, menus, clock, equalizer, ticker ---------- */
+const zoomNow = () => { const z = parseFloat(document.documentElement.style.zoom); return Math.round((z > 0 ? z : 1) * 100); };
+function setZoom(pct){
+  const z = Math.max(80, Math.min(135, pct)) / 100;
+  document.documentElement.style.zoom = z; document.documentElement.style.setProperty('--zoom', z);
+  try { localStorage.setItem('mm_zoom', String(z)); } catch(e){}
+}
+document.addEventListener('input', e => { if(e.target.dataset && e.target.dataset.zr !== undefined){ setZoom(+e.target.value); const v = document.getElementById('zoomV'); if(v) v.textContent = zoomNow() + '%'; } });
+document.addEventListener('wheel', e => { if(!e.ctrlKey) return; e.preventDefault(); setZoom(zoomNow() + (e.deltaY < 0 ? 5 : -5)); if(!$('#setDlg').hidden) renderSet(); }, {passive: false});
+function setTheme(dark){
+  document.documentElement.dataset.theme = dark ? 'dark' : '';
+  try { localStorage.setItem('mm_theme', dark ? 'dark' : 'light'); } catch(e){}
+  $('#iThemeTxt').textContent = dark ? 'Light' : 'Black';
+}
+$('#iThemeTxt').textContent = document.documentElement.dataset.theme === 'dark' ? 'Light' : 'Black';
+$('#iTheme').onclick = () => setTheme(document.documentElement.dataset.theme !== 'dark');
+const clk = () => { const d = new Date(); $('#clock').textContent = d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); };
+clk(); setInterval(clk, 15000);
+setInterval(() => { document.body.classList.toggle('pl', S.viz && !audio.paused); }, 400);
+function applyLook(){ $('#ticker').hidden = !S.ticker; $('#viz').hidden = !S.viz; }
+applyLook();
+
+const menu = $('#menu');
+function closeMenu(){ menu.hidden = true; document.querySelectorAll('.menubar .open').forEach(b => b.classList.remove('open')); }
+function openMenu(items, x, y, up){
+  menu.innerHTML = items.map((it, i) => it === '-' ? '<hr>' : `<button data-i="${i}"${it.danger ? ' class="danger"' : ''}>${esc(it.t)}</button>`).join('');
+  menu.hidden = false;
+  const w = menu.offsetWidth, h = menu.offsetHeight;
+  menu.style.left = Math.max(2, Math.min(x, innerWidth - w - 2)) + 'px';
+  menu.style.top = Math.max(2, up ? y - h : Math.min(y, innerHeight - h - 2)) + 'px';
+  menu._items = items;
+}
+menu.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if(!b) return; const it = menu._items[+b.dataset.i]; closeMenu(); it && it.f && it.f(); });
+document.addEventListener('pointerdown', e => { if(!menu.hidden && !e.target.closest('#menu') && !e.target.closest('.menubar') && !e.target.closest('#startBtn')) closeMenu(); });
+function leave(){ if(es){ es.close(); es = null; } over('You left the Jam. Reload this page to join again.'); }
+const copyLink = () => { const u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copied'), () => prompt('Copy this link:', u)); };
+const dark = () => document.documentElement.dataset.theme === 'dark';
+const MENUS = {
+  file: () => [{t: 'Settings…', f: openSet}, {t: 'Copy the Jam link', f: copyLink}, '-', {t: 'Leave the Jam', f: leave, danger: true}],
+  view: () => [{t: (lyOn ? '✓ ' : '') + 'Lyrics', f: () => $('#lyBtn').click()}, ...(RULES.video ? [{t: (S.vid ? '✓ ' : '') + 'Video', f: toggleVid}] : []), {t: (singOn ? '✓ ' : '') + 'Take the singer out', f: () => $('#singBtn').click()}, '-', {t: dark() ? 'Light theme' : 'Black theme', f: () => setTheme(!dark())}],
+  help: () => [{t: 'About this Jam', f: () => toast('The host’s computer plays everything. Your volume, lyrics and video are only for you.')}]
+};
+document.querySelectorAll('.menubar button').forEach(b => b.onclick = e => {
+  if(!menu.hidden && b.classList.contains('open')){ closeMenu(); return; }
+  closeMenu(); b.classList.add('open'); const r = b.getBoundingClientRect(); openMenu(MENUS[b.dataset.m](), r.left, r.bottom);
+});
+$('#startBtn').onclick = () => { if(!menu.hidden){ closeMenu(); return; } const r = $('#startBtn').getBoundingClientRect(); openMenu([{t: 'Settings…', f: openSet}, {t: dark() ? 'Light theme' : 'Black theme', f: () => setTheme(!dark())}, {t: 'Copy the Jam link', f: copyLink}, '-', {t: 'Leave the Jam', f: leave, danger: true}], r.left, r.top - 2, true); };
+$('#taskNow').onclick = () => { const t = last && last.state && last.state.track; if(t) toast(t.title); };
+
+/* ---------- Settings: everything that is only for you (the host's rules are in the host's Settings > Jam) ---------- */
+const SET_TABS = [['look', 'Look'], ['sound', 'Sound'], ['video', 'Video'], ['words', 'Lyrics & singer'], ['alerts', 'Alerts'], ['me', 'Me']];
+let setTab = 'look';
+function openSet(){ $('#setDlg').hidden = false; renderSet(); }
+function closeSet(){ $('#setDlg').hidden = true; }
+$('#setX').onclick = closeSet; $('#setOk').onclick = closeSet; $('#iSet').onclick = openSet;
+$('#setDlg').addEventListener('pointerdown', e => { if(e.target.id === 'setDlg') closeSet(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeSet(); closeMenu(); } });
+const chk = (k, t, on) => `<label class="opt"><input type="checkbox" data-s="${k}"${(on === undefined ? S[k] : on) ? ' checked' : ''}> ${t}</label>`;
+function renderSet(){
+  $('#setTabs').innerHTML = SET_TABS.map(([k, n]) => `<button data-tab="${k}"${setTab === k ? ' class="on"' : ''}>${n}</button>`).join('');
+  const hostSays = (k, t) => RULES[k] === false || (k === 'video' && !RULES.video) ? `<p><b>The host turned ${t} off</b> for this Jam.</p>` : '';
+  let h = '';
+  if(setTab === 'look'){
+    h = `<h3>Look</h3><p>The same Windows 95 look as the player.</p>
+      <div class="row">Theme <button class="pill sm" data-act="theme">${dark() ? 'Switch to light' : 'Switch to black'}</button></div>
+      <div class="row">Screen size <span><input type="range" min="80" max="135" step="5" value="${zoomNow()}" data-zr style="vertical-align:middle;width:130px"> <b id="zoomV">${zoomNow()}%</b></span></div>
+      <p>Like changing the screen resolution: smaller fits more on the screen, bigger makes everything larger.</p>
+      ${chk('stats', 'Show the views and likes of the video under the song name')}${chk('ticker', 'Show the scrolling text on the left')}${chk('viz', 'Show the equalizer in Now Playing')}`;
+  } else if(setTab === 'sound'){
+    const v = +$('#vol').value;
+    h = `<h3>Sound</h3><p>Only for you. The host and the other friends are not changed.</p>
+      <div class="row">Volume <input type="range" id="setVol" min="0" max="100" value="${v}" style="flex:1"><span id="setVolN">${userMuted ? 'off' : v + '%'}</span></div>
+      <div class="row"><button class="pill sm" data-act="mute">${userMuted ? 'Sound on' : 'Mute'}</button> <span>0 is really silent.</span></div>`;
+  } else if(setTab === 'video'){
+    h = `<h3>Music video</h3>${RULES.video ? '' : '<p><b>The host has not switched the video on.</b> When they do, it shows here in time with the song.</p>'}
+      ${chk('vid', 'Show the video when the host allows it')}
+      ${chk('vfeel', 'A busy song (many hits a second, like breakcore) counts as faster than its BPM')}
+      ${chk('vbpm', 'Make the video run at the tempo of the song (fast songs: faster picture, slow songs: slower picture; 120 BPM is normal speed)')}
+      <div class="row">Quality <select data-s="vidH">${[360, 480, 720].map(q => `<option value="${q}"${S.vidH === q ? ' selected' : ''}>${q}p</option>`).join('')}</select></div>
+      <p>A lower quality loads faster on a slow connection. The sound does not change.</p>`;
+  } else if(setTab === 'words'){
+    h = `<h3>Lyrics &amp; singer</h3>${hostSays('lyrics', 'lyrics')}${hostSays('sing', 'taking the singer out')}
+      ${chk('autoLy', 'Open the lyrics by themselves when a song has words (like in the player; close them once and they stay closed until you press Lyrics)')}${chk('autoSing', 'Take the singer out of every song (the host’s computer makes it; it can take a few seconds)')}`;
+  } else if(setTab === 'alerts'){
+    h = `<h3>Alerts</h3>${chk('popup', 'Show the “Up next” pop-up when a song starts')}${chk('reqPop', 'Ask me when someone wants to pause, skip or jump (you can allow or deny it)')}`;
+  } else {
+    h = `<h3>Me</h3><div class="row">Name <input type="text" id="setName" maxlength="24" value="${esc(name)}"></div>
+      <div class="row"><button class="pill sm" data-act="copy">Copy the Jam link</button> <button class="pill sm" data-act="leave" style="color:var(--danger)">Leave the Jam</button></div>
+      <p>${RULES.ask ? 'When someone wants to pause, skip or jump, the ' + ({anyone: 'host or one other friend has', majority: 'most people have', host: 'host has'})[RULES.ask_who || 'anyone'] + ' to say yes.' : 'Pause, skip and jump happen at once for everyone.'} The host sets these rules in Settings &gt; Jam.</p>
+      <p>Now: ${['allow_add', 'control', 'ask', 'seek', 'share', 'stats', 'video', 'lyrics', 'sing', 'chat', 'like'].map(k => `${({allow_add: 'add songs', control: 'pause/skip', ask: 'asking first', seek: 'jump', share: 'share a week', stats: 'views and likes', video: 'video', lyrics: 'lyrics', sing: 'singer out', chat: 'messages', like: 'likes'})[k]}: <b>${(RULES[k] === undefined ? (k === 'control' || k === 'seek' || k === 'video' ? false : true) : RULES[k]) ? 'on' : 'off'}</b>`).join(' · ')}</p>`;
+  }
+  $('#setPane').innerHTML = h;
+}
+$('#setTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if(b){ setTab = b.dataset.tab; renderSet(); } });
+$('#setPane').addEventListener('change', e => {
+  const k = e.target.dataset.s; if(!k) return;
+  S[k] = e.target.type === 'checkbox' ? e.target.checked : +e.target.value; saveS();
+  if(k === 'ticker' || k === 'viz') applyLook();
+  if(k === 'stats') paintStatsTxt();
+  if(k === 'vbpm' || k === 'vfeel') vidSyncNow(true);
+  if(k === 'vid'){ vidFor = ''; vidUpdate(); }
+  if(k === 'vidH'){ vidFor = ''; vidUpdate(); }
+  if(k === 'autoLy' && S.autoLy){ lyClosed = false; lyAutoFor = ''; }
+  if(k === 'autoSing' && S.autoSing && !singOn && RULES.sing !== false) $('#singBtn').click();
+});
+$('#setPane').addEventListener('input', e => {
+  if(e.target.id === 'setVol'){ $('#vol').value = e.target.value; if(userMuted && +e.target.value > 0) userMuted = false; applyVol(); $('#setVolN').textContent = e.target.value + '%'; }
+  if(e.target.id === 'setName'){ name = e.target.value.trim().slice(0, 24) || 'Guest'; try { localStorage.setItem('mj_name', name); } catch(err){} }
+});
+$('#setPane').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if(!a) return;
+  const k = a.dataset.act;
+  if(k === 'theme'){ setTheme(!dark()); renderSet(); }
+  else if(k === 'zoom'){ setZoom(a.dataset.z === 'auto' ? 'auto' : +a.dataset.z); renderSet(); }
+  else if(k === 'mute'){ userMuted = !userMuted; applyVol(); renderSet(); }
+  else if(k === 'copy') copyLink();
+  else if(k === 'leave'){ closeSet(); leave(); }
+});
+</script>
+</body>
+</html>

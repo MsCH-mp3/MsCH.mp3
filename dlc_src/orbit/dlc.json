@@ -1,0 +1,12 @@
+{
+  "pack": "visual",
+  "id": "orbit",
+  "name": "Glass Space",
+  "version": "3.8",
+  "description": "Glass windows floating in a lit 3D space, and a home page made of song cards around you. Choose it in Settings > Look.",
+  "entry": "pack.js",
+  "style": "pack.css",
+  "requires": [
+    "styles"
+  ]
+}

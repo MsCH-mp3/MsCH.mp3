@@ -1,0 +1,9 @@
+{
+  "pack": "visual",
+  "id": "styles",
+  "name": "More styles",
+  "version": "9.26",
+  "description": "Cyberpunk, Metalheart (adjustable Bevel & Emboss), Frutiger Metro, Cassette Futurism, Frutiger Aero (also solid color), Modern and Liquid. Every style follows the colors you pick in Color Studio.",
+  "entry": "pack.js",
+  "style": "pack.css"
+}

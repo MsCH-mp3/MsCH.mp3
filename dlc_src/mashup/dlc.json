@@ -1,0 +1,11 @@
+{
+  "pack": "mechanics",
+  "id": "mashup",
+  "name": "Mashup",
+  "version": "1.6",
+  "experimental": true,
+  "requires": ["voice"],
+  "description": "Lay a second song over the one that plays: the same tempo, beats and bars, a key that fits, and automatic loudness balance. Can also put the voice of one song on the instrumental of the other (AI voice separation on this PC, installed with it). It is a page of Effects Studio.",
+  "entry": "pack.js",
+  "style": "pack.css"
+}

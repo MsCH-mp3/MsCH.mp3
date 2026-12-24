@@ -1,0 +1,9 @@
+{
+  "pack": "mechanics",
+  "id": "rules",
+  "name": "Rules & Automation",
+  "version": "1.5",
+  "description": "Make the app do things by itself: Rules (when, if, then) with the node editor and presets, Auto-save, the link catcher, the game overlay key and the Weekly recap. Not part of the Setup: it comes as this separate file.",
+  "entry": "pack.js",
+  "style": "pack.css"
+}

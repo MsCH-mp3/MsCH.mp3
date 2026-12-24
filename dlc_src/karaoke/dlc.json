@@ -1,0 +1,13 @@
+{
+  "pack": "mechanics",
+  "id": "karaoke",
+  "name": "Karaoke",
+  "version": "2.7",
+  "experimental": true,
+  "requires": [
+    "voice"
+  ],
+  "description": "Takes the singer out of the song (AI voice separation on this PC, installed with it, or a studio instrumental from YouTube) and lets you sing over it with the words on screen. Your version is saved as an MP3.",
+  "entry": "pack.js",
+  "style": "pack.css"
+}

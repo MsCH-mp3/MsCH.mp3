@@ -1,0 +1,300 @@
+# MsCH.COM - mood mixes. One song per line: Artist - Title
+# Each "# ---- name ----" line starts a mix. Edit freely; changes apply the next time the app starts.
+
+# ---- Happy mix ----
+Pharrell Williams - Happy
+Katrina & The Waves - Walking on Sunshine
+Justin Timberlake - Can't Stop the Feeling
+Mark Ronson - Uptown Funk
+Earth, Wind & Fire - September
+Bruno Mars - 24K Magic
+Taylor Swift - Shake It Off
+Wham! - Wake Me Up Before You Go-Go
+ABBA - Dancing Queen
+Queen - Don't Stop Me Now
+Dua Lipa - Levitating
+Harry Styles - Watermelon Sugar
+Walk the Moon - Shut Up and Dance
+Journey - Don't Stop Believin'
+Bill Withers - Lovely Day
+Stevie Wonder - Signed, Sealed, Delivered I'm Yours
+The Jackson 5 - I Want You Back
+Cyndi Lauper - Girls Just Want to Have Fun
+Lizzo - Good as Hell
+Meghan Trainor - All About That Bass
+Ed Sheeran - Sing
+Maroon 5 - Sugar
+OutKast - Hey Ya
+Kool & The Gang - Celebration
+Sia - Cheap Thrills
+Carly Rae Jepsen - Call Me Maybe
+Vengaboys - Boom, Boom, Boom, Boom
+Tom Jones - Sex Bomb
+
+# ---- Sad mix ----
+Adele - Someone Like You
+Adele - Hello
+Billie Eilish - when the party's over
+Lewis Capaldi - Someone You Loved
+Sam Smith - Stay With Me
+Radiohead - Creep
+Johnny Cash - Hurt
+Coldplay - Fix You
+Gary Jules - Mad World
+Billie Eilish - everything i wanted
+Lana Del Rey - Video Games
+Joji - Slow Dancing in the Dark
+The Weeknd - Call Out My Name
+Olivia Rodrigo - drivers license
+Lord Huron - The Night We Met
+Sia - Chandelier
+Eric Clapton - Tears in Heaven
+Celine Dion - My Heart Will Go On
+Bon Iver - Skinny Love
+James Arthur - Say You Won't Let Go
+Tom Odell - Another Love
+Passenger - Let Her Go
+Ed Sheeran - Photograph
+Nirvana - Something in the Way
+Imagine Dragons - Demons
+Rihanna - Stay
+Alec Benjamin - Let Me Down Slowly
+Simon & Garfunkel - The Sound of Silence
+
+# ---- Chill mix ----
+Khruangbin - Maria También
+Tame Impala - The Less I Know The Better
+Mac DeMarco - Chamber of Reflection
+Cigarettes After Sex - Apocalypse
+Bon Iver - Holocene
+Frank Ocean - Pink + White
+Billie Eilish - Ocean Eyes
+Jack Johnson - Better Together
+Norah Jones - Don't Know Why
+Daft Punk - Instant Crush
+Washed Out - Feel It All Around
+Beach House - Space Song
+Men I Trust - Show Me How
+Rex Orange County - Loving Is Easy
+Clairo - Sofia
+Glass Animals - Heat Waves
+The xx - Intro
+Bonobo - Kerala
+Sade - Smooth Operator
+Nujabes - Feather
+Joji - Glimpse of Us
+Lana Del Rey - Summertime Sadness
+Jhené Aiko - While We're Young
+Lord Huron - Ends of the Earth
+
+# ---- Workout mix ----
+Eminem - Lose Yourself
+Survivor - Eye of the Tiger
+Kanye West - Stronger
+Linkin Park - Faint
+AC/DC - Thunderstruck
+David Guetta - Titanium
+Imagine Dragons - Believer
+The Weeknd - Blinding Lights
+Calvin Harris - This Is What You Came For
+Metallica - Enter Sandman
+Rage Against the Machine - Killing in the Name
+Dua Lipa - Physical
+Pitbull - Timber
+Travis Scott - SICKO MODE
+50 Cent - In Da Club
+Fall Out Boy - Centuries
+Skillet - Monster
+Avicii - Levels
+Swedish House Mafia - Don't You Worry Child
+Kendrick Lamar - HUMBLE.
+Queen - We Will Rock You
+Guns N' Roses - Welcome to the Jungle
+Post Malone - Congratulations
+Lil Nas X - Industry Baby
+
+# ---- Party mix ----
+Daft Punk - One More Time
+Rihanna - We Found Love
+LMFAO - Party Rock Anthem
+Pitbull - Give Me Everything
+The Black Eyed Peas - I Gotta Feeling
+Flo Rida - Low
+Usher - Yeah!
+Kesha - TiK ToK
+Lady Gaga - Just Dance
+Calvin Harris - Summer
+Avicii - Wake Me Up
+Major Lazer - Lean On
+DJ Snake - Turn Down for What
+Cardi B - I Like It
+Post Malone - rockstar
+Dua Lipa - Don't Start Now
+Shakira - Hips Don't Lie
+Justin Bieber - Sorry
+Beyoncé - Crazy in Love
+Whitney Houston - I Wanna Dance with Somebody
+Mark Ronson - Uptown Funk
+Britney Spears - Toxic
+Jennifer Lopez - On the Floor
+Lil Jon - Get Low
+
+# ---- Focus mix ----
+Hans Zimmer - Time
+Ludovico Einaudi - Nuvole Bianche
+Brian Eno - An Ending (Ascent)
+Max Richter - On the Nature of Daylight
+Nils Frahm - Says
+Jon Hopkins - Open Eye Signal
+Tycho - A Walk
+Explosions in the Sky - Your Hand in Mine
+Sigur Rós - Hoppípolla
+Ólafur Arnalds - Near Light
+Kiasmos - Looped
+Aphex Twin - Avril 14th
+Claude Debussy - Clair de Lune
+Yiruma - River Flows in You
+Joe Hisaishi - One Summer's Day
+Bonobo - Cirrus
+
+# ---- Romance mix ----
+Ed Sheeran - Perfect
+John Legend - All of Me
+Adele - Make You Feel My Love
+Elvis Presley - Can't Help Falling in Love
+Christina Perri - A Thousand Years
+Bruno Mars - Marry You
+Ed Sheeran - Thinking Out Loud
+Etta James - At Last
+Sam Smith - Stay With Me
+Lionel Richie - Hello
+Whitney Houston - I Will Always Love You
+Alicia Keys - If I Ain't Got You
+Jason Mraz - I'm Yours
+Boyz II Men - I'll Make Love to You
+Coldplay - Yellow
+Beyonce - Halo
+
+# ---- Night drive mix ----
+The Weeknd - Blinding Lights
+Kavinsky - Nightcall
+Dua Lipa - Levitating
+Daft Punk - Instant Crush
+The Midnight - Sunset
+M83 - Midnight City
+Drake - One Dance
+Tame Impala - The Less I Know the Better
+Gesaffelstein - Pursuit
+Lorde - Green Light
+Joji - Slow Dancing in the Dark
+Post Malone - Circles
+The Neighbourhood - Sweater Weather
+Arctic Monkeys - R U Mine?
+Khalid - Location
+Glass Animals - Heat Waves
+
+# ---- Morning mix ----
+Jack Johnson - Banana Pancakes
+Taylor Swift - Lover
+Harry Styles - Watermelon Sugar
+Jason Mraz - I Won't Give Up
+Train - Hey, Soul Sister
+Colbie Caillat - Bubbly
+Lizzo - Good as Hell
+Mac DeMarco - Chamber of Reflection
+Vampire Weekend - A-Punk
+Maroon 5 - Sunday Morning
+Pharrell Williams - Freedom
+Ben E. King - Stand By Me
+Paolo Nutini - Pencil Full of Lead
+Florence + The Machine - Dog Days Are Over
+Billie Eilish - Bellyache
+Bill Withers - Lovely Day
+
+# ---- Gaming mix ----
+Imagine Dragons - Believer
+Linkin Park - In the End
+Skillet - Monster
+Fall Out Boy - Centuries
+Glass Animals - Gooey
+Zedd - Clarity
+Porter Robinson - Language
+Camellia - Exit This Earth's Atomosphere
+Pendulum - Tarantula
+Skrillex - Scary Monsters and Nice Sprites
+Knife Party - Internet Friends
+Rage Against The Machine - Killing in the Name
+Gorillaz - Feel Good Inc.
+The Prodigy - Firestarter
+Kendrick Lamar - HUMBLE.
+Eminem - Lose Yourself
+
+# ---- Rainy day mix ----
+Radiohead - Creep
+Adele - Someone Like You
+Billie Eilish - when the party's over
+Lana Del Rey - Video Games
+Bon Iver - Skinny Love
+The Cure - Boys Don't Cry
+Cigarettes After Sex - Apocalypse
+Lewis Capaldi - Someone You Loved
+Hozier - Take Me to Church
+Sia - Breathe Me
+Norah Jones - Don't Know Why
+Damien Rice - The Blower's Daughter
+Gotye - Somebody That I Used to Know
+Mazzy Star - Fade Into You
+Birdy - Skinny Love
+Coldplay - Fix You
+
+# ---- Throwback mix ----
+Britney Spears - ...Baby One More Time
+Outkast - Hey Ya!
+Usher - Yeah!
+Destiny's Child - Survivor
+Avril Lavigne - Complicated
+Linkin Park - Numb
+Eminem - The Real Slim Shady
+50 Cent - In da Club
+Beyonce - Crazy in Love
+The Killers - Mr. Brightside
+Green Day - Boulevard of Broken Dreams
+Nelly - Hot in Herre
+Shakira - Hips Don't Lie
+Rihanna - Umbrella
+Evanescence - Bring Me to Life
+Gnarls Barkley - Crazy
+
+# ---- Summer mix ----
+Dua Lipa - Don't Start Now
+Calvin Harris - Summer
+Lana Del Rey - Summertime Sadness
+Katy Perry - California Gurls
+Wiz Khalifa - See You Again
+Tove Lo - Habits
+Post Malone - Sunflower
+Justin Bieber - Sorry
+The Chainsmokers - Closer
+DJ Snake - Taki Taki
+Luis Fonsi - Despacito
+Shawn Mendes - Senorita
+Lil Nas X - Old Town Road
+Doja Cat - Say So
+Rihanna - Cheers (Drink to That)
+Tones and I - Dance Monkey
+
+# ---- Sleep mix ----
+Ludovico Einaudi - Nuvole Bianche
+Max Richter - Sleep
+Brian Eno - An Ending (Ascent)
+Erik Satie - Gymnopedie No.1
+Claude Debussy - Clair de Lune
+Marconi Union - Weightless
+Nils Frahm - Says
+Olafur Arnalds - Near Light
+Hans Zimmer - Time
+Yann Tiersen - Comptine d'un autre ete
+Sigur Ros - Hoppipolla
+Stars of the Lid - Don't Bother They're Here
+Chopin - Nocturne Op.9 No.2
+Kiasmos - Looped

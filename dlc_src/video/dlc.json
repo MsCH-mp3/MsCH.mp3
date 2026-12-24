@@ -1,0 +1,11 @@
+{
+  "pack": "visual",
+  "id": "video",
+  "name": "Video player",
+  "version": "1.5",
+  "description": "The Play video button: watch the song's music video right in My Music, also in full screen (press F), with a quality choice up to 4K.",
+  "entry": "pack.js",
+  "style": "pack.css"
+}
+
+

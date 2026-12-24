@@ -1,0 +1,109 @@
+/* New UI Styles: Old TV. 1.14.128: no dark room video any more (owner): the windows are old CRT sets floating apart
+   over a backdrop of the chosen colour (darker in the black look). CSS only; the camera code in pack.js is switched off. */
+html[data-style=crt]:not(.mini){--tvp:color-mix(in oklab,var(--sel) 22%,#2b2a28);--tvp2:color-mix(in oklab,var(--sel) 14%,#161514);
+  background:radial-gradient(120% 90% at 50% 12%,color-mix(in oklab,var(--sel) 46%,#000),color-mix(in oklab,var(--sel) 14%,#000) 75%)!important}
+html[data-style=crt]:not(.mini):not([data-theme=dark]){--tvp:color-mix(in oklab,var(--sel) 16%,#d9d3c7);--tvp2:color-mix(in oklab,var(--sel) 10%,#a9a296);
+  background:radial-gradient(120% 90% at 50% 12%,color-mix(in oklab,var(--sel) 40%,#fff),color-mix(in oklab,var(--sel) 70%,#000) 90%)!important}
+html[data-style=crt]:not(.mini) body{background:transparent!important}
+html[data-style=crt]:not(.mini) :is(#taskbar,#styleBg,#bubbles,#tvRoom){display:none!important}
+html[data-style=crt]:not(.mini) .app{gap:22px!important;padding:18px 22px!important;box-sizing:border-box}
+/* each window is a TV set: a thick plastic case with a soft bevel, the picture behind curved glass */
+html[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3) :is(.side,.cwin,.queue,.player){border:13px solid var(--tvp)!important;border-radius:26px!important;overflow:hidden!important;
+  box-shadow:0 26px 50px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.35),inset 0 0 0 2px rgba(0,0,0,.55),inset 0 0 30px rgba(0,0,0,.45),0 0 0 1px var(--tvp2)!important;
+  animation:tvFloat 7s ease-in-out infinite alternate;transition:scale .5s cubic-bezier(.2,.8,.2,1)!important;position:relative}
+html[data-style=crt]:not(.mini) .side{animation-delay:-2s!important}
+html[data-style=crt]:not(.mini) .queue{animation-delay:-4.5s!important}
+html[data-style=crt]:not(.mini) .player{animation-delay:-1s!important;animation-duration:8s!important}
+@keyframes tvFloat{from{translate:0 -3px}to{translate:0 4px}}
+html[data-style=crt]:not(.mini) :is(.side,.cwin,.queue,.player):hover{scale:1.008}
+html:is(.calm,.lite,.nomotion,.mpause)[data-style=crt] :is(.side,.cwin,.queue,.player){animation:none!important}
+/* the glass: fine scanlines and a gentle curved shine, never over the text */
+html[data-style=crt]:not(.mini) :is(.side,.cwin,.queue,.player):after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2147483000;border-radius:14px!important;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),radial-gradient(ellipse 80% 50% at 30% 0%,rgba(255,255,255,.07),transparent 70%),radial-gradient(ellipse 100% 100% at 50% 50%,transparent 70%,rgba(0,0,0,.28) 100%)}
+html[data-style=crt]:not(.mini) .app{gap:30px!important;padding:24px 30px!important}
+html[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4) :is(.side,.cwin,.queue,.player){border-bottom-width:26px!important}
+/* 1.14.129 Old TV, as the owner described: the picture stays 3D but light. The page (TV) in front, the left window and the queue
+   are two sets standing a little back (depth), turned towards the middle; the player is itself, slightly in perspective.
+   Behind them a sky of the chosen colour, not too dark, only gently lighter towards the top. */
+html[data-style=crt]:not(.mini){background:linear-gradient(180deg,color-mix(in oklab,var(--sel) 62%,#2a3346) 0%,color-mix(in oklab,var(--sel) 52%,#202838) 60%,color-mix(in oklab,var(--sel) 46%,#1a2130) 100%)!important}
+html[data-style=crt]:not(.mini):not([data-theme=dark]){background:linear-gradient(180deg,color-mix(in oklab,var(--sel) 45%,#fff) 0%,color-mix(in oklab,var(--sel) 62%,#fff) 100%)!important}
+html[data-style=crt]:not(.mini) body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.5;
+  background:radial-gradient(ellipse 30% 9% at 22% 18%,rgba(255,255,255,.16),transparent 70%),radial-gradient(ellipse 26% 7% at 70% 12%,rgba(255,255,255,.12),transparent 70%),radial-gradient(ellipse 34% 8% at 55% 30%,rgba(255,255,255,.08),transparent 70%)}
+html[data-style=crt]:not(.mini) .app{perspective:1600px;perspective-origin:50% 40%}
+html[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4) .side{transform:translateZ(-120px) rotateY(14deg)!important;transform-origin:100% 50%;animation:none!important}
+html[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4) .queue{transform:translateZ(-120px) rotateY(-14deg)!important;transform-origin:0 50%;animation:none!important}
+html[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4) .player{transform:rotateX(9deg)!important;transform-origin:50% 0;animation:none!important;border-width:10px!important;border-radius:18px!important}
+html[data-style=crt]:not(.mini) :is(.side,.queue,.player):hover{scale:1}
+/* 1.14.132 Old TV, round 3 (owner): real old sets. The side sets turn on their OUTER edge (their inner edge goes back, so they
+   never cover the page), sway a little; every set has a deep case and bulging glass; the preset widget is a set too, in perspective;
+   inside, the old-screen look: phosphor glow on text and a mono font for titles. */
+html[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4) .side{transform:none!important;rotate:y 20deg;transform-origin:0 50%!important;animation:tvSwayL 9s ease-in-out infinite alternate!important}
+html[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4) .queue{transform:none!important;rotate:y -20deg;transform-origin:100% 50%!important;animation:tvSwayR 10s ease-in-out infinite alternate!important}
+@keyframes tvSwayL{from{rotate:y 17deg}to{rotate:y 23deg}}
+@keyframes tvSwayR{from{rotate:y -17deg}to{rotate:y -23deg}}
+html[data-style=crt]:not(.mini) .wgt{transform:perspective(900px) rotateY(-20deg)!important;transform-origin:100% 50%!important;border:10px solid var(--tvp)!important;border-radius:22px!important;
+  box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.6),inset 0 0 24px rgba(0,0,0,.5)!important}
+html:is(.calm,.lite,.nomotion,.mpause)[data-style=crt] :is(.side,.queue){animation:none!important}
+/* the case has depth: layered shadows below and to the side read as a thick plastic box */
+html[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4) :is(.side,.cwin,.queue,.player){
+  box-shadow:1px 2px 0 var(--tvp2),2px 4px 0 var(--tvp2),3px 6px 0 var(--tvp2),4px 8px 0 color-mix(in oklab,var(--tvp2) 80%,#000),5px 10px 0 color-mix(in oklab,var(--tvp2) 70%,#000),
+    0 30px 60px rgba(0,0,0,.5),inset 0 0 0 3px rgba(0,0,0,.6),inset 0 0 50px rgba(0,0,0,.55),inset 0 0 12px rgba(0,0,0,.7)!important}
+/* bulging glass: a curved shine from the top left and dark corners, the picture looks round */
+html[data-style=crt]:not(.mini) :is(.side,.cwin,.queue,.player,.wgt):after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2147483000;border-radius:18% / 14%!important;
+  background:radial-gradient(ellipse 70% 40% at 28% 6%,rgba(255,255,255,.13),transparent 65%),repeating-linear-gradient(180deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px),
+   radial-gradient(ellipse 95% 90% at 50% 50%,transparent 62%,rgba(0,0,0,.42) 100%);box-shadow:inset 0 0 40px 6px rgba(0,0,0,.45)}
+/* the old screen inside: phosphor glow in the chosen colour, mono titles */
+html[data-style=crt]:not(.mini) :is(.side,.cwin,.queue,.player) :is(h1,h2,h3,b,.wtitle,.lbl,.dhead h1){font-family:"Lucida Console",Consolas,monospace!important;letter-spacing:.02em}
+html[data-style=crt]:not(.mini) :is(.side,.cwin,.queue,.player){text-shadow:0 0 6px color-mix(in oklab,var(--sel) 55%,transparent)}
+/* 1.14.134 Old TV: the widget is one more set beside the queue (same turn and sway), the sky drifts, a soft scan band rolls down every screen */
+html[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) .wgt{transform:none!important;rotate:y -20deg;transform-origin:100% 50%!important;animation:tvSwayR 10s ease-in-out infinite alternate!important}
+html[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) .wgt.orbL,html[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) .wgt.tvL{rotate:y 20deg;transform-origin:0 50%!important;animation-name:tvSwayL!important}
+html:is(.calm,.lite,.nomotion,.mpause)[data-style=crt] .wgt{animation:none!important}
+html[data-style=crt]:not(.mini) body:before{background-size:200% 100%!important;animation:tvSky 60s linear infinite}
+@keyframes tvSky{from{background-position:0 0}to{background-position:-200% 0}}
+html:is(.calm,.lite,.nomotion,.mpause)[data-style=crt] body:before{animation:none}
+html[data-style=crt]:not(.mini) :is(.side,.cwin,.queue,.player,.wgt):before{content:"";position:absolute;left:0;right:0;top:0;height:22%;pointer-events:none;z-index:2147483001;will-change:transform;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.035) 45%,rgba(255,255,255,.06) 50%,rgba(255,255,255,.035) 55%,transparent);animation:tvRoll2 9s linear infinite}
+html[data-style=crt]:not(.mini) .side:before{animation-delay:-3s}html[data-style=crt]:not(.mini) .queue:before{animation-delay:-6s}html[data-style=crt]:not(.mini) .player:before{animation-duration:6s}
+@keyframes tvRoll2{from{transform:translateY(-110%)}to{transform:translateY(560%)}}
+html:is(.calm,.lite,.nomotion,.mpause)[data-style=crt] :is(.side,.cwin,.queue,.player,.wgt):before{animation:none;display:none}
+/* 1.14.136 Old TV: more room between the sets (they never touch, also in a small window), a stronger bulge on every screen */
+html[data-style=crt]:not(.mini) .app{gap:clamp(26px,2.6vw,48px)!important;padding:clamp(20px,2vw,40px)!important}
+html[data-style=crt]:not(.mini) :is(.side,.cwin,.queue,.player,.wgt):after{border-radius:22% / 16%!important;
+  background:radial-gradient(ellipse 60% 34% at 30% 5%,rgba(255,255,255,.18),transparent 62%),radial-gradient(ellipse 40% 20% at 72% 96%,rgba(255,255,255,.05),transparent 70%),
+   repeating-linear-gradient(180deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px),radial-gradient(ellipse 90% 85% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)!important;
+  box-shadow:inset 0 0 60px 14px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06)!important}
+/* 1.14.157 Old TV in 3D: the sets are real boxes and stand far apart in a dreamcore room (pack.js builds #tvDream and .tvCase) */
+html.tv3d[data-style=crt]:not(.mini) :is(.side,.queue,.wgt){animation:none!important}
+html.tv3d[data-style=crt]:not(.mini) .app{perspective:1300px!important;perspective-origin:50% 42%!important}
+html.tv3d[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(.side,.cwin,.queue,.player,.wgt){z-index:2}
+html.tv3d[data-style=crt]:not(.mini):not(#t0):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5) :is(.side,.cwin,.queue,.player){
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.6),inset 0 0 50px rgba(0,0,0,.55),inset 0 0 12px rgba(0,0,0,.7)!important}
+.tvCase{position:absolute;z-index:1;pointer-events:none;transform-style:preserve-3d;--D:110px;--c:var(--tvp,#3a3732);--c2:var(--tvp2,#1d1c1a)}
+.tvCase>i{position:absolute;display:block;backface-visibility:visible}
+.tvCase>.bk{inset:8%;transform:translateZ(calc(var(--D) * -1));background:color-mix(in oklab,var(--c2) 70%,#000);border-radius:30px!important;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.tvCase>:is(.l,.r){top:0;bottom:0;width:var(--D);transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,var(--c),color-mix(in oklab,var(--c2) 80%,#000))}
+.tvCase>.l{left:0}.tvCase>.r{left:100%;filter:brightness(.72)}
+.tvCase>:is(.t,.u){left:0;right:0;height:var(--D);transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(180deg,var(--c),color-mix(in oklab,var(--c2) 80%,#000))}
+.tvCase>.t{top:0;filter:brightness(1.15)}.tvCase>.u{top:100%;filter:brightness(.6)}
+/* the dreamcore room */
+#tvDream{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;perspective:1100px;--px:0;--py:0}
+#tvDream[hidden]{display:none!important}
+#tvDream .tdSky{position:absolute;inset:0;background:radial-gradient(130% 90% at 50% 20%,color-mix(in oklab,var(--sel) 38%,#e9e4f4),color-mix(in oklab,var(--sel) 55%,#2a2840) 85%)}
+html[data-theme=dark] #tvDream .tdSky{background:radial-gradient(130% 90% at 50% 20%,color-mix(in oklab,var(--sel) 45%,#3a3850),color-mix(in oklab,var(--sel) 25%,#09090f) 85%)}
+#tvDream .tdScene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--px) * 7deg)) rotateX(calc(var(--py) * -5deg));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+#tvDream .tdFloor{position:absolute;left:-60vw;right:-60vw;top:62vh;height:260vh;transform-origin:50% 0;transform:rotateX(84deg) translateZ(-40px);opacity:.55;
+  background:linear-gradient(180deg,transparent,color-mix(in oklab,var(--sel) 30%,#000) 70%),repeating-linear-gradient(90deg,color-mix(in oklab,var(--sel) 40%,#fff) 0 2px,transparent 2px 140px),repeating-linear-gradient(0deg,color-mix(in oklab,var(--sel) 40%,#fff) 0 2px,transparent 2px 140px);
+  -webkit-mask:linear-gradient(180deg,#000,transparent 70%);mask:linear-gradient(180deg,#000,transparent 70%)}
+#tvDream .tdBox{position:absolute;left:50%;top:45%;width:var(--s);height:var(--s);transform-style:preserve-3d;transform:translate3d(var(--x),var(--y),var(--z));opacity:var(--op);animation:tdFloat var(--sp) ease-in-out var(--d) infinite alternate}
+#tvDream .tdSpin{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--r)) rotateY(var(--r));animation:tdSpin calc(var(--sp) * 3) linear var(--d) infinite}
+#tvDream .tdSpin>i{position:absolute;inset:0;display:block;border:1px solid rgba(255,255,255,.45);background:color-mix(in oklab,var(--sel) 30%,rgba(255,255,255,.35))}
+#tvDream .tdSpin>.f{transform:translateZ(calc(var(--s) / 2))}#tvDream .tdSpin>.b{transform:rotateY(180deg) translateZ(calc(var(--s) / 2))}
+#tvDream .tdSpin>.l{transform:rotateY(-90deg) translateZ(calc(var(--s) / 2));filter:brightness(.85)}#tvDream .tdSpin>.r{transform:rotateY(90deg) translateZ(calc(var(--s) / 2));filter:brightness(.85)}
+#tvDream .tdSpin>.t{transform:rotateX(90deg) translateZ(calc(var(--s) / 2));filter:brightness(1.15)}#tvDream .tdSpin>.u{transform:rotateX(-90deg) translateZ(calc(var(--s) / 2));filter:brightness(.7)}
+@keyframes tdFloat{from{translate:0 -18px}to{translate:0 22px}}
+@keyframes tdSpin{to{rotate:1 1 0 360deg}}
+html:is(.calm,.lite,.nomotion,.mpause,.mnone)[data-style=crt] #tvDream :is(.tdBox,.tdSpin){animation-play-state:paused!important}
+html.tv3d[data-style=crt]:not(.mini) body:before{display:none}
+html.tv3d[data-style=crt]:not(.mini) .app{padding:clamp(36px,4.5vw,96px) clamp(40px,5vw,110px)!important;gap:clamp(30px,3vw,60px)!important}   /* (the sets stand apart, the room shows between them) */
+#tvDream .tdSpin>i{background:color-mix(in oklab,var(--sel) 45%,rgba(255,255,255,.55));border-color:rgba(255,255,255,.7);box-shadow:inset 0 0 30px rgba(255,255,255,.25)}

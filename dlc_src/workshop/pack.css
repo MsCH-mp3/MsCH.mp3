@@ -1,0 +1,190 @@
+/* Workshop Styles. All colours (--w-*) come from pack.js (<style id="wsVars">) and are checked there against what they lie on:
+   --w-panel/ink/ink2 windows, --w-well/wink lists, --w-desk/dink/dink2 behind, --w-block/blockink a block in a shade of your colour,
+   --w-acc/onacc your colour and the writing on it, --w-accT your colour as writing on a window, --w-accI as an icon, --w-accE as an edge,
+   --w-accB on a block, --w-accD on the desk, --w-edge an edge that can be seen, --w-line a quiet line.
+   Settings are attributes on <html>: data-ws-<setting>. The ids that do not exist only add weight over the older rules. */
+
+/* ---------- the little pictures in Settings > Look ---------- */
+
+/* the picture behind the windows (pack.js: scene) */
+#wsScene{position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html.mini #wsScene{display:none}
+
+/* ================ what the three share ================ */
+html:is([data-style=flap]):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){
+  --face:var(--w-panel)!important;--hi:color-mix(in srgb,var(--w-panel) 90%,#fff)!important;--hi2:var(--w-well)!important;--sh:var(--w-line)!important;--dk:var(--w-ink)!important;--field:var(--w-well)!important;
+  --ink:var(--w-ink)!important;--ink2:var(--w-ink2)!important;--muted:var(--ink2);--sel:var(--w-acc)!important;--sel2:var(--w-accI)!important;--selT:var(--w-accT);--onsel:var(--w-onacc);--cc-titleink:var(--w-onacc)!important;--selmuted:var(--w-block)!important;
+  --desk:var(--w-desk)!important;--title:var(--w-acc)!important;--btn:transparent!important;--rowbg:transparent!important;--rowhover:color-mix(in srgb,var(--w-ink) 9%,transparent)!important;--raised:none!important;--sunken:none!important;--tshadow:transparent!important;--onacc:var(--w-onacc);--acc:var(--w-acc);
+  & body{font-family:var(--wf);color:var(--w-ink);text-shadow:none}
+  & :is(button,input,select,textarea){font-family:var(--wf)}
+  &:not(.mini){background:var(--w-desk)!important}
+  &:not(.mini) body{background:transparent!important}
+  & .app{background:transparent!important}
+  & :is(.side,.queue,.player,.cwin,.cmid)::after{display:none}
+  & :is(.side,.queue,.player,.wgt,.jbox,#menu,#toast,#nextPop,#jamPanel>*,#ccbar,#ccwheel,#ccimg,#scBox){background:var(--w-panel)!important;color:var(--w-ink)!important;text-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;clip-path:none!important;border-radius:0!important;box-shadow:none!important}
+  /* the middle lies straight on the picture: writing takes the colour that reads there */
+  & :is(.cwin,.cmid,.center){background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+  & .cwin{color:var(--w-dink);--ink:var(--w-dink)!important;--ink2:var(--w-dink2)!important;--face:var(--w-desk)!important;--selT:var(--w-accD)}
+  & .center{overflow-x:hidden!important}
+  & :is(.statusbar,.menubar){background:color-mix(in srgb,var(--w-desk) 90%,transparent)!important;color:var(--w-dink)!important}
+  & :is(.stab.active,.ib.on,.cb.on){--sel:var(--w-accT)!important}
+  & .cwin :is(h1,h2,h3,.lbl,label,p,small){color:inherit}
+  & :is(.side,.queue,.player,.jbox,.wgt) :is(h2,h3,.lbl,label){color:var(--ink)}
+  & :is(.sidelist,.qlist,.banner95,.icons95,.outbar,.outrow,.rhello,.rsec,.rlist,.setbody,.setpane,.npinfo,.npin,.qmid,.qhist,.npscroll,.dlist,.plin,.astick){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+  & :is(.dhead,.rhello,.center,.cmid,.npcard,.outrow)::before,& :is(.dhead,.rhello,.center,.cmid,.npcard,.outrow)::after{background-image:none!important}
+  & .menubar button{background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;border-radius:0!important}
+  & .menubar button:is(:hover,.on){background:var(--w-dink)!important;color:var(--w-desk)!important}
+  & .statusbar span{background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;border-radius:0!important}
+  & .wtitle,& .jbox::before{text-shadow:none!important;box-shadow:none!important;border:0!important}
+  & .wtitle :is(span,b){color:inherit!important;background:transparent!important;text-shadow:none!important}
+  & .wbtns b{background:transparent!important;color:inherit!important;box-shadow:none!important;border:0!important}
+  /* fields */
+  & :is(input[type=text],input[type=search],input[type=number],input:not([type]),select,textarea){background:var(--w-well)!important;color:var(--w-wink)!important;text-shadow:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  & :is(input,textarea)::placeholder{color:var(--w-wink2)!important;opacity:1}
+  & select option{background:var(--w-well);color:var(--w-wink)}
+  & input:is([type=checkbox],[type=radio]){accent-color:var(--w-acc)}
+  /* songs */
+  & .row{text-shadow:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  & .row :is(b,span,small,i,em){text-shadow:none!important}
+  & .row .ib:not(.on):not(:hover){background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:inherit!important}
+  & :is(.pcbadge,.plays){background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;border-radius:0!important;padding-inline:3px;opacity:1}
+  & .side .icons95 button{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--w-ink)!important;border-radius:0!important}
+  & .side .icons95 button span:last-child{background:transparent!important;color:inherit!important;outline:0!important;text-shadow:none!important}
+  & .side .icons95 button .ico{background:transparent;color:var(--w-ink);box-shadow:none!important;filter:none!important}
+  & .side .icons95 .ico svg{filter:none!important;color:inherit!important}
+  & :is(.pill,.stab,.jambtn,.arr,.cb,.ib,.jx,.pchip,.outbar button,#taskbar button) :is(svg,span,b){color:inherit!important;filter:none!important;text-shadow:none!important}
+  & :is(.pill,.stab,.arr,.cb,.jx,.sgtab,.gtile,.gc,.tile,.rcard,.prbtn,.shpb,.brandpick button,#menu button,.row,.ib):focus-visible{outline:2px solid var(--w-accT)!important;outline-offset:-3px}
+  & .cb{border-radius:50%!important}
+  & :is(.cb,.ib){box-shadow:none!important}
+  /* pictures */
+  & :is(.cov,.dhead .cov,.row .th,.rpic,.npmedia,.pvcov,.hfan i,.hfan img){border:0!important;box-shadow:none!important;outline:0!important}
+  & .rcard:not(.rspot){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+  & .rcard.rspot :is(b,span,small){color:inherit!important;text-shadow:none!important}
+  & .rcard.rspot::before{display:none!important}
+  & .npcard{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  & .npl{background:color-mix(in srgb,var(--w-acc) 20%,#101010)!important;color:#fff!important}   /* (its words are always light) */
+  & #npA{color:var(--ink2)!important;opacity:1!important}
+  & h2::before{display:none!important}
+  /* the bar at the bottom */
+  & #taskbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--w-bar,var(--w-panel))!important;color:var(--w-barink,var(--w-ink))!important;--ink:var(--w-barink,var(--w-ink))!important;text-shadow:none!important}
+  & #taskbar .tray{color:var(--w-barink,var(--w-ink))!important}
+  & #taskbar button{background:transparent!important;color:inherit!important;box-shadow:none!important;border:0!important;text-shadow:none!important;border-radius:0!important}
+  & #taskbar :is(.tray,.tray span,.tray b,.tsep){background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important;opacity:1!important;text-shadow:none!important}
+  /* sliders: one drawing per style, the filled part follows --p */
+  & .rng{background:none!important;box-shadow:none!important}
+  & .viz i{background:var(--w-acc)!important;box-shadow:none!important;border-radius:0!important}
+  & .ticker{border:0!important;border-radius:0!important;box-shadow:none!important}
+  & .ticker span{color:inherit!important;font-family:inherit!important}
+  /* lyrics and Discover in the window */
+  & :is(.lywin,.pvwin){background:var(--w-panel)!important;color:var(--w-ink)!important;--ink:var(--w-ink)!important;--ink2:var(--w-ink2)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  & .lywin :is(.lyhead,.lytime){background:var(--w-panel)!important;opacity:1!important;border-radius:0!important;box-shadow:none!important}
+  &.lycalm .lywin .lyflow{display:none!important}   /* (the calm colour cloud: here the material of the window is the background) */
+  & .asbar{background:var(--w-panel)!important}
+  & .lywin .lynote{background:transparent!important;color:var(--w-ink)!important}
+  /* settings */
+  & #setPanel .stabs{background:transparent!important;box-shadow:none!important}
+  & #setPanel :is(.lbl,.sgh){color:var(--w-ink)!important}
+  & #setPanel .setpane :is(.hint,.frow small){color:var(--ink2)!important}
+  & .sgtab:not(.active){background:transparent!important;color:var(--w-ink)!important;box-shadow:none!important}
+  & .stybox{background:var(--w-well)!important;color:var(--w-wink)!important;--ink:var(--w-wink)!important;box-shadow:none!important;border-radius:0!important}
+  & #menu button{background:transparent;color:var(--w-ink)!important;border-radius:0!important;text-shadow:none!important}
+  & #menu button:is(:hover,.kb,:focus){background:var(--w-ink)!important;color:var(--w-panel)!important}
+  /* the small buttons of a window: always in the colour of the writing of the bar they stand on (--wt-ink), whatever the app gives them */
+  & .jbox{--wt-ink:var(--w-panel)}
+  & .jbox>.jx,& #setPanel .jbox.set>.jx{background:transparent!important;color:var(--wt-ink)!important;border:0!important;width:28px;height:28px;font-size:21px;line-height:1;display:grid;place-items:center;padding:0;opacity:1!important;z-index:4;clip-path:none!important}
+  & .jbox>.jx svg{width:14px;height:14px;stroke-width:2.6;color:inherit!important;opacity:1!important}
+  & .jbox>.jx:hover,& #setPanel .jbox.set>.jx:hover,& .wbtns b:hover{background:var(--w-acc)!important;color:var(--w-onacc)!important}
+  & .wbtns b{opacity:1!important}
+  /* switched on and pressed: the letters are never darker than before, they take the colour that reads on what is behind them */
+  & :is(.cb,.ib,.pill,.stab,.pchip):active{opacity:1!important;filter:none!important}
+  & #nowLyrics.on,& .outq>button.on{color:var(--w-accT)!important}
+  & .hint{color:var(--ink2)!important;opacity:1!important}
+  & .rhello p,& .rsec p,& .dhead :is(p,.sub,span){opacity:1!important}
+  & #setPanel .sgtab.active,& #setPanel .sgtab.active :is(svg,span,b,.ti){color:var(--w-onacc)!important}
+  & #setPanel .sgver{color:var(--w-ink2)!important;opacity:1!important}
+  & .player .cover{color:#c9c9c9!important}
+  & ::selection{background:var(--w-acc);color:var(--w-onacc)}
+}
+/* scroll bars */
+html:is([data-style=flap]) ::-webkit-scrollbar-track{background:transparent!important;box-shadow:none!important}
+html:is([data-style=flap]) ::-webkit-scrollbar-thumb{background:var(--w-edge)!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html:is([data-style=flap]) ::-webkit-scrollbar-button{display:none!important}
+
+/* ================ FLAP BOARD ================
+   A departures board in a hall. Only what really turns is a flap: the headline, the title of the song, and the wall behind the windows.
+   Everything else is the calm housing round it: matt metal with a soft edge of light on top. */
+html[data-style=flap]{--wf:Bahnschrift,"Segoe UI",sans-serif;--wt:Bahnschrift,"Segoe UI",sans-serif;--wb:Bahnschrift,"Arial Narrow",sans-serif}
+html[data-style=flap][data-ws-font=grot]{--wf:"Segoe UI",Arial,sans-serif;--wt:"Segoe UI Semibold","Segoe UI",sans-serif;--wb:"Arial Narrow",Arial,sans-serif}
+html[data-style=flap][data-ws-font=mono]{--wf:Consolas,"Courier New",monospace;--wt:Consolas,"Courier New",monospace;--wb:Consolas,monospace}
+html[data-style=flap]:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8):not(#w9){
+  --met:linear-gradient(color-mix(in srgb,var(--w-ink) 6%,transparent),transparent 90px);--lip:inset 0 1px 0 color-mix(in srgb,#fff 13%,transparent),0 1px 2px rgba(0,0,0,.3),0 10px 26px -12px rgba(0,0,0,.6);
+  --leafbg:linear-gradient(var(--w-leaf) 50%,var(--w-leaf2) 50%);
+  &[data-theme=light],&:not([data-theme=dark]){--lip:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.14),0 10px 24px -14px rgba(0,0,0,.35)}
+  & :is(.side,.queue,.player,.jbox,.wgt,#menu,#toast,#nextPop,.lywin,.pvwin,.stybox){border:0!important;border-radius:12px!important;box-shadow:var(--lip)!important}
+  & :is(.side,.queue,.player,.jbox,.lywin,.pvwin){background:var(--met),var(--w-panel)!important}
+  & .jbox{--wt-ink:var(--w-ink);overflow:hidden}
+  & .wtitle,& .jbox::before{background:transparent!important;color:var(--w-ink)!important;font-family:var(--wt);font-weight:600;font-size:14px;border-radius:0!important;margin:0;padding-left:14px!important}
+  & :is(h1,h2,h3){font-family:var(--wt)!important;font-weight:600!important;letter-spacing:-.005em;text-shadow:none!important}
+  & .rhello h1{font-size:clamp(34px,4vw,60px)!important}
+  & .rsec h2{font-size:22px}
+  & :is(.lbl,.sgh,.glbl,.npsrc){font-family:var(--wt)!important;font-weight:600;font-size:13.5px;letter-spacing:0;text-transform:none;text-shadow:none!important}
+  & :is(.dhead,.rhello>.hbox,.asbar){background:var(--met),var(--w-panel)!important;color:var(--w-ink)!important;--ink:var(--w-ink)!important;--ink2:var(--w-ink2)!important;border:0!important;border-radius:12px!important;box-shadow:var(--lip)!important}
+  & :is(.cov,.dhead .cov,.row .th,.rpic,.npmedia,.pvcov,.hfan i,.hfan img){border-radius:6px!important}
+  & .cov.round{border-radius:50%!important}
+  & .cov:is(.plus,.liked){background:var(--leafbg)!important;color:var(--w-leafink)!important}
+  & .cov.liked svg{color:var(--w-leafacc)!important;filter:none!important}
+  & .cov.plus :is(svg,span){color:var(--w-leafink)!important;filter:none!important}
+  & :is(.rplates .tile,.rcard.rspot,.gtile){background:var(--leafbg)!important;color:var(--w-leafink)!important;--ink:var(--w-leafink)!important;--ink2:var(--w-leafink2)!important;border:0!important;border-radius:8px!important;box-shadow:var(--lip)!important}
+  & .gtile :is(b,small){color:inherit!important;text-shadow:none!important}
+  & .gtile::before{display:none!important}
+  /* songs are the lines of the board: a plate each, the lower half a shade deeper; under the mouse it tips towards you */
+  & .row{background:var(--leafbg)!important;color:var(--w-leafink)!important;--ink:var(--w-leafink)!important;--ink2:var(--w-leafink2)!important;border:0!important;border-radius:6px!important;margin:0 0 4px!important;padding-block:var(--w-rowpad)!important;transition:transform .16s cubic-bezier(.3,.7,.3,1)}
+  &:not(.calm):not(.mnone):not(.lite) .row:hover{transform:perspective(900px) rotateX(7deg)}
+  & .row:hover{background:linear-gradient(90deg,var(--w-accI) 0 4px,transparent 4px),var(--leafbg)!important}
+  & .row:is(.playing,.sel,.on,.picked){background:linear-gradient(transparent 50%,rgba(0,0,0,.09) 50%),var(--w-acc)!important;color:var(--w-onacc)!important;--ink:var(--w-onacc)!important;--ink2:var(--w-onacc)!important}
+  & .row:is(.playing,.sel,.on,.picked) :is(b,span,small,em,i,.ib){color:inherit!important}
+  & .row b{font-family:var(--wt);font-weight:600}
+  & :is(.rnum,.rdur){font-family:var(--wt)!important;font-style:normal;font-variant-numeric:tabular-nums;font-size:15px!important;opacity:1!important}
+  & :is(button.pill,button.stab,.jambtn,.arr,.pchip,.npmore,.gc,.outchip,.outph,.prbtn,.shpb,.brandpick button,.lyx){background:var(--leafbg)!important;color:var(--w-leafink)!important;border:0!important;border-radius:7px!important;box-shadow:var(--lip)!important;text-shadow:none!important;transition:none}
+  & :is(.stabs .stab,.npmore,.outq button,.outchip,.outph,.sidelist .head .pill){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important}
+  & :is(button.pill,button.stab,.jambtn,.arr,.pchip,.npmore,.gc,.outq button,.outchip,.prbtn,.shpb,.brandpick button,.lyx):hover{background:color-mix(in srgb,var(--w-leafink) 13%,var(--w-leaf))!important;color:var(--w-leafink)!important}
+  & :is(button.pill.primary,button.stab.active,.pchip.on,.pill.on,.shpb.on,.prbtn.on,.brandpick button.on,.sgtab.active,.opl,.cb.xl){background:linear-gradient(transparent 50%,rgba(0,0,0,.09) 50%),var(--w-acc)!important;color:var(--w-onacc)!important;border-radius:7px!important}
+  & .sgtab.active :is(svg,span,b){color:var(--w-onacc)!important}
+  & .pill.danger:hover{color:#fff!important;background:#b3261e!important}
+  & .side .stab{padding:5px 9px!important}
+  & .cb:not(.xl):not(.on),& .player .ib:not(.on){background:transparent!important;color:var(--w-ink)!important}
+  & .player :is(.cb,.ib){border:0!important}
+  & .player :is(.cb.on,.ib.on):not(.xl){color:var(--w-accT)!important;background:transparent!important}
+  & .player :is(.cb,.ib):not(.xl):hover{background:var(--leafbg)!important;border-radius:7px!important;color:var(--w-leafink)!important}
+  & .cb.xl{width:50px;height:50px;border-radius:9px!important;box-shadow:var(--lip)!important;animation:none!important}
+  & .cb.xl:hover{filter:brightness(1.08)}
+  & .rng::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--w-accI) var(--p,0%),color-mix(in srgb,var(--w-ink) 24%,var(--w-panel)) var(--p,0%))!important;box-shadow:none!important;border-radius:4px!important}
+  & .rng::-webkit-slider-thumb{width:12px;height:22px;margin-top:-7px;background:linear-gradient(var(--w-ink) 47%,var(--w-panel) 47% 53%,var(--w-ink) 53%)!important;border:0!important;border-radius:3px!important;box-shadow:none!important}
+  & :is(input[type=text],input[type=search],input[type=number],input:not([type]),select,textarea){border:1px solid var(--w-edge)!important;border-radius:7px!important}
+  & input:focus{border-color:var(--w-accI)!important;outline:0!important}
+  & .side .icons95 button:is(:hover,.on){background:var(--leafbg)!important;border-radius:8px!important;color:var(--w-leafink)!important}
+  & .side .icons95 button:is(:hover,.on) .ico{color:var(--w-leafink)}
+  & .ticker{background:var(--w-boardB)!important;color:var(--w-boardacc)!important;font-family:var(--wb)!important;border-radius:6px!important}
+  & #taskbar{border-top:1px solid var(--w-line)!important}
+  & #taskbar button{font-family:var(--wt)!important;border-radius:6px!important}
+  & #taskbar .start{background:var(--w-acc)!important;color:var(--w-onacc)!important}
+  & #taskbar .task.on{background:var(--leafbg)!important;color:var(--w-leafink)!important}
+  & .viz i{border-radius:2px 2px 0 0!important}
+}
+/* the letters (pack.js: flip): two halves, a gap where the hinge is, and the falling half in front */
+.wsBoard{display:inline-flex!important;flex-wrap:wrap;gap:7px calc(var(--cw)*.42);background:var(--w-board);border-radius:8px!important;padding:5px 6px;max-width:100%;box-sizing:border-box;box-shadow:inset 0 2px 7px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.1)}
+.wsBoard[hidden]{display:none!important}
+.wsBoard>span{display:inline-flex!important;flex:none;gap:2px;width:auto!important;max-width:none!important;padding:0!important;margin:0!important;background:none!important}
+.wsBoard i{position:relative;display:block;flex:none;width:calc(var(--cw) - 2px);height:var(--fh);perspective:240px;font-style:normal}
+.wsBoard b{position:absolute;left:0;right:0;height:calc(50% - .5px);overflow:hidden;color:var(--w-boardink);backface-visibility:hidden}
+.wsBoard .u{top:0;background:linear-gradient(color-mix(in srgb,var(--w-boardA) 88%,#fff),var(--w-boardA) 22%,color-mix(in srgb,var(--w-boardA) 86%,#000));border-radius:4px 4px 0 0!important;transform-origin:50% 100%}
+.wsBoard .d{bottom:0;background:linear-gradient(color-mix(in srgb,var(--w-boardB) 74%,#000),var(--w-boardB) 34%);border-radius:0 0 4px 4px!important;transform-origin:50% 0}
+.wsBoard s{position:absolute;left:0;right:0;height:var(--fh);text-decoration:none;text-align:center;font:600 calc(var(--fh)*.8)/calc(var(--fh)*1.03) var(--wb);font-stretch:75%}
+.wsBoard .u s{top:0}.wsBoard .d s{bottom:0}
+.wsHead .wsTick{align-self:center;position:static!important;width:calc(var(--cw)*.8)!important;height:calc(var(--cw)*.8)!important;margin:0!important;flex:none}
+#wsFlaps{margin:0 0 5px;opacity:1!important;flex-wrap:nowrap;width:max-content;overflow:hidden}
+.wsHead{margin:2px 0 6px;padding:8px;gap:8px calc(var(--cw)*.4)}
+html[data-style=flap] :is(#nowTitle,.center h1).wsHid{position:absolute!important;opacity:0!important;pointer-events:none;max-width:0;max-height:0;overflow:hidden}
+
+/* ================ the mini player window ================ */
+html.mini:is([data-style=flap]):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8) #miniUI{background:var(--w-panel)!important;color:var(--w-ink)!important;font-family:var(--wf)}

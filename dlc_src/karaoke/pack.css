@@ -1,0 +1,112 @@
+/* Karaoke add-on: a panel in the right half of the main window, the same place as the lyrics */
+#karPanel[hidden]{display:none}
+#karPanel{background:#14101f;animation:kkin .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes kkin{from{transform:translateX(36px);opacity:0}to{transform:none;opacity:1}}
+.cwin .cmid.kkopen .center{right:50%}
+@container (max-width:560px){ #karPanel{width:100%} .cwin .cmid.kkopen .center{right:0} }
+
+.kkroot{flex:1;min-height:0;display:flex;flex-direction:column;color:#fff;font-family:var(--ui,system-ui,'Segoe UI',sans-serif);
+  background:linear-gradient(135deg,var(--g1),var(--g2));background:linear-gradient(135deg in oklch,var(--g1),var(--g2));background-size:150% 150%;animation:lyg 16s ease-in-out infinite}
+.kkscroll{flex:1;min-height:0;overflow-y:auto;padding:14px 18px 24px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+.kkhead{display:flex;align-items:center;gap:12px}
+.kkmic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.kkmic svg{width:22px;height:22px;fill:currentColor}
+.kkhead b{font-size:16px}
+.kkdot{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 0 rgba(255,77,94,.7);animation:kkpulse 1.1s infinite}
+@keyframes kkpulse{70%{box-shadow:0 0 0 9px rgba(255,77,94,0)}100%{box-shadow:0 0 0 0 rgba(255,77,94,0)}}
+
+/* the three steps */
+.kksteps{display:flex;align-items:center;gap:8px;margin:16px 2px 14px}
+.kkst{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;opacity:.5;transition:opacity .25s}
+.kkst i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(255,255,255,.2)}
+.kkst.on{opacity:1}.kkst.on i{background:#fff;color:#2a1a45}
+.kkst.done{opacity:.85}.kkst.done i{background:rgba(255,255,255,.9);color:#1a7a43}
+.kksteps u{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.22);text-decoration:none}
+
+/* cards, buttons, switches */
+.kkcard{margin:0 0 14px;padding:16px 16px 16px;border-radius:16px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 8px 24px rgba(0,0,0,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:kkrise .35s both}
+@keyframes kkrise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.kkcard h4{margin:0 0 6px;font-size:15px}
+.kkcard p{margin:0 0 12px;font-size:13px;line-height:1.5;opacity:.85}
+.kkdim{opacity:.65!important;font-size:12px!important}
+.kkbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 26px;font:700 14px var(--ui,system-ui);cursor:pointer;background:#fff;color:#2a1a45;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s,filter .15s}
+.kkbtn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.kkbtn:active{transform:none}
+.kkbtn.ghost{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.kkbtn.rec{background:#ff4d5e;color:#fff}
+.kkbtn.stop{background:#fff;color:#c1182b}
+.kkbtn.wide{width:100%}
+.kkmsg{margin:4px 2px 0;font-size:12.5px;line-height:1.45;opacity:.9}
+.kkmsg:empty{display:none}
+.kksw{display:flex;align-items:center;gap:12px;margin:0 0 14px;cursor:pointer;font-size:13px;line-height:1.35}
+.kksw input{position:absolute;opacity:0;pointer-events:none}
+.kknob{flex:none;width:42px;height:24px;border-radius:99px;background:rgba(255,255,255,.28);position:relative;transition:background .2s}
+.kknob::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .2s}
+.kksw input:checked + .kknob{background:#3ddc84}
+.kksw input:checked + .kknob::after{transform:translateX(18px)}
+.kksw small{display:block;opacity:.65}
+
+/* progress */
+.kkprog{height:12px;border-radius:99px;background:rgba(0,0,0,.28);overflow:hidden;margin:8px 0 6px}
+.kkprog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#fff,#b9f6ff);transition:width .3s}
+.kkpct{display:flex;justify-content:space-between;font-size:12.5px;margin:0 0 12px}
+
+/* the two tracks */
+.kkhint{font-size:12px!important;opacity:.7!important}
+.kktr{margin:12px 0 0}
+.kkth{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:4px}
+.kkth b{display:flex;align-items:center;gap:7px}
+.kkth b::before{content:"";width:10px;height:10px;border-radius:3px;background:#8fe9ff}
+.kktr.v .kkth b::before{background:#ffb36b}
+.kknudge{display:inline-flex;align-items:center;gap:4px}
+.kknb{width:22px;height:22px;padding:0;border:0;border-radius:6px;background:rgba(255,255,255,.14);color:inherit;font-size:10px;cursor:pointer}
+.kknb:hover{background:rgba(255,255,255,.28)}
+.kkpos{padding:1px 8px;border-radius:99px;background:rgba(0,0,0,.25);font-size:11.5px;font-variant-numeric:tabular-nums}
+.kkvol{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.kkvol output{min-width:46px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+.kkroot input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:6px;border-radius:99px;background:rgba(255,255,255,.28);outline:none;margin:0}
+.kkroot input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.45);cursor:pointer}
+.kklane{position:relative;height:56px;overflow:hidden;border-radius:10px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.kkblk{display:block;width:100%;height:56px;cursor:ew-resize;touch-action:none;color:#8fe9ff;transition:filter .15s}
+.kkblk:hover{filter:brightness(1.25)}
+.kkblk.v{color:#ffb36b}
+.kkseg{display:grid;gap:6px;margin:14px 0 12px}
+.kkseg label{cursor:pointer}
+.kkseg input{position:absolute;opacity:0;pointer-events:none}
+.kkseg span{display:block;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.35;background:rgba(0,0,0,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:background .15s}
+.kkseg input:checked + span{background:rgba(255,255,255,.92);color:#2a1a45;font-weight:600}
+#kkPrev{width:100%;height:40px;margin:0 0 12px;border-radius:99px;color-scheme:dark}
+
+/* recording: the words, big, in the same panel */
+.kkrec #kkLines{flex:1;min-height:0;overflow-y:auto;padding:0 18px;scrollbar-width:none;text-align:center}
+.kkrec #kkLines::-webkit-scrollbar{display:none}
+#kkLines .ly{text-align:center;transform-origin:center;font-size:clamp(20px,2.6vw,38px);margin:20px 0;cursor:default}
+#kkLines .ly.on{transform:scale(1.07)}
+.kkpad{height:30vh}
+#kkCount{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:4}
+#kkCount b{font-size:clamp(100px,18vw,220px);font-weight:900;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.45);animation:kkpop 1s ease-out both}
+@keyframes kkpop{0%{transform:scale(1.6);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:.15}}
+.kkbar{flex:none;display:flex;gap:14px;align-items:center;padding:12px 18px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kkmeter{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.kkmeter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3ddc84,#ffe066 70%,#ff4d5e);transition:width .08s}
+#kkBtn.on{filter:brightness(1.2)}
+
+/* 2.5 the mixing desk: Auto mix, presets and the knobs */
+#karPanel .kkdesk .kkpre{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
+#karPanel .kkchip{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:inherit;padding:5px 11px;border-radius:999px!important;font:inherit;font-size:12px;cursor:pointer;transition:background .2s,transform .15s}
+#karPanel .kkchip:hover{background:rgba(255,255,255,.18)}#karPanel .kkchip:active{transform:scale(.96)}
+#karPanel .kkchip.on{background:#fff;color:#111;border-color:#fff}
+#karPanel .kkknobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px 16px}
+#karPanel .kkk{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;font-size:12px}
+#karPanel .kkk span{opacity:.85}#karPanel .kkk output{font-variant-numeric:tabular-nums;opacity:.9;min-width:52px;text-align:right}
+#karPanel .kkk input{grid-column:1 / -1;width:100%;accent-color:#fff}
+/* calm mode pauses every animation: a card that rises in must not stay invisible then */
+html:is(.calm,.mpause,.mnone,.lite) #karPanel :is(.kkcard,.kkroot,.kkscroll){animation:none!important;opacity:1!important}
+
+/* 2.7 recording looks like the lyrics: the same flowing glass behind, the words one by one (and the glass letters, when chosen) */
+.kkrec{position:relative;overflow:hidden;isolation:isolate}
+.kkrec>:not(.lyflow){position:relative;z-index:2}
+#kkLines .ly{opacity:.5;transition:opacity .4s,transform .5s cubic-bezier(.3,1.3,.5,1)}
+#kkLines .ly.on{opacity:1}#kkLines .ly.past{opacity:.35}
+#kkLines .ly .w{display:inline-block;transition:color .12s,scale .16s}
+#kkLines .ly.on .w{color:rgba(255,255,255,.4)}#kkLines .ly.on .w.sung{color:#fff}#kkLines .ly.on .w.now{color:#fff;scale:1.07;text-shadow:0 0 .4em color-mix(in srgb,var(--sel,#4aa8ff) 70%,#fff)}

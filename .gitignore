@@ -1,0 +1,40 @@
+# your own data: never publish it
+mymusic*.json
+phone.json
+overlay.json
+saved_map.json
+linecache.json
+genre_learned.json
+loudness.json
+.bg_asked
+*.flag
+*.log
+*.pid
+*.src
+webview_data/
+karaoke_cache/
+sep_cache/
+widgets/
+dlc/
+Music/
+
+# downloaded or optional big things
+models/
+cloudflared*
+
+# build results and environments
+.venv*/
+__pycache__/
+build*/
+!build.bat
+!build_all.ps1
+dist/
+release/
+*.spec
+*.exe
+*.mmdlc
+
+# secrets
+.env
+*.pem
+*.key

@@ -1,0 +1,1144 @@
+# Misha MP3 - fallback song list for Mix / "Surprise me".
+# One song per line, written as:  Artist - Title
+# Lines starting with # are ignored. Add or remove songs freely, changes apply the next time the app starts.
+
+# ---- pop ----
+The Weeknd - Blinding Lights
+The Weeknd - Starboy
+The Weeknd - Save Your Tears
+The Weeknd - Can't Feel My Face
+Dua Lipa - Levitating
+Dua Lipa - Don't Start Now
+Dua Lipa - New Rules
+Dua Lipa - Houdini
+Harry Styles - As It Was
+Harry Styles - Watermelon Sugar
+Harry Styles - Adore You
+Taylor Swift - Shake It Off
+Taylor Swift - Blank Space
+Taylor Swift - Love Story
+Taylor Swift - Anti-Hero
+Taylor Swift - Cruel Summer
+Billie Eilish - bad guy
+Billie Eilish - Ocean Eyes
+Billie Eilish - lovely
+Billie Eilish - Birds of a Feather
+Ed Sheeran - Shape of You
+Ed Sheeran - Perfect
+Ed Sheeran - Thinking Out Loud
+Ed Sheeran - Bad Habits
+Ariana Grande - 7 rings
+Ariana Grande - Thank U, Next
+Ariana Grande - Into You
+Ariana Grande - positions
+Justin Bieber - Peaches
+Justin Bieber - Sorry
+Justin Bieber - Love Yourself
+Bruno Mars - Uptown Funk
+Bruno Mars - Just the Way You Are
+Bruno Mars - That's What I Like
+Bruno Mars - Locked Out of Heaven
+Adele - Rolling in the Deep
+Adele - Someone Like You
+Adele - Hello
+Adele - Easy On Me
+Olivia Rodrigo - drivers license
+Olivia Rodrigo - good 4 u
+Olivia Rodrigo - vampire
+Sabrina Carpenter - Espresso
+Sabrina Carpenter - Please Please Please
+Chappell Roan - Good Luck, Babe!
+Chappell Roan - Pink Pony Club
+Lady Gaga - Bad Romance
+Lady Gaga - Poker Face
+Lady Gaga - Shallow
+Katy Perry - Firework
+Katy Perry - Roar
+Katy Perry - Dark Horse
+Rihanna - Diamonds
+Rihanna - We Found Love
+Rihanna - Umbrella
+Beyonce - Halo
+Beyonce - Crazy in Love
+Beyonce - Love on Top
+Shawn Mendes - Senorita
+Shawn Mendes - Stitches
+Camila Cabello - Havana
+Charlie Puth - We Don't Talk Anymore
+Charlie Puth - Attention
+Sia - Chandelier
+Sia - Cheap Thrills
+Sam Smith - Stay With Me
+Sam Smith - Unholy
+Lizzo - About Damn Time
+Lizzo - Good as Hell
+Doja Cat - Say So
+Doja Cat - Kiss Me More
+Doja Cat - Woman
+Miley Cyrus - Flowers
+Miley Cyrus - Wrecking Ball
+Selena Gomez - Lose You to Love Me
+Selena Gomez - Come & Get It
+Lorde - Royals
+Lorde - Team
+Lorde - Green Light
+Lana Del Rey - Summertime Sadness
+Lana Del Rey - Video Games
+Lana Del Rey - Born to Die
+Lana Del Rey - Young and Beautiful
+Gracie Abrams - That's So True
+Benson Boone - Beautiful Things
+Teddy Swims - Lose Control
+Tate McRae - greedy
+Tate McRae - Exes
+Lewis Capaldi - Someone You Loved
+Lewis Capaldi - Before You Go
+Tones and I - Dance Monkey
+Shawn Mendes - There's Nothing Holdin' Me Back
+Meghan Trainor - All About That Bass
+Pharrell Williams - Happy
+Jason Derulo - Whatcha Say
+Jason Derulo - Want to Want Me
+Maroon 5 - Sugar
+Maroon 5 - Memories
+Maroon 5 - Moves Like Jagger
+Maroon 5 - She Will Be Loved
+OneRepublic - Counting Stars
+OneRepublic - Apologize
+OneRepublic - I Ain't Worried
+Imagine Dragons - Believer
+Imagine Dragons - Thunder
+Imagine Dragons - Radioactive
+Imagine Dragons - Demons
+Imagine Dragons - Bones
+Coldplay - Yellow
+Coldplay - Viva la Vida
+Coldplay - The Scientist
+Coldplay - Fix You
+Coldplay - Paradise
+Coldplay - Hymn for the Weekend
+Coldplay - A Sky Full of Stars
+Sia - Unstoppable
+Pink - What About Us
+Pink - Just Give Me a Reason
+Kelly Clarkson - Stronger
+Kelly Clarkson - Since U Been Gone
+Avril Lavigne - Complicated
+Avril Lavigne - Sk8er Boi
+Britney Spears - Toxic
+Britney Spears - Baby One More Time
+Britney Spears - Oops!... I Did It Again
+Christina Aguilera - Genie in a Bottle
+Backstreet Boys - I Want It That Way
+NSYNC - Bye Bye Bye
+Spice Girls - Wannabe
+Shakira - Hips Don't Lie
+Shakira - Waka Waka
+Shakira - Whenever, Wherever
+Ricky Martin - Livin' la Vida Loca
+Enrique Iglesias - Hero
+Luis Fonsi - Despacito
+Bad Bunny - Tití Me Preguntó
+Bad Bunny - Dákiti
+Bad Bunny - Monaco
+Rosalia - Despecha
+J Balvin - Mi Gente
+Karol G - Tusa
+Karol G - Mamiii
+Maluma - Felices los 4
+Rauw Alejandro - Todo de Ti
+
+# ---- hip hop / r&b ----
+Drake - God's Plan
+Drake - One Dance
+Drake - Hotline Bling
+Drake - Passionfruit
+Drake - Nice for What
+Kendrick Lamar - HUMBLE.
+Kendrick Lamar - DNA.
+Kendrick Lamar - Not Like Us
+Kendrick Lamar - Swimming Pools
+Kendrick Lamar - Money Trees
+Kendrick Lamar - Alright
+Travis Scott - SICKO MODE
+Travis Scott - goosebumps
+Travis Scott - Highest in the Room
+Post Malone - Circles
+Post Malone - Sunflower
+Post Malone - Rockstar
+Post Malone - White Iverson
+Post Malone - Congratulations
+Post Malone - I Fall Apart
+Eminem - Lose Yourself
+Eminem - Without Me
+Eminem - The Real Slim Shady
+Eminem - Stan
+Eminem - Love the Way You Lie
+Eminem - Mockingbird
+Eminem - Not Afraid
+Kanye West - Stronger
+Kanye West - Gold Digger
+Kanye West - Heartless
+Kanye West - Runaway
+Jay-Z - Empire State of Mind
+Jay-Z - 99 Problems
+Jay-Z - Dirt Off Your Shoulder
+50 Cent - In da Club
+50 Cent - Candy Shop
+Snoop Dogg - Drop It Like It's Hot
+Dr. Dre - Still D.R.E.
+2Pac - California Love
+2Pac - Changes
+2Pac - Dear Mama
+The Notorious B.I.G. - Juicy
+The Notorious B.I.G. - Hypnotize
+Nas - N.Y. State of Mind
+Outkast - Hey Ya!
+Outkast - Ms. Jackson
+Outkast - Roses
+Lil Wayne - A Milli
+Lil Wayne - Lollipop
+Nicki Minaj - Super Bass
+Nicki Minaj - Starships
+Cardi B - Bodak Yellow
+Cardi B - WAP
+Megan Thee Stallion - Savage
+J. Cole - No Role Modelz
+J. Cole - Middle Child
+Tyler, The Creator - EARFQUAKE
+Tyler, The Creator - See You Again
+Frank Ocean - Thinkin Bout You
+Frank Ocean - Nights
+Frank Ocean - Pink + White
+SZA - Kill Bill
+SZA - Good Days
+SZA - Snooze
+SZA - Saturn
+Daniel Caesar - Best Part
+Daniel Caesar - Get You
+Childish Gambino - Redbone
+Childish Gambino - This Is America
+Childish Gambino - 3005
+Lil Nas X - Old Town Road
+Lil Nas X - MONTERO
+Lil Uzi Vert - XO Tour Llif3
+Juice WRLD - Lucid Dreams
+Juice WRLD - All Girls Are the Same
+Juice WRLD - Robbery
+XXXTENTACION - SAD!
+XXXTENTACION - Moonlight
+Mac Miller - Self Care
+Mac Miller - Dang!
+Mac Miller - The Spins
+Gunna - fukumean
+Future - Mask Off
+Future - Life Is Good
+21 Savage - a lot
+21 Savage - Redrum
+Metro Boomin - Creepin
+Usher - Yeah!
+Usher - Burn
+Chris Brown - Under the Influence
+Chris Brown - Forever
+Chris Brown - Yeah 3x
+Miguel - Adorn
+Khalid - Location
+Khalid - Young Dumb & Broke
+Khalid - Talk
+H.E.R. - Focus
+Kehlani - Nights Like This
+Jhene Aiko - While We're Young
+Summer Walker - Playing Games
+Brent Faiyaz - Dead Man Walking
+Brent Faiyaz - Wasting Time
+6LACK - Prblms
+PARTYNEXTDOOR - Come and See Me
+Bryson Tiller - Don't
+Bryson Tiller - Exchange
+Rihanna - Needed Me
+Alicia Keys - Fallin'
+Alicia Keys - If I Ain't Got You
+Alicia Keys - No One
+John Legend - All of Me
+John Legend - Ordinary People
+Stevie Wonder - Superstition
+Stevie Wonder - Isn't She Lovely
+Marvin Gaye - Let's Get It On
+Marvin Gaye - What's Going On
+Al Green - Let's Stay Together
+Bill Withers - Ain't No Sunshine
+Bill Withers - Lovely Day
+Earth Wind & Fire - September
+Michael Jackson - Billie Jean
+Michael Jackson - Thriller
+Michael Jackson - Beat It
+Michael Jackson - Smooth Criminal
+Michael Jackson - Man in the Mirror
+Michael Jackson - Don't Stop 'Til You Get Enough
+Prince - Purple Rain
+Prince - Kiss
+Prince - When Doves Cry
+Whitney Houston - I Wanna Dance with Somebody
+Whitney Houston - I Will Always Love You
+Aretha Franklin - Respect
+Beyonce - Formation
+Beyonce - Drunk in Love
+Destiny's Child - Say My Name
+Destiny's Child - Survivor
+TLC - No Scrubs
+TLC - Waterfalls
+Mary J. Blige - Family Affair
+Lauryn Hill - Doo Wop (That Thing)
+Fugees - Killing Me Softly
+Fugees - Ready or Not
+
+# ---- rock / alternative / metal ----
+Queen - Bohemian Rhapsody
+Queen - Don't Stop Me Now
+Queen - We Will Rock You
+Queen - We Are the Champions
+Queen - Somebody to Love
+Queen - Under Pressure
+Queen - Another One Bites the Dust
+Led Zeppelin - Stairway to Heaven
+Led Zeppelin - Whole Lotta Love
+Led Zeppelin - Kashmir
+Led Zeppelin - Black Dog
+Pink Floyd - Wish You Were Here
+Pink Floyd - Comfortably Numb
+Pink Floyd - Another Brick in the Wall
+Pink Floyd - Time
+The Beatles - Hey Jude
+The Beatles - Let It Be
+The Beatles - Come Together
+The Beatles - Here Comes the Sun
+The Beatles - Yesterday
+The Beatles - Don't Let Me Down
+The Rolling Stones - Paint It Black
+The Rolling Stones - Satisfaction
+The Rolling Stones - Sympathy for the Devil
+The Rolling Stones - Gimme Shelter
+The Who - Baba O'Riley
+The Who - Won't Get Fooled Again
+AC/DC - Back in Black
+AC/DC - Highway to Hell
+AC/DC - Thunderstruck
+AC/DC - You Shook Me All Night Long
+Guns N' Roses - Sweet Child O' Mine
+Guns N' Roses - November Rain
+Guns N' Roses - Welcome to the Jungle
+Guns N' Roses - Paradise City
+Metallica - Enter Sandman
+Metallica - Nothing Else Matters
+Metallica - One
+Metallica - Master of Puppets
+Iron Maiden - The Trooper
+Iron Maiden - Fear of the Dark
+Black Sabbath - Paranoid
+Black Sabbath - Iron Man
+Ozzy Osbourne - Crazy Train
+Judas Priest - Breaking the Law
+Deep Purple - Smoke on the Water
+Deep Purple - Highway Star
+Nirvana - Smells Like Teen Spirit
+Nirvana - Come as You Are
+Nirvana - Lithium
+Nirvana - Heart-Shaped Box
+Foo Fighters - Everlong
+Foo Fighters - The Pretender
+Foo Fighters - Best of You
+Foo Fighters - My Hero
+Foo Fighters - Learn to Fly
+Red Hot Chili Peppers - Californication
+Red Hot Chili Peppers - Under the Bridge
+Red Hot Chili Peppers - Can't Stop
+Red Hot Chili Peppers - Scar Tissue
+Red Hot Chili Peppers - Snow (Hey Oh)
+Green Day - Boulevard of Broken Dreams
+Green Day - American Idiot
+Green Day - Basket Case
+Green Day - Good Riddance (Time of Your Life)
+Linkin Park - In the End
+Linkin Park - Numb
+Linkin Park - Crawling
+Linkin Park - Faint
+Linkin Park - What I've Done
+Linkin Park - Papercut
+Linkin Park - Somewhere I Belong
+System of a Down - Chop Suey!
+System of a Down - Toxicity
+System of a Down - B.Y.O.B.
+Rage Against the Machine - Killing in the Name
+Rage Against the Machine - Bulls on Parade
+Slipknot - Duality
+Slipknot - Psychosocial
+Slipknot - Wait and Bleed
+Disturbed - Down with the Sickness
+Disturbed - The Sound of Silence
+Disturbed - Stricken
+Korn - Freak on a Leash
+Limp Bizkit - Break Stuff
+Limp Bizkit - Rollin'
+Papa Roach - Last Resort
+Evanescence - Bring Me to Life
+Evanescence - My Immortal
+Evanescence - Everybody's Fool
+Three Days Grace - I Hate Everything About You
+Three Days Grace - Animal I Have Become
+Breaking Benjamin - The Diary of Jane
+Breaking Benjamin - Breath
+Bring Me The Horizon - Can You Feel My Heart
+Bring Me The Horizon - Throne
+Bring Me The Horizon - Drown
+Bring Me The Horizon - Happy Song
+Bring Me The Horizon - Obey
+My Chemical Romance - Welcome to the Black Parade
+My Chemical Romance - Helena
+My Chemical Romance - I'm Not Okay (I Promise)
+My Chemical Romance - Teenagers
+Fall Out Boy - Sugar, We're Goin Down
+Fall Out Boy - Centuries
+Fall Out Boy - Dance, Dance
+Fall Out Boy - Thnks fr th Mmrs
+Paramore - Misery Business
+Paramore - Still into You
+Paramore - Ain't It Fun
+Paramore - Decode
+Paramore - Hard Times
+Panic! At The Disco - High Hopes
+Panic! At The Disco - I Write Sins Not Tragedies
+Panic! At The Disco - Hallelujah
+Twenty One Pilots - Stressed Out
+Twenty One Pilots - Heathens
+Twenty One Pilots - Ride
+Twenty One Pilots - Car Radio
+Twenty One Pilots - Chlorine
+Arctic Monkeys - Do I Wanna Know?
+Arctic Monkeys - R U Mine?
+Arctic Monkeys - 505
+Arctic Monkeys - Why'd You Only Call Me When You're High?
+Arctic Monkeys - Fluorescent Adolescent
+Arctic Monkeys - I Wanna Be Yours
+The Strokes - Reptilia
+The Strokes - Last Nite
+The Strokes - Someday
+The Killers - Mr. Brightside
+The Killers - Somebody Told Me
+The Killers - When You Were Young
+The Killers - Human
+Kings of Leon - Sex on Fire
+Kings of Leon - Use Somebody
+Muse - Supermassive Black Hole
+Muse - Uprising
+Muse - Starlight
+Muse - Hysteria
+Muse - Time Is Running Out
+Oasis - Wonderwall
+Oasis - Don't Look Back in Anger
+Oasis - Champagne Supernova
+Oasis - Live Forever
+Radiohead - Creep
+Radiohead - No Surprises
+Radiohead - Karma Police
+Radiohead - Paranoid Android
+Radiohead - Fake Plastic Trees
+Blur - Song 2
+Blur - Parklife
+Gorillaz - Feel Good Inc.
+Gorillaz - Clint Eastwood
+Gorillaz - Dare
+Gorillaz - On Melancholy Hill
+The White Stripes - Seven Nation Army
+The White Stripes - Fell in Love with a Girl
+Queens of the Stone Age - No One Knows
+Queens of the Stone Age - Go with the Flow
+Royal Blood - Figure It Out
+Royal Blood - Out of the Black
+Pearl Jam - Alive
+Pearl Jam - Black
+Pearl Jam - Even Flow
+Soundgarden - Black Hole Sun
+Soundgarden - Spoonman
+Alice in Chains - Would?
+Alice in Chains - Rooster
+Stone Temple Pilots - Plush
+Audioslave - Like a Stone
+Audioslave - Cochise
+Creed - With Arms Wide Open
+Nickelback - How You Remind Me
+Nickelback - Photograph
+Goo Goo Dolls - Iris
+Matchbox Twenty - Unwell
+Third Eye Blind - Semi-Charmed Life
+Weezer - Buddy Holly
+Weezer - Island in the Sun
+Weezer - Say It Ain't So
+Blink-182 - All the Small Things
+Blink-182 - What's My Age Again?
+Blink-182 - I Miss You
+Blink-182 - Dammit
+Sum 41 - In Too Deep
+Sum 41 - Fat Lip
+Simple Plan - Perfect
+Good Charlotte - Lifestyles of the Rich and Famous
+The Offspring - Pretty Fly (For a White Guy)
+The Offspring - Self Esteem
+Rise Against - Savior
+Rise Against - Prayer of the Refugee
+30 Seconds to Mars - The Kill
+30 Seconds to Mars - From Yesterday
+30 Seconds to Mars - Closer to the Edge
+Thirty Seconds to Mars - Kings and Queens
+Eagles - Hotel California
+Eagles - Take It Easy
+Eagles - Desperado
+Fleetwood Mac - Dreams
+Fleetwood Mac - Go Your Own Way
+Fleetwood Mac - Rhiannon
+Fleetwood Mac - The Chain
+Fleetwood Mac - Landslide
+Journey - Don't Stop Believin'
+Journey - Separate Ways
+Bon Jovi - Livin' on a Prayer
+Bon Jovi - It's My Life
+Bon Jovi - Always
+Bon Jovi - Wanted Dead or Alive
+Aerosmith - I Don't Want to Miss a Thing
+Aerosmith - Dream On
+Aerosmith - Crazy
+Scorpions - Wind of Change
+Scorpions - Still Loving You
+Scorpions - Rock You Like a Hurricane
+Europe - The Final Countdown
+Survivor - Eye of the Tiger
+Toto - Africa
+Toto - Rosanna
+Dire Straits - Sultans of Swing
+Dire Straits - Money for Nothing
+Dire Straits - Brothers in Arms
+Bruce Springsteen - Born to Run
+Bruce Springsteen - Dancing in the Dark
+Bruce Springsteen - Born in the U.S.A.
+Tom Petty - Free Fallin'
+Tom Petty - I Won't Back Down
+Creedence Clearwater Revival - Fortunate Son
+Creedence Clearwater Revival - Have You Ever Seen the Rain
+Creedence Clearwater Revival - Bad Moon Rising
+The Doors - Riders on the Storm
+The Doors - Light My Fire
+The Doors - Break on Through
+Jimi Hendrix - Purple Haze
+Jimi Hendrix - All Along the Watchtower
+Jimi Hendrix - Hey Joe
+Eric Clapton - Layla
+Eric Clapton - Tears in Heaven
+David Bowie - Heroes
+David Bowie - Space Oddity
+David Bowie - Starman
+David Bowie - Let's Dance
+David Bowie - Life on Mars?
+Elton John - Rocket Man
+Elton John - Tiny Dancer
+Elton John - Your Song
+Elton John - I'm Still Standing
+Billy Joel - Piano Man
+Billy Joel - We Didn't Start the Fire
+Billy Joel - Uptown Girl
+The Police - Roxanne
+The Police - Every Breath You Take
+The Cure - Boys Don't Cry
+The Cure - Friday I'm in Love
+The Cure - Just Like Heaven
+The Smiths - How Soon Is Now?
+The Smiths - There Is a Light That Never Goes Out
+Joy Division - Love Will Tear Us Apart
+New Order - Blue Monday
+Depeche Mode - Enjoy the Silence
+Depeche Mode - Personal Jesus
+Depeche Mode - Just Can't Get Enough
+U2 - With or Without You
+U2 - One
+U2 - Beautiful Day
+U2 - Sunday Bloody Sunday
+R.E.M. - Losing My Religion
+R.E.M. - Everybody Hurts
+Simple Minds - Don't You (Forget About Me)
+a-ha - Take On Me
+Duran Duran - Hungry Like the Wolf
+Tears for Fears - Everybody Wants to Rule the World
+Tears for Fears - Shout
+Cyndi Lauper - Girls Just Want to Have Fun
+Madonna - Like a Prayer
+Madonna - Vogue
+Madonna - Hung Up
+Madonna - Material Girl
+George Michael - Careless Whisper
+George Michael - Faith
+Wham! - Last Christmas
+Rick Astley - Never Gonna Give You Up
+Bee Gees - Stayin' Alive
+Bee Gees - How Deep Is Your Love
+ABBA - Dancing Queen
+ABBA - Mamma Mia
+ABBA - Gimme! Gimme! Gimme!
+ABBA - Waterloo
+ABBA - The Winner Takes It All
+Boney M. - Rasputin
+Boney M. - Daddy Cool
+Gloria Gaynor - I Will Survive
+Donna Summer - I Feel Love
+Chic - Le Freak
+Kool & The Gang - Celebration
+
+# ---- indie / folk / chill ----
+Tame Impala - The Less I Know the Better
+Tame Impala - Let It Happen
+Tame Impala - Feels Like We Only Go Backwards
+Tame Impala - Borderline
+MGMT - Electric Feel
+MGMT - Kids
+MGMT - Time to Pretend
+Mac DeMarco - Chamber of Reflection
+Mac DeMarco - Heart to Heart
+Beach House - Space Song
+Beach House - Myth
+Cigarettes After Sex - Apocalypse
+Cigarettes After Sex - Sweet
+Cigarettes After Sex - K.
+The Neighbourhood - Sweater Weather
+The Neighbourhood - Daddy Issues
+The Neighbourhood - Softcore
+Glass Animals - Heat Waves
+Glass Animals - Gooey
+Glass Animals - Tangerine
+Hozier - Take Me to Church
+Hozier - Too Sweet
+Hozier - Cherry Wine
+Hozier - Work Song
+Mumford & Sons - Little Lion Man
+Mumford & Sons - I Will Wait
+Mumford & Sons - The Cave
+The Lumineers - Ho Hey
+The Lumineers - Ophelia
+The Lumineers - Stubborn Love
+Of Monsters and Men - Little Talks
+Of Monsters and Men - Dirty Paws
+Vance Joy - Riptide
+Vance Joy - Mess Is Mine
+Passenger - Let Her Go
+Passenger - Holes
+Bon Iver - Skinny Love
+Bon Iver - Holocene
+Bon Iver - Flume
+Fleet Foxes - White Winter Hymnal
+Fleet Foxes - Mykonos
+Iron & Wine - Such Great Heights
+Iron & Wine - Flightless Bird, American Mouth
+The Postal Service - Such Great Heights
+Death Cab for Cutie - I Will Follow You into the Dark
+Death Cab for Cutie - Soul Meets Body
+Sufjan Stevens - Mystery of Love
+Sufjan Stevens - Chicago
+Phoebe Bridgers - Motion Sickness
+Phoebe Bridgers - Kyoto
+Phoebe Bridgers - I Know the End
+Mitski - Washing Machine Heart
+Mitski - Your Best American Girl
+Mitski - Nobody
+Clairo - Sofia
+Clairo - Bags
+Rex Orange County - Sunflower
+Rex Orange County - Loving Is Easy
+Rex Orange County - Best Friend
+Men I Trust - Show Me How
+Men I Trust - Tailwhip
+Wallows - Are You Bored Yet?
+Wallows - Remember When
+Alec Benjamin - Let Me Down Slowly
+Alec Benjamin - Water Fountain
+LANY - ILYSB
+LANY - Super Far
+Declan McKenna - Brazil
+Declan McKenna - British Bombs
+Florence + The Machine - Dog Days Are Over
+Florence + The Machine - Shake It Out
+Florence + The Machine - You've Got the Love
+Florence + The Machine - Cosmic Love
+Lorde - Ribs
+Lorde - Liability
+Birdy - Skinny Love
+Birdy - People Help the People
+James Bay - Let It Go
+James Bay - Hold Back the River
+George Ezra - Budapest
+George Ezra - Shotgun
+George Ezra - Paradise
+Jeremy Zucker - comethru
+Jeremy Zucker - Supercuts
+Jeremy Zucker - all the kids are depressed
+Lauv - I Like Me Better
+Lauv - Paris in the Rain
+Lauv - Modern Loneliness
+Gotye - Somebody That I Used to Know
+Foster The People - Pumped Up Kicks
+Foster The People - Sit Next to Me
+Foster The People - Helena Beat
+Two Door Cinema Club - What You Know
+Two Door Cinema Club - Undercover Martyn
+Bastille - Pompeii
+Bastille - Good Grief
+Bastille - Happier
+Alt-J - Breezeblocks
+Alt-J - Tessellate
+Alt-J - Left Hand Free
+The 1975 - Chocolate
+The 1975 - Somebody Else
+The 1975 - Love Me
+The 1975 - Sex
+The 1975 - Robbers
+Mgmt - Little Dark Age
+Cage The Elephant - Cigarette Daydreams
+Cage The Elephant - Ain't No Rest for the Wicked
+Cage The Elephant - Come a Little Closer
+The Black Keys - Lonely Boy
+The Black Keys - Howlin' for You
+The Black Keys - Gold on the Ceiling
+The Black Keys - Tighten Up
+Vampire Weekend - A-Punk
+Vampire Weekend - Oxford Comma
+Vampire Weekend - Harmony Hall
+Franz Ferdinand - Take Me Out
+Franz Ferdinand - Do You Want To
+Yeah Yeah Yeahs - Heads Will Roll
+Yeah Yeah Yeahs - Maps
+LCD Soundsystem - All My Friends
+LCD Soundsystem - Dance Yrself Clean
+LCD Soundsystem - Daft Punk Is Playing at My House
+Phoenix - 1901
+Phoenix - Lisztomania
+Phoenix - Fior di Latte
+Passion Pit - Sleepyhead
+Empire of the Sun - Walking on a Dream
+Empire of the Sun - We Are the People
+Empire of the Sun - Alive
+Fitz and The Tantrums - HandClap
+Fitz and The Tantrums - The Walker
+Portugal. The Man - Feel It Still
+Portugal. The Man - Live in the Moment
+Young the Giant - My Body
+Young the Giant - Cough Syrup
+Walk the Moon - Shut Up and Dance
+Walk the Moon - Anna Sun
+American Authors - Best Day of My Life
+American Authors - Pride
+Fun. - We Are Young
+Fun. - Some Nights
+Fun. - Carry On
+Neon Trees - Everybody Talks
+Neon Trees - Animal
+Capital Cities - Safe and Sound
+Capital Cities - Kangaroo Court
+Gotye - Eyes Wide Open
+
+# ---- electronic / dance ----
+Daft Punk - Get Lucky
+Daft Punk - One More Time
+Daft Punk - Around the World
+Daft Punk - Harder, Better, Faster, Stronger
+Daft Punk - Instant Crush
+Daft Punk - Lose Yourself to Dance
+Daft Punk - Digital Love
+Avicii - Wake Me Up
+Avicii - Levels
+Avicii - Hey Brother
+Avicii - The Nights
+Avicii - Waiting for Love
+Avicii - Without You
+Swedish House Mafia - Don't You Worry Child
+Swedish House Mafia - Save the World
+Swedish House Mafia - One
+Calvin Harris - Summer
+Calvin Harris - This Is What You Came For
+Calvin Harris - Feel So Close
+Calvin Harris - One Kiss
+Calvin Harris - Blame
+David Guetta - Titanium
+David Guetta - Memories
+David Guetta - When Love Takes Over
+David Guetta - Without You
+David Guetta - Play Hard
+David Guetta - Hey Mama
+Martin Garrix - Animals
+Martin Garrix - In the Name of Love
+Martin Garrix - Scared to Be Lonely
+Martin Garrix - Ocean
+Martin Garrix - High on Life
+Martin Garrix - There for You
+The Chainsmokers - Closer
+The Chainsmokers - Don't Let Me Down
+The Chainsmokers - Something Just Like This
+The Chainsmokers - Paris
+The Chainsmokers - Roses
+Kygo - Firestone
+Kygo - Stole the Show
+Kygo - It Ain't Me
+Kygo - Higher Love
+Kygo - Stargazing
+Alan Walker - Faded
+Alan Walker - Alone
+Alan Walker - Sing Me to Sleep
+Alan Walker - On My Way
+Alan Walker - The Spectre
+Marshmello - Alone
+Marshmello - Happier
+Marshmello - Friends
+Marshmello - Silence
+Marshmello - Wolves
+Zedd - Clarity
+Zedd - Stay
+Zedd - The Middle
+Zedd - Spectrum
+Zedd - Beautiful Now
+Zedd - Break Free
+Skrillex - Scary Monsters and Nice Sprites
+Skrillex - Bangarang
+Skrillex - First of the Year
+Skrillex - Make It Bun Dem
+Skrillex - Cinema
+Skrillex - Rock n Roll
+Deadmau5 - Strobe
+Deadmau5 - Ghosts 'n' Stuff
+Deadmau5 - I Remember
+Deadmau5 - The Veldt
+Deadmau5 - Some Chords
+Disclosure - Latch
+Disclosure - You & Me
+Disclosure - White Noise
+Disclosure - F for You
+Flume - Never Be Like You
+Flume - Say It
+Flume - Holdin On
+Flume - Sleepless
+ODESZA - Say My Name
+ODESZA - A Moment Apart
+ODESZA - Higher Ground
+ODESZA - Line of Sight
+ODESZA - Loyal
+Porter Robinson - Shelter
+Porter Robinson - Language
+Porter Robinson - Sad Machine
+Porter Robinson - Divinity
+Madeon - You're On
+Madeon - Pop Culture
+Madeon - The City
+Madeon - Imperium
+Madeon - Finale
+Rufus Du Sol - Innerbloom
+Rufus Du Sol - You Were Right
+Rufus Du Sol - Underwater
+Rufus Du Sol - On My Knees
+Rufus Du Sol - No Place
+Fred again.. - Delilah (pull me out of this)
+Fred again.. - Marea (we've lost dancing)
+Fred again.. - Jungle
+Fred again.. - Rumble
+Fred again.. - Places to Be
+Fisher - Losing It
+Fisher - Take It Off
+Fisher - Stop It
+Fisher - You Little Beauty
+Fisher - Atmosphere
+Dua Lipa - Break My Heart
+Dua Lipa - Physical
+Dua Lipa - Hallucinate
+Dua Lipa - Love Again
+Dua Lipa - Illusion
+Robyn - Dancing On My Own
+Robyn - Call Your Girlfriend
+Robyn - Honey
+Robyn - Missing U
+Robyn - Show Me Love
+Moby - Porcelain
+Moby - Why Does My Heart Feel So Bad?
+Moby - Natural Blues
+Moby - Go
+Moby - Extreme Ways
+The Prodigy - Firestarter
+The Prodigy - Breathe
+The Prodigy - Smack My Bitch Up
+The Prodigy - Omen
+The Prodigy - Out of Space
+The Chemical Brothers - Galvanize
+The Chemical Brothers - Hey Boy Hey Girl
+The Chemical Brothers - Block Rockin' Beats
+The Chemical Brothers - Go
+The Chemical Brothers - Star Guitar
+Fatboy Slim - Right Here, Right Now
+Fatboy Slim - Praise You
+Fatboy Slim - The Rockafeller Skank
+Fatboy Slim - Weapon of Choice
+Fatboy Slim - Gangster Trippin
+Justice - D.A.N.C.E.
+Justice - Genesis
+Justice - Stress
+Justice - Phantom Part II
+Justice - We Are Your Friends
+Kavinsky - Nightcall
+Kavinsky - Odd Look
+Kavinsky - Roadgame
+Kavinsky - Renegade
+Kavinsky - Solli
+Carpenter Brut - Turbo Killer
+Carpenter Brut - Roller Mobster
+Carpenter Brut - Le Perv
+Carpenter Brut - Maniac
+Carpenter Brut - Disco Zombi Italia
+Gesaffelstein - Pursuit
+Gesaffelstein - Hate or Glory
+Gesaffelstein - Lost in the Fire
+Eric Prydz - Call on Me
+Eric Prydz - Pjanoo
+Eric Prydz - Opus
+Eric Prydz - Generate
+Eric Prydz - Liberate
+Armin van Buuren - This Is What It Feels Like
+Armin van Buuren - Blah Blah Blah
+Armin van Buuren - In and Out of Love
+Armin van Buuren - Great Spirit
+Armin van Buuren - Another You
+Tiesto - The Business
+Tiesto - Red Lights
+Tiesto - Adagio for Strings
+Tiesto - Traffic
+Tiesto - Jackie Chan
+Hardwell - Spaceman
+Hardwell - Apollo
+Hardwell - Young Again
+Hardwell - Dare You
+Hardwell - Sally
+Afrojack - Take Over Control
+Afrojack - Give Me Everything
+Afrojack - Ten Feet Tall
+Afrojack - Bad
+Steve Aoki - Delirious
+Steve Aoki - Waste It on Me
+Steve Aoki - Pursuit of Happiness
+Steve Aoki - Boneless
+Steve Aoki - Just Hold On
+Major Lazer - Lean On
+Major Lazer - Cold Water
+Major Lazer - Light It Up
+Major Lazer - Get Free
+Major Lazer - Be Together
+DJ Snake - Turn Down for What
+DJ Snake - Let Me Love You
+DJ Snake - Taki Taki
+DJ Snake - Lean On
+DJ Snake - Propaganda
+Diplo - Revolution
+Diplo - Set It Off
+Jack U - Take U There
+Jack U - Mind
+Jack U - Where Are U Now
+Jack U - To U
+Jack U - Febreze
+Lost Frequencies - Are You with Me
+Lost Frequencies - Reality
+Lost Frequencies - Beautiful Life
+Lost Frequencies - Crazy
+Lost Frequencies - Where Are You Now
+Robin Schulz - Sugar
+Robin Schulz - Prayer in C
+Robin Schulz - Headlights
+Robin Schulz - OK
+Robin Schulz - Oceans
+Felix Jaehn - Ain't Nobody
+Felix Jaehn - Book of Love
+Felix Jaehn - Cool
+Felix Jaehn - Hot2Touch
+Felix Jaehn - Eternal Flame
+Mike Posner - I Took a Pill in Ibiza
+Mike Posner - Cooler Than Me
+Mike Posner - Please Don't Go
+Mike Posner - Move On
+Mike Posner - Buried in Detroit
+Calvin Harris - Slide
+Calvin Harris - Outside
+Calvin Harris - My Way
+Calvin Harris - Promises
+Calvin Harris - Giant
+
+# ---- classics / soundtracks / misc ----
+Frank Sinatra - My Way
+Frank Sinatra - Fly Me to the Moon
+Frank Sinatra - New York, New York
+Frank Sinatra - I've Got You Under My Skin
+Frank Sinatra - Strangers in the Night
+Louis Armstrong - What a Wonderful World
+Louis Armstrong - La Vie en Rose
+Louis Armstrong - Hello, Dolly!
+Ella Fitzgerald - Summertime
+Ella Fitzgerald - Cheek to Cheek
+Ella Fitzgerald - Dream a Little Dream of Me
+Nina Simone - Feeling Good
+Nina Simone - I Put a Spell on You
+Nina Simone - Sinnerman
+Nina Simone - My Baby Just Cares for Me
+Nina Simone - Ain't Got No, I Got Life
+Etta James - At Last
+Etta James - I'd Rather Go Blind
+Etta James - Something's Got a Hold on Me
+Ray Charles - Hit the Road Jack
+Ray Charles - Georgia on My Mind
+Ray Charles - I Got a Woman
+Sam Cooke - A Change Is Gonna Come
+Sam Cooke - Wonderful World
+Otis Redding - (Sittin' On) The Dock of the Bay
+Otis Redding - These Arms of Mine
+Amy Winehouse - Rehab
+Amy Winehouse - Back to Black
+Amy Winehouse - Valerie
+Amy Winehouse - Tears Dry on Their Own
+Amy Winehouse - You Know I'm No Good
+Norah Jones - Don't Know Why
+Norah Jones - Come Away with Me
+Norah Jones - Sunrise
+Norah Jones - Turn Me On
+Norah Jones - What Am I to You?
+Michael Buble - Feeling Good
+Michael Buble - Haven't Met You Yet
+Michael Buble - Home
+Michael Buble - Everything
+Michael Buble - Sway
+Louis Tomlinson - Walls
+Louis Tomlinson - Two of Us
+Louis Tomlinson - We Made It
+Louis Tomlinson - Kill My Mind
+Louis Tomlinson - Miracles
+Hans Zimmer - Time
+Hans Zimmer - Cornfield Chase
+Hans Zimmer - He's a Pirate
+Hans Zimmer - Now We Are Free
+Hans Zimmer - Mountains
+Ludovico Einaudi - Nuvole Bianche
+Ludovico Einaudi - Experience
+Ludovico Einaudi - Una Mattina
+Ludovico Einaudi - I Giorni
+Ludovico Einaudi - Divenire
+Yiruma - River Flows in You
+Yiruma - Kiss the Rain
+Yiruma - Maybe
+Yiruma - Love Hurts
+Yiruma - Passing By
+Ennio Morricone - The Good, the Bad and the Ugly
+Ennio Morricone - Once Upon a Time in the West
+Ennio Morricone - Gabriel's Oboe
+Ennio Morricone - Chi Mai
+Ennio Morricone - Cinema Paradiso
+John Williams - Star Wars Main Theme
+John Williams - Hedwig's Theme
+John Williams - Jurassic Park Theme
+John Williams - Schindler's List Theme
+John Williams - The Imperial March
+Ramin Djawadi - Game of Thrones
+Ramin Djawadi - Light of the Seven
+Ramin Djawadi - Dragonstone
+Eurythmics - Sweet Dreams (Are Made of This)
+Eurythmics - Here Comes the Rain Again
+Soft Cell - Tainted Love
+Soft Cell - Say Hello, Wave Goodbye
+Human League - Don't You Want Me
+Yazoo - Only You
+Erasure - A Little Respect
+Pet Shop Boys - West End Girls
+Pet Shop Boys - It's a Sin
+Pet Shop Boys - Always on My Mind
+Pet Shop Boys - Go West
+Pet Shop Boys - Suburbia
+Kraftwerk - The Model
+Kraftwerk - Autobahn
+Kraftwerk - Trans-Europe Express
+Kraftwerk - Computer Love
+Kraftwerk - Radioactivity
+Yazoo - Don't Go
+Alphaville - Forever Young
+Alphaville - Big in Japan
+Nena - 99 Luftballons
+Falco - Rock Me Amadeus
+Rammstein - Du Hast
+Rammstein - Sonne
+Rammstein - Ich Will
+Rammstein - Deutschland
+Rammstein - Feuer Frei!
+Rammstein - Mein Herz brennt
+Rammstein - Engel
+Rammstein - Mutter
+Rammstein - Amerika
+Rammstein - Rosenrot
+
+# ---- Ukrainian / Eastern European ----
+Okean Elzy - Obijmy
+Okean Elzy - Ya ne zdamsya bez boyu
+Kalush Orchestra - Stefania
+Go_A - Shum
+Jamala - 1944
+Tina Karol - Show Me Your Love
+MONATIK - Kruzhit
+MONATIK - Spinning
+MONATIK - Vitamin D
+MONATIK - Love It Ritm
+Svetlana Loboda - Be My Valentine
+Svetlana Loboda - Superstar
+Svetlana Loboda - Boom Boom
+Svetlana Loboda - Revelation
+Vremya i Steklo - Imya 505
+Vremya i Steklo - Topit
+Vremya i Steklo - Slow
+Vremya i Steklo - Na Samom Dele
+Vremya i Steklo - Neprilichno
+Skryabin - Lyudy Yak Kораблі
+The Hardkiss - Helpless
+The Hardkiss - Stones
+The Hardkiss - Perfection
+Antytila - Fortetsia Bakhmut
+Boombox - Vakhteram
+Kino - Gruppa Krovi
+Kino - Zvezda po Imeni Solntse
+Kino - Pachka Sigaret
+Kino - Kukushka
+Nautilus Pompilius - Goodbye America
+Nautilus Pompilius - Ya Khochu Byt S Toboy
+Nautilus Pompilius - Kryla
+Gorky Park - Bang
+Gorky Park - Moscow Calling
+Gorky Park - Peace in Our Time
+Gorky Park - My Generation
+Mashina Vremeni - Povorot
+Mashina Vremeni - Podarok
+Mashina Vremeni - Kto Vinovat
+Mashina Vremeni - Bochka Meda
+DDT - Osen
+DDT - Rodina
+DDT - Ne Strelyay
+DDT - Metel
+Zemfira - Iskala
+Zemfira - Ne Ostavlyay
+Zemfira - Khochu
+Zemfira - Pochemu
+t.A.T.u. - All the Things She Said
+t.A.T.u. - Not Gonna Get Us
+t.A.T.u. - Ya Soshla s Uma
+t.A.T.u. - 30 Minutes
+t.A.T.u. - Gomenasai
+Little Big - Uno
+Little Big - Skibidi
+Little Big - Go Bananas
+Little Big - Hypnodancer
+Little Big - Give Me Your Money
+Yuri Shatunov - Beliye Rozy
+Yuri Shatunov - Detstvo
+Yuri Shatunov - Zabudu
+
+# ---- extra ----
+Gary Jules - Mad World
+Okean Elzy - Vidpusty

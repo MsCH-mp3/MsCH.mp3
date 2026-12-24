@@ -1,0 +1,9 @@
+{
+  "pack": "visual",
+  "id": "colors",
+  "name": "Color Studio",
+  "version": "3.14",
+  "description": "Color mode with a color wheel for every part of the app, presets (including White, Dark, Not white and Not dark made from your own colours), Simpler configuration with percentage sliders, buttons borrowed from other styles, and your own photos as free layers.",
+  "entry": "pack.js",
+  "style": "pack.css"
+}

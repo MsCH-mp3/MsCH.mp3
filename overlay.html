@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MsCH.mp3 Overlay</title>
+<style>
+  /* One small window per panel (like the Steam overlay's windows), over a dark half see-through layer made by the desktop app.
+     The title bar moves the window, the corner grip resizes it. */
+  :root{--bg:#10151d;--bar:#171e29;--line:rgba(255,255,255,.12);--ink:#e7edf5;--mut:#8b98ab;--acc:#1db8ff}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px "Segoe UI Variable","Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none}
+  .win{position:fixed;inset:0;display:flex;flex-direction:column;border:1px solid #33445a;background:var(--bg)}
+  header{display:flex;align-items:center;gap:10px;height:38px;padding:0 8px 0 12px;background:var(--bar);border-bottom:1px solid var(--line);flex:none;cursor:move;touch-action:none}
+  header .logo{width:18px;height:18px;pointer-events:none}
+  header b{font-size:12.5px;letter-spacing:.03em;pointer-events:none}
+  header .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);padding:1px 6px;border:1px solid var(--acc);pointer-events:none}
+  header .sp{flex:1}
+  header button{width:26px;height:26px;border:0;background:transparent;color:var(--mut);font-size:18px;cursor:pointer}
+  header button:hover{background:rgba(255,255,255,.12);color:#fff}
+  .stage{position:relative;flex:1;min-height:0}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+  .grip{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;z-index:5;touch-action:none;background:linear-gradient(135deg,transparent 50%,rgba(255,255,255,.35) 50% 58%,transparent 58% 70%,rgba(255,255,255,.35) 70% 78%,transparent 78%)}
+  body.dragging iframe{pointer-events:none}
+  .np .body{display:flex;gap:12px;align-items:center;padding:12px}
+  .np .body img{width:76px;height:57px;object-fit:cover;background:#222;flex:none}
+  .np .t{min-width:0}
+  .np .t b{display:block;font-size:14px;line-height:1.25;max-height:2.5em;overflow:hidden}
+  .np .t span{display:block;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .np .bar{height:3px;background:rgba(255,255,255,.15);margin-top:auto}
+  .np .bar i{display:block;height:100%;width:0;background:var(--acc)}
+  .np .foot{padding:6px 12px;color:var(--mut);font-size:11.5px;border-top:1px solid var(--line)}
+  kbd{font:600 11px/1 "Segoe UI",sans-serif;padding:3px 7px;background:rgba(255,255,255,.12);color:var(--ink)}
+</style></head>
+<body>
+<div class="win" id="win"></div>
+<script>
+const $ = s => document.querySelector(s);
+const WHICH = new URLSearchParams(location.search).get('w') === 'np' ? 'np' : 'remote';
+const api = () => window.pywebview && window.pywebview.api;
+const close = () => { try { api().overlay_close(); } catch(e){} };
+document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+const win = $('#win');
+if(WHICH === 'remote'){
+  win.innerHTML = `<header><img class="logo" src="/assets/logo.png" alt=""><b>MsCH.mp3</b><span class="tag">Remote</span><span class="sp"></span><button id="x" title="Close (Esc)">&times;</button></header><div class="stage"><iframe id="f" src="/phone" title="Remote"></iframe></div><i class="grip"></i>`;
+  $('#x').onclick = close;
+  $('#f').addEventListener('load', () => { try { $('#f').contentWindow.addEventListener('keydown', e => { if(e.key === 'Escape') close(); }); } catch(e){} });
+} else {
+  win.classList.add('np');
+  win.innerHTML = `<header><img class="logo" src="/assets/logo.png" alt=""><b>MsCH.mp3</b><span class="tag">Now playing</span></header>
+    <div class="body"><img id="npImg" alt=""><div class="t"><b id="npT">Nothing playing</b><span id="npA"></span></div></div><div class="bar"><i id="npBar"></i></div>
+    <div class="foot"><kbd>Esc</kbd> or <kbd id="hk">your key</kbd> closes the overlay</div><i class="grip"></i>`;
+  async function tick(){
+    try {
+      const s = await fetch('/api/phone/state', {cache: 'no-store'}).then(r => r.json()), t = s && s.track;
+      $('#npT').textContent = t ? t.title : 'Nothing playing'; $('#npA').textContent = t ? (t.channel || '') : '';
+      if(t && t.thumb){ $('#npImg').src = t.thumb; $('#npImg').style.display = ''; } else $('#npImg').style.display = 'none';
+      const d = t && (t.duration || s.duration), p = s && (s.pos || s.position || 0);
+      $('#npBar').style.width = d ? Math.min(100, p / d * 100) + '%' : '0';
+    } catch(e){}
+  }
+  tick(); setInterval(tick, 1500);
+}
+window.addEventListener('pywebviewready', async () => { try { const k = await api().get_hotkey(); const el = $('#hk'); if(el && k) el.textContent = k.split('+').map(p => p[0].toUpperCase() + p.slice(1)).join(' + '); } catch(e){} });
+
+/* ---- move (title bar) and resize (corner grip): the desktop app moves the real window ---- */
+function drag(el, kind){
+  el.addEventListener('pointerdown', e => {
+    if(e.target.closest('button')) return;
+    e.preventDefault(); el.setPointerCapture(e.pointerId); document.body.classList.add('dragging');
+    let lx = e.screenX, ly = e.screenY, busy = false, accx = 0, accy = 0;
+    const send = async () => { if(busy || (!accx && !accy)) return; busy = true; const dx = accx, dy = accy; accx = accy = 0; try { await api()[kind](WHICH, dx, dy); } catch(x){} busy = false; if(accx || accy) send(); };
+    const mv = ev => { const k = window.devicePixelRatio || 1; accx += (ev.screenX - lx) * k; accy += (ev.screenY - ly) * k; lx = ev.screenX; ly = ev.screenY; send(); };
+    const up = () => { document.body.classList.remove('dragging'); el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); try { api().overlay_save(); } catch(x){} };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
+  });
+}
+drag(document.querySelector('header'), 'ov_move');
+drag(document.querySelector('.grip'), 'ov_resize');
+</script>
+</body></html>

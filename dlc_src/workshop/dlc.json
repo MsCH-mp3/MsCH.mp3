@@ -1,0 +1,10 @@
+{
+  "pack": "visual",
+  "id": "workshop",
+  "name": "Workshop Styles",
+  "version": "2.1",
+  "optional": true,
+  "description": "A handmade look in shades of your colour: Flap Board (a wall of flaps that really turn). Choose it in Settings > Look; the gear on it opens its settings.",
+  "entry": "pack.js",
+  "style": "pack.css"
+}

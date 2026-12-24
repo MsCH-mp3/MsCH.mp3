@@ -1,0 +1,203 @@
+/* Color Studio */
+
+
+
+
+
+#ccbar{width:min(720px,96vw);box-sizing:border-box;cursor:move;touch-action:none;user-select:none;position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:96vw;padding:6px 8px;background:var(--face);color:var(--ink);box-shadow:var(--raised),3px 3px 0 rgba(0,0,0,.4)}
+#ccbar[hidden],#ccwheel[hidden],#ccimg[hidden]{display:none}
+#ccwheel>.wtitle,#ccimg>.wtitle{cursor:move;touch-action:none;user-select:none}
+#ccimg{position:fixed;z-index:61;top:70px;right:12px;width:300px;max-height:calc(100vh - 110px);overflow:auto;background:var(--face);color:var(--ink);box-shadow:var(--raised),3px 3px 0 rgba(0,0,0,.4)}
+.ccimgbody{padding:6px 10px 10px;font-size:12px}
+.ccimgbody p{margin:0 0 8px}
+.plbox{position:fixed;inset:0;pointer-events:none}
+#plyrBack{z-index:0}
+#plyrFront{z-index:40}
+.pl{position:absolute}
+.pl img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+html.pledit #plyrBack,html.pledit #plyrFront{z-index:45}
+html.pledit .pl{pointer-events:auto;cursor:move;outline:1px dashed rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+html.pledit .pl.sel{outline:2px solid var(--sel2,#39f)}
+.lyr.on{box-shadow:inset 0 0 0 2px var(--sel,#06c)}
+.lyr-c label{display:flex;align-items:center;gap:4px;font-size:11px}
+.lyr-c input[type=range]{flex:1;min-width:0}
+.lyr-c input[type=color]{width:26px;height:20px;padding:0;border:none;background:none;flex:none}
+.lyr{display:flex;gap:6px;align-items:center;margin-top:8px;padding:4px;background:var(--field);box-shadow:var(--sunken)}
+.lyr > img{width:44px;height:44px;object-fit:cover;flex:none;box-shadow:inset 0 0 0 1px #000}
+.lyr-c{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.lyr-c select{font:inherit;font-size:11px;background:var(--field);color:var(--ink);border:none;box-shadow:var(--sunken);padding:1px 2px;min-width:0}
+.lyr-b{display:flex;flex-direction:column;gap:2px}
+.ccchip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 4px;font-size:12px;background:var(--face);box-shadow:var(--raised);color:var(--ink)}
+.ccchip.on{box-shadow:var(--sunken)}
+.ccchip i{width:14px;height:14px;display:block;box-shadow:inset 0 0 0 1px #000}
+.cchint{font-size:12px;color:var(--ink2);flex-basis:100%}
+#ccwheel{position:fixed;z-index:61;width:196px;background:var(--face);color:var(--ink);box-shadow:var(--raised),3px 3px 0 rgba(0,0,0,.4)}
+.ccwbody{padding:6px 18px 10px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.ccrow{display:flex;gap:6px;align-items:center;width:100%}
+.cc-hover{outline:2px dashed #ff0!important;outline-offset:-2px}
+
+:root.cc-desk.cc-desk{--desk:var(--cc-desk)}
+/* the colors a style derives from its own palette (bevels, list rows, hover) follow your colors too, so nothing stays in the style's old color */
+:root.cc-face.cc-face{--face:var(--cc-face);--hi:color-mix(in srgb,var(--cc-face) 78%,#fff);--hi2:color-mix(in srgb,var(--cc-face) 88%,#fff);--sh:color-mix(in srgb,var(--cc-face) 55%,#000);--dk:color-mix(in srgb,var(--cc-face) 30%,#000)}
+:root.cc-field.cc-field{--field:var(--cc-field);--rowbg:color-mix(in srgb,var(--cc-field) 88%,transparent);--rowhover:color-mix(in srgb,var(--cc-field) 80%,var(--sel))}
+:root.cc-title.cc-title .mixcov::before{content:"";position:absolute;inset:0;background:var(--sel2);mix-blend-mode:color;opacity:.8;pointer-events:none}
+:root.cc-title.cc-title .mixcov > .mt{position:relative;z-index:2}
+:root.cc-text.cc-text{--ink:var(--cc-text);--ink2:var(--cc-text)}
+:root.cc-title.cc-title{--selmuted:color-mix(in srgb,var(--cc-title) 18%,#fff);--sel:var(--cc-title);--sel2:var(--cc-title2);--title:linear-gradient(var(--cc-title2),var(--cc-title) 50%,var(--cc-title3))}
+:root.cc-btn.cc-btn{--btn:var(--cc-btn)}
+:root.cc-btn.cc-btn :is(.stab,.pill,.jambtn,.arr,.cb,.jx,.wbtns b){background:var(--cc-btn)!important}
+:root.cc-task.cc-task #taskbar{background:var(--cc-task)!important}
+
+
+.plh{display:none;position:absolute;right:-6px;bottom:-6px;width:14px;height:14px;background:var(--sel,#06c);box-shadow:inset 0 0 0 2px #fff;cursor:nwse-resize}
+html.pledit .pl.sel .plh{display:block}
+#ccChips{display:flex;flex-wrap:wrap;gap:4px}
+#ccPreset{padding:3px 4px;background:var(--field);color:var(--ink);border:none;box-shadow:var(--sunken);font:inherit;font-size:12px}
+#ccCanvas{cursor:crosshair;touch-action:none;border-radius:50%!important}
+#ccSw{width:22px;height:22px;flex:none;box-shadow:inset 0 0 0 1px #000}
+#ccHex{flex:1;min-width:0;padding:3px 4px;background:var(--field);color:var(--ink);border:none;box-shadow:var(--sunken);font:12px "Courier New",monospace}
+.ccrec{display:inline-flex;gap:2px;vertical-align:middle;margin-right:6px}
+.ccrec i{width:10px;height:12px;display:block;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+
+/* the logo has two extra buttons in the wheel (Theme / Original): the row may wrap */
+#ccwheel .ccrow{flex-wrap:wrap;justify-content:center}
+#ccwheel .ccrow #ccHex{min-width:70px}
+#ccwheel .pill[hidden]{display:none!important}
+
+/* Simpler configuration */
+#scBox{position:fixed;right:14px;top:56px;width:352px;max-width:94vw;max-height:calc(100vh - 120px);z-index:99900;display:flex;flex-direction:column;background:var(--face,#c0c0c0);color:var(--ink,#000);border:1px solid var(--dk,#000);box-shadow:0 18px 50px rgba(0,0,0,.5);border-radius:6px}
+#scBox[hidden]{display:none}
+#scBox .scbody{overflow-y:auto;padding:10px 12px;flex:1;min-height:0}
+#scBox .lbl{margin:12px 0 4px}
+#scBox .screw{display:grid;grid-template-columns:132px 1fr 46px;align-items:center;gap:8px;margin:5px 0;font-size:12px}
+#scBox .screw b{text-align:right;font-variant-numeric:tabular-nums}
+#scBox .screw input[type=range]{width:100%;min-width:0;accent-color:var(--sel)}
+#scBox .screw input[type=color]{width:100%;height:28px;border:1px solid var(--sh,#666);background:none;padding:1px;cursor:pointer}
+#scBox .opts{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+#scBox .scfoot{display:flex;gap:6px;justify-content:flex-end;padding:9px 12px;border-top:1px solid var(--sh,#777)}
+#scBox .wtitle{cursor:move;touch-action:none;user-select:none}
+/* the looks of other styles, under the color wheel */
+#ccwheel{width:236px!important;max-height:calc(100vh - 70px);overflow-y:auto}
+#ccLook{padding:8px 10px 10px;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);font-size:12px}
+#ccLook[hidden]{display:none}
+#ccLook .cclh{margin-bottom:6px}
+#ccLook .ccscope{display:flex;gap:4px;margin-bottom:7px}
+#ccLook .cclooks{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#ccLook button{font:inherit;font-size:11.5px;padding:4px 5px;cursor:pointer;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:4px;background:var(--field);color:var(--ink)}
+#ccLook .ccscope button{flex:1}
+#ccLook button:hover{border-color:var(--sel)}
+#ccLook button.on{background:var(--sel);border-color:var(--sel);color:#fff}
+
+/* ---------- your colors in every style: a colored part is that color, whatever style is on ---------- */
+:root{--tx:linear-gradient(rgba(255,255,255,.07),transparent 40%,rgba(0,0,0,.09))}
+:root[data-style=win95],:root[data-style=minimal]{--tx:linear-gradient(transparent,transparent)}
+:root[data-style=win7]{--tx:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.03) 90px,transparent)}
+:root:is([data-style=aero],[data-style=aeros]){--tx:linear-gradient(165deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 34%,transparent 62%,rgba(255,255,255,.12));--ta:90%}
+:root[data-style=cyber]{--tx:linear-gradient(160deg,rgba(255,255,255,.08),transparent 36%,rgba(0,0,0,.26));--ta:94%}
+:root[data-style=metro]{--tx:linear-gradient(transparent,transparent)}
+:root[data-style=deck]{--tx:linear-gradient(rgba(255,255,255,.16),transparent 34%,rgba(0,0,0,.17))}
+:root:is([data-style=academia],[data-style=solar]){--tx:linear-gradient(rgba(255,255,255,.08),transparent 40%,rgba(0,0,0,.1))}
+:root[data-style=forge]{--tx:linear-gradient(155deg,rgba(255,255,255,.16),transparent 38%,rgba(0,0,0,.24))}
+:root[data-style=aurora]{--tx:linear-gradient(160deg,rgba(255,255,255,.13),transparent 45%,rgba(0,0,0,.16));--ta:86%}
+:root.cch-face:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body :is(.side,.queue,.player,.cwin,.wgt,.jbox,#menu){background:var(--tx),color-mix(in srgb,var(--cc-face) var(--ta,100%),transparent)!important;--ink:var(--cc-faceink)!important;--ink2:color-mix(in srgb,var(--cc-faceink) 72%,var(--cc-face))!important;color:var(--cc-faceink)!important;text-shadow:none!important}
+:root.cch-face:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body :is(.side,.queue,.player,.cwin,.wgt,.jbox,#menu) :is(b,p,label,small,h2,h3,.lbl){color:inherit}
+/* a window color picked by hand: the player is that color alone */
+:root.cch-face:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body .player{background:var(--cc-face)!important}
+:root.cch-field:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body :is(.sidelist,.qlist,.cmid,.banner95,.searchbox input,.statusbar span,.ticker){background:var(--tx),color-mix(in srgb,var(--cc-field) var(--ta,100%),transparent)!important;--ink:var(--cc-fieldink)!important;--ink2:color-mix(in srgb,var(--cc-fieldink) 72%,var(--cc-field))!important;color:var(--cc-fieldink)!important;text-shadow:none!important}
+:root.cch-field:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body :is(.sidelist,.qlist,.cmid,.banner95,.searchbox input,.statusbar span,.ticker) :is(b,p,span,small,label,.lbl){color:inherit!important}
+:root.cch-title:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body .jbox::before{background:var(--tx),var(--cc-title)!important;--ink:var(--cc-titleink)!important;--ink2:color-mix(in srgb,var(--cc-titleink) 72%,var(--cc-title))!important;color:var(--cc-titleink)!important;text-shadow:none!important}
+:root.cch-title:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body .wtitle{background:var(--tx),var(--cc-title)!important;--ink:var(--cc-titleink)!important;--ink2:color-mix(in srgb,var(--cc-titleink) 72%,var(--cc-title))!important;color:var(--cc-titleink)!important;text-shadow:none!important}
+:root.cch-title:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body .wtitle :is(span,b){color:inherit!important;background:transparent!important}
+:root.cch-btn:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body :is(button.pill:not(.primary),button.stab:not(.active),.jambtn,.arr,.jx,.wbtns b,.pchip:not(.on),.cb:not(.xl):not(.on),.player .ib:not(.on),.icons95 button:not(:is([data-style=aero],[data-style=aeros],[data-style=academia],[data-style=vapor],[data-style=solar],[data-style=liner]) *),#outBar .outchip,#outBar .outph,#outBar .outtr button:not(.opl),#outBar .outq button,#taskbar button){background:var(--tx),var(--cc-btn)!important;--ink:var(--cc-btnink)!important;--ink2:color-mix(in srgb,var(--cc-btnink) 72%,var(--cc-btn))!important;color:var(--cc-btnink)!important;text-shadow:none!important}
+:root.cch-btn:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body :is(button.pill:not(.primary),button.stab:not(.active),.jambtn,.arr,.jx,.wbtns b,.pchip:not(.on),.cb:not(.xl):not(.on),.player .ib:not(.on),.icons95 button:not(:is([data-style=aero],[data-style=aeros],[data-style=academia],[data-style=vapor],[data-style=solar],[data-style=liner]) *),#outBar .outchip,#outBar .outph,#outBar .outtr button:not(.opl),#outBar .outq button,#taskbar button) :is(svg,span,b){color:inherit!important}
+:root.cch-btn:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body .row .ib:not(.on):not(:hover){background:transparent!important;color:inherit!important}
+:root.cch-btn:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body :is(button.pill:not(.primary),button.stab:not(.active),.jambtn,.arr,.jx,.wbtns b,.pchip:not(.on),.cb:not(.xl):not(.on),.player .ib:not(.on),.icons95 button:not(:is([data-style=aero],[data-style=aeros],[data-style=academia],[data-style=vapor],[data-style=solar],[data-style=liner]) *),#outBar .outchip,#outBar .outph,#outBar .outtr button:not(.opl),#outBar .outq button,#taskbar button):hover{filter:brightness(1.14)}
+:root.cch-task:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body #taskbar{background:var(--tx),var(--cc-task)!important;--ink:var(--cc-taskink)!important;--ink2:color-mix(in srgb,var(--cc-taskink) 72%,var(--cc-task))!important;color:var(--cc-taskink)!important;text-shadow:none!important}
+:root.cch-title:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body :is(button.pill.primary,button.stab.active,.pchip.on,.cb.on,.cb.xl,#outBar .outtr button.opl){background:var(--tx),var(--cc-title)!important;color:var(--cc-titleink)!important;text-shadow:none!important}
+:root.cch-title:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body :is(button.pill.primary,button.stab.active,.pchip.on,.cb.on,.cb.xl,#outBar .outtr button.opl) :is(svg,span,b){color:inherit!important}
+:root.cch-field:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body .searchbox input::placeholder{color:color-mix(in srgb,var(--cc-fieldink) 66%,transparent)!important}
+:root.cch-text:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body :is(.side,.queue,.player,.cwin,.wgt,.jbox,#menu,.sidelist,.qlist,.cmid,#taskbar){--ink:var(--cc-text)!important;--ink2:color-mix(in srgb,var(--cc-text) 72%,transparent)!important;color:var(--cc-text)!important}
+:root.cch-text:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body :is(.side,.queue,.player,.cwin,.wgt,.jbox,#menu,.sidelist,.qlist,.cmid) :is(b,p,label,small,h2,h3,.lbl){color:inherit!important}
+:root.cch-desk:not(.stylebg):not(.bitebg):not([data-style=aero]):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9),:root.cch-desk:not(.stylebg):not(.bitebg):not([data-style=aero]):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body{background:var(--cc-desk)!important}
+:root.cch-desk:not(.stylebg):not(.bitebg):not([data-style=aero]):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body .app{background:transparent!important}
+/* a ready color set: the main button and the open tab stay in the highlight color (they were dark on dark) */
+:root.cc-btn.cc-title:not([data-style=win95]):not([data-style=win7]):not([data-style=aero]):not([data-style=aeros]):not([data-style=bite]):not(#q1):not(#q2) body :is(button.pill.primary,button.stab.active){background:var(--cc-title)!important;color:var(--cc-titleink)!important}
+:root.cc-btn.cc-title:not([data-style=win95]):not([data-style=win7]):not([data-style=aero]):not([data-style=aeros]):not([data-style=bite]):not(#q1):not(#q2) body :is(button.pill.primary,button.stab.active) :is(svg,span,b){color:inherit!important}
+/* a style with a picture behind the windows keeps it: your color lies over it as tinted glass, it never walls it off */
+:root:is(.stylebg,[data-style=aero]):not(#q1):not(#q2){--ta:74%}
+:root:is(.stylebg,[data-style=aero]).cch-field:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body .cmid{background:var(--tx),color-mix(in srgb,var(--cc-field) 30%,transparent)!important}
+:root:is(.stylebg,[data-style=aero]).cch-face:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body .cwin{background:var(--tx),color-mix(in srgb,var(--cc-face) 62%,transparent)!important}
+:root:is(.stylebg,[data-style=aero]).cch-field:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body :is(.sidelist,.qlist){background:var(--tx),color-mix(in srgb,var(--cc-field) 54%,transparent)!important}
+/* the logo follows the color you picked for titles, whatever the style paints around it (a white window text used to turn it grey) */
+:root.cc-title:not([data-style=bite]):not(#q1):not(#q2):not(#q3):not(#q4) body .logo2 .lgL{background:var(--cc-logo,var(--cc-title))}
+:root.cc-title:not([data-style=bite]):not(#q1):not(#q2):not(#q3):not(#q4) body .logo2 .lgR{background:var(--cc-logo2,var(--cc-title2))}
+:root.cch-task:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9) body #taskbar :is(.tray,.tray span,#clock){color:var(--cc-taskink)!important;background-color:transparent!important;text-shadow:none!important}
+/* Aero's photo is soft already: its panels stay denser than over the drawn pictures */
+:root[data-style=aero]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11){--ta:84%}
+:root[data-style=aero].cch-field:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) body .cmid{background:var(--tx),color-mix(in srgb,var(--cc-field) 42%,transparent)!important}
+:root[data-style=aero].cch-field:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) body :is(.sidelist,.qlist){background:var(--tx),color-mix(in srgb,var(--cc-field) 68%,transparent)!important}
+
+/* writing on, and in, your title colour stays readable (a yellow or a pale one made white titles and tinted labels vanish) */
+html.cc-title:is([data-style=win95],[data-style=win7],[data-style=forge],[data-style=metro],[data-style=aero][data-theme=dark],[data-style=aeros][data-theme=dark]):not(#x):not(#y):not(#z):not(#w):not(#v) :is(.wtitle,.wtitle span,.sgtab.active,.stab.active,#taskbar .start,#taskbar .start b,#taskbar .task.on,#taskbar .task.on span){color:var(--cc-titleink)!important;text-shadow:none!important}
+html.cc-title:is([data-style=win95],[data-style=win7],[data-style=minimal],[data-style=metro],[data-style=aero],[data-style=aeros],[data-style=aurora],[data-style=solar],[data-style=vapor]):not([data-theme=dark]):not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) :is(#setPanel .ssec > .lbl,#setPanel .sgh,.queue .qmid > .lbl){color:color-mix(in srgb,var(--cc-title) 42%,#000)!important;text-shadow:none!important}
+/* the chosen tab and the main button: writing that reads on its fill */
+html:not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9):not([data-style=minimal]) #setPanel .sgtab.active,html:not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9):not([data-style=minimal]) #setPanel .sgtab.active :is(svg,span,b){color:var(--cc-titleink,var(--cy-on,#fff))!important;text-shadow:none!important}
+html.cc-title:is([data-style=win95],[data-style=win7]):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) :is(button.pill.primary,button.stab.active){background:linear-gradient(color-mix(in srgb,var(--cc-title) 82%,#fff),var(--cc-title) 52%,color-mix(in srgb,var(--cc-title) 88%,#000))!important;color:var(--cc-titleink)!important;text-shadow:none!important}
+html.cc-title:is([data-style=win95],[data-style=win7]):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) :is(button.pill.primary,button.stab.active) :is(svg,span,b){color:inherit!important}
+html.cc-btn:is([data-style=win95],[data-style=win7]):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) #taskbar :is(button,.tray){background:var(--cc-btn)!important;color:var(--cc-btnink)!important;text-shadow:none!important}
+html.cc-btn:is([data-style=win95],[data-style=win7]):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) #taskbar :is(button,.tray) :is(span,b,svg){color:inherit!important;text-shadow:none!important}
+html:is([data-style=academia],[data-style=solar],[data-style=vapor]):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) #taskbar .tray{background:var(--key)!important;color:var(--kink)!important;border-radius:var(--rk);padding:2px 8px}
+html:is([data-style=academia],[data-style=solar],[data-style=vapor]):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) #taskbar .tray :is(span,b,svg){color:var(--kink)!important}
+html:is([data-style=win95],[data-style=win7],[data-style=metro])[data-theme=dark]:not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) :is(#setPanel .ssec > .lbl,#setPanel .sgh,.queue .qmid > .lbl){color:color-mix(in srgb,var(--sel) 36%,#fff)!important}
+/* light Metro and light Windows 7: the taskbar is pale, so what stands on it is dark */
+html.cc-btn[data-style=metro]:not([data-theme=dark]):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) #taskbar :is(button,.tray){background:var(--cc-btn)!important;color:var(--cc-btnink)!important;text-shadow:none!important}
+html.cc-btn[data-style=metro]:not([data-theme=dark]):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) #taskbar :is(button,.tray) :is(span,b,svg){color:inherit!important;text-shadow:none!important}
+html:not(.cc-btn)[data-style=win7]:not([data-theme=dark]):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) #taskbar :is(.task,.tray),html:not(.cc-btn)[data-style=win7]:not([data-theme=dark]):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) #taskbar :is(.task,.tray) :is(span,b,svg){color:#0b2440!important;text-shadow:0 0 5px #fff!important}
+html[data-style=metro]:not([data-theme=dark]):not(.cc-title):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) :is(#setPanel .ssec > .lbl,#setPanel .sgh,.queue .qmid > .lbl),html[data-style=aurora]:not([data-theme=dark]):not(.cc-title):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) #setPanel .sgh{color:color-mix(in srgb,var(--sel) 40%,#04121f)!important;text-shadow:none!important}
+/* black Metro keeps its dark bars: white writing on them, whatever the title color */
+html.cc-title[data-style=metro][data-theme=dark]:not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) :is(.wtitle,.wtitle span,#taskbar .start,#taskbar .start b,#taskbar .task.on,#taskbar .task.on span){color:#fff!important}
+/* the heart of Liked songs is seen on the pale tiles of the white Windows looks */
+html:is([data-style=win95],[data-style=win7]):not([data-theme=dark]):not(#x1):not(#x2):not(#x3):not(#x4):not(#x5):not(#x6):not(#x7):not(#x8):not(#x9) :is(.tile,.dhead) .cov.liked svg{color:color-mix(in srgb,var(--sel) 80%,#000)!important;fill:currentColor!important}
+
+/* styles that draw the four big icons as little tiles of their own: the colour goes on the tile, never on the whole slot */
+:root.cch-btn:is([data-style=aero],[data-style=aeros],[data-style=academia],[data-style=vapor],[data-style=solar],[data-style=liner]):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) body .side .icons95 button .ico{background:var(--tx),var(--cc-btn)!important;color:var(--cc-btnink)!important}
+:root.cch-btn:is([data-style=aero],[data-style=aeros],[data-style=academia],[data-style=vapor],[data-style=solar],[data-style=liner]):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) body .side .icons95 button .ico svg{color:var(--cc-btnink)!important}
+:root.cch-btn:is([data-style=aero],[data-style=aeros],[data-style=academia],[data-style=vapor],[data-style=solar],[data-style=liner]):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) body .side .icons95 button:hover .ico{filter:brightness(1.14)}
+/* the colour wheel and the colour wash (pack.js ccWheel / ccBlend) */
+#ccw{position:fixed;inset:0;z-index:2147483500}
+#ccw .ccwring{position:fixed;translate:-50% -50%;scale:.2;rotate:-120deg;opacity:0;transition:scale .6s cubic-bezier(.3,1.5,.5,1),rotate .6s cubic-bezier(.3,1.3,.5,1),opacity .3s}
+#ccw.on .ccwring{scale:1;rotate:0deg;opacity:1}#ccw.off .ccwring{scale:.3;rotate:90deg;opacity:0;transition-duration:.35s}
+#ccw canvas{width:100%;height:100%;border-radius:50%!important;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.14);cursor:crosshair;touch-action:none}
+#ccw .ccwdot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%!important;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none}
+#ccw .ccwok{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%!important;border:4px solid #fff;font-size:26px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:scale .2s}
+#ccw .ccwok:hover{scale:1.08}
+#ccw .ccwl{position:absolute;left:50%;top:calc(100% + 22px);width:240px;translate:-50% 0;accent-color:#fff}
+#ccWash{position:fixed;inset:0;z-index:2147483400;pointer-events:none;mix-blend-mode:color;opacity:0}
+#ccWash.in{animation:ccWashIn .65s ease-in forwards}#ccWash.out{opacity:1;animation:ccWashOut .65s ease-out forwards}
+@keyframes ccWashIn{from{opacity:0}to{opacity:1}}@keyframes ccWashOut{from{opacity:1}to{opacity:0}}
+html:is(.calm) #ccWash{animation-play-state:running!important}html:is(.calm) #ccw .ccwring{transition-duration:.6s!important}
+/* 3.10: the wheel sits on the Settings panel itself (it leans and moves with it), nothing is cut out around it; the colours cross-fade */
+#ccw{position:absolute!important;left:0;right:0;inset:auto 0 auto 0;z-index:60}
+#ccw .ccwring{position:absolute!important;left:50%!important;top:50%!important}
+html.ccvt::view-transition-old(root),html.ccvt::view-transition-new(root){animation-duration:.9s;animation-timing-function:ease-in-out}
+#ccWash{display:none!important}
+/* 3.11: closing the wheel. Picked: it gathers into its colour (spins in, shrinks to the dot, a flash of the colour); cancelled: it winds back */
+#ccw.picked .ccwring{scale:.05;rotate:200deg;opacity:0;transition:scale .55s cubic-bezier(.6,-.45,.7,.2),rotate .55s cubic-bezier(.6,-.3,.7,.2),opacity .25s .35s}
+#ccw.picked .ccwok{scale:2.2;transition:scale .4s cubic-bezier(.3,1.4,.5,1)}
+#ccw.off .ccwring{scale:.2;rotate:-140deg;opacity:0;transition:scale .45s cubic-bezier(.6,-.4,.7,.2),rotate .45s ease-in,opacity .3s .15s}
+/* 4.0: the new wheel: a glass ring of hues, a disc inside, the light of the picked colour behind it, colours that go with it below */
+#ccw.ccw4{background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,.34) 60%,rgba(0,0,0,.22));opacity:0;transition:opacity .3s}#ccw.ccw4.on{opacity:1}
+#ccw.ccw4 .ccwring{display:flex;flex-direction:column;align-items:center;gap:18px;height:auto}
+#ccw.ccw4 .ccwpad{position:relative;border-radius:50%!important;cursor:crosshair;touch-action:none;flex:none}
+#ccw.ccw4 .ccwaura{position:absolute;inset:-46px;border-radius:50%!important;background:radial-gradient(circle,var(--ccp) 0,transparent 68%);opacity:.6;pointer-events:none}
+#ccw.ccw4 .ccwhue{position:absolute;inset:0;border-radius:50%!important;outline:none;background:radial-gradient(100% 60% at 50% 0,rgba(255,255,255,.55),transparent 55%),conic-gradient(from 90deg,#f00,#ff0 16.66%,#0f0 33.33%,#0ff 50%,#00f 66.66%,#f0f 83.33%,#f00);-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 30.5px),#000 calc(100% - 29.5px));mask:radial-gradient(circle closest-side,transparent calc(100% - 30.5px),#000 calc(100% - 29.5px))}
+#ccw.ccw4 .ccwpad::after{content:"";position:absolute;inset:0;border-radius:50%!important;pointer-events:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 0 3px 8px rgba(255,255,255,.35),0 18px 50px rgba(0,0,0,.5)}
+#ccw.ccw4 canvas{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.4),0 0 0 7px rgba(0,0,0,.28),0 10px 26px rgba(0,0,0,.45)}
+#ccw.ccw4 :is(.ccwh,.ccwdot){position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%!important;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.25);pointer-events:none;transition:scale .18s cubic-bezier(.3,1.6,.5,1)}
+#ccw.ccw4 .ccwdot{width:24px;height:24px;margin:-12px 0 0 -12px}#ccw.ccw4 .held .ccwdot{scale:1.35}#ccw.ccw4 .ccwhue:focus-visible~.ccwh{box-shadow:0 0 0 3px #000,0 0 0 5px #fff}
+#ccw.ccw4 .ccwbar{display:flex;flex-direction:column;gap:12px;align-items:center;padding:14px 16px;border-radius:22px!important;background:rgba(12,13,16,.94);border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+#ccw.ccw4 .ccwgo{display:flex;gap:9px}#ccw.ccw4 .ccwgo button,#ccw.ccw4 .ccwold{width:30px;height:30px;padding:0!important;border:2px solid rgba(255,255,255,.75)!important;border-radius:50%!important;cursor:pointer;box-shadow:none!important;transition:scale .16s cubic-bezier(.3,1.6,.5,1)}#ccw.ccw4 .ccwgo button:hover,#ccw.ccw4 .ccwold:hover{scale:1.18}
+#ccw.ccw4 .ccwrow{display:flex;gap:10px;align-items:center}
+#ccw.ccw4 input.ccwhex{width:92px;height:36px;box-sizing:border-box;text-align:center;font:600 14px/1 ui-monospace,Consolas,monospace;letter-spacing:.04em;color:#fff!important;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important;box-shadow:none!important;text-shadow:none!important}
+#ccw.ccw4 .ccwok{position:static;margin:0;width:auto;height:36px;padding:0 20px!important;border:0!important;border-radius:999px!important;font-size:14px;font-weight:700;background:var(--ccp)!important;color:var(--cci)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important;text-shadow:none!important}
+#ccw.ccw4 .ccwring{top:47%!important}#ccw.ccw4.picked .ccwok{scale:1.15}html:is(.mnone,.lite) #ccw.ccw4 *{transition:none!important}

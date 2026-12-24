@@ -1,0 +1,12 @@
+{
+  "pack": "visual",
+  "id": "visuals",
+  "name": "Visual extras",
+  "version": "3.10",
+  "description": "Every visual choice in one tab: styles, brightness, player designs and the look of each window, plus the big equalizer, song frames, poster, floating notes, the polished glass look, the glossy title and the left panel decorations, and the song intro banner. 3D covers, with their own page (Settings > Look > 3D).",
+  "entry": "pack.js",
+  "style": "pack.css",
+  "requires": [
+    "layout"
+  ]
+}

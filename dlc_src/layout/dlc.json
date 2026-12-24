@@ -1,0 +1,9 @@
+{
+  "pack": "visual",
+  "id": "layout",
+  "name": "Layout Studio",
+  "version": "3.3",
+  "description": "Layout mode: drag and resize the windows, give each window its own look, and pick one of seven player designs. Drag one window's title bar onto another to swap them. Includes the two preset videos for widgets.",
+  "entry": "pack.js",
+  "style": "pack.css"
+}
