@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.png" width="110" alt="">
+<img src="docs/icon.png" width="180" alt="The MsCH.mp3 icon">
 
 # MsCH.mp3
 
